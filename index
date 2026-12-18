@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTHYPE — Cultural Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>POSTHYPE.</h1>
+
+        <nav>
+            <a href="#lexicon">Lexicon</a>
+            <a href="#index">Hype Index</a>
+            <a href="#research">Research</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="label">INDEPENDENT CULTURAL ARCHIVE / 001</p>
+
+            <h2>What comes<br>after hype?</h2>
+
+            <p>
+                An investigation into streetwear,
+                language, identity, and the evolution
+                of underground culture.
+            </p>
+        </section>
+
+        <section id="lexicon">
+            <p class="label">01 / THE LEXICON</p>
+
+            <h2>The language of dressing.</h2>
+
+            <article>
+                <h3>Grail</h3>
+                <p>A highly coveted, often rare garment.</p>
+            </article>
+
+            <article>
+                <h3>Archive</h3>
+                <p>
+                    Historically significant or collectible
+                    pieces from previous fashion collections.
+                </p>
+            </article>
+
+            <article>
+                <h3>Gorpcore</h3>
+                <p>
+                    An aesthetic that incorporates functional
+                    outdoor clothing into everyday fashion.
+                </p>
+            </article>
+        </section>
+
+        <section id="index">
+            <p class="label">02 / THE HYPE INDEX</p>
+            <h2>Culture in motion.</h2>
+            <p>Trend analysis coming soon.</p>
+        </section>
+
+        <section id="research">
+            <p class="label">03 / RESEARCH</p>
+            <h2>The death of the underground.</h2>
+            <p>
+                Can a subculture survive its own popularity?
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>POSTHYPE © 2027 — An independent project.</p>
+    </footer>
+
+</body>
+</html>
