@@ -1,148 +1,116 @@
-
-/* POSTHYPE — Visual Identity */
-
-* {
-    box-sizing: border-box;
+:root {
+  --paper: #f2f0e9;
+  --ink: #171717;
+  --rule: #c8c5bc;
 }
-
+* {box-sizing: border-box}
 body {
-    margin: 0;
-    background: #F2F0E9;
-    color: #171717;
-    font-family: Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  margin: auto;
+  width: 90%;
+  max-width: 1550px;
+  font: 16px Arial, sans-serif;
 }
-
-/* Navigation */
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 6%;
-    border-bottom: 1px solid #171717;
+a {color: inherit; text-decoration: none}
+a:hover {text-decoration: underline; text-underline-offset: 4px}
+header, nav, .row, figcaption, .find, .button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-
-h1 {
-    font-size: 32px;
-    letter-spacing: -2px;
-    margin: 0;
-}
-
-nav a {
-    color: #171717;
-    text-decoration: none;
-    font-size: 12px;
-    margin-left: 20px;
-}
-
-nav a:hover {
-    text-decoration: underline;
-}
-
-/* Main content */
-
-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 6%;
-}
-
-section {
-    padding: 60px 0;
-    border-bottom: 1px solid #C8C5BC;
-}
-
+header, section {border-bottom: 1px solid}
+header {padding: 23px 0}
+.logo {font-size: 36px; font-weight: 1000; letter-spacing: -.085em}
+nav {gap: 3vw}
+nav, .find, .button, .row a, button {font-size: 14px; font-weight: 600}
+.find {gap: 8px}
+[aria-current] {text-decoration: underline; text-underline-offset: 5px}
+section {padding: 35px 0 55px}
 .hero {
-    padding: 100px 0;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 4vw 0;
+  align-items: center;
 }
-
-.hero h2 {
-    font-size: clamp(48px, 9vw, 110px);
-    letter-spacing: -0.07em;
-    line-height: 0.95;
-    margin: 30px 0;
+.label, h2, small, figcaption, footer, label, #result-count {
+  text-transform: uppercase;
+  font: 12px/1.4 'Courier New', monospace;
+  letter-spacing: .06em;
 }
-
-.label {
-    font-family: monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #666660;
+.dot::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  margin-right: 12px;
 }
-
-h2 {
-    font-size: 36px;
-    letter-spacing: -1.5px;
+h1 {
+  font-size: min(6.65vw, 114px);
+  line-height: .94;
+  letter-spacing: -.079em;
+  margin: .36em 0 .3em;
 }
-
-h3 {
-    font-family: Georgia, serif;
-    font-size: 30px;
-    font-weight: normal;
+em {font: italic 1.09em/.93 'Times New Roman', serif; letter-spacing: -.065em}
+p {line-height: 1.48; max-width: 61ch}
+.hero p {font-size: clamp(16px, 1.3vw, 21px); width: 83%; max-width: 43ch}
+.button {
+  display: inline-flex;
+  background: var(--ink);
+  color: var(--paper);
+  gap: 32px;
+  padding: 13px 20px;
+  margin-top: 12px;
+  transition: background .2s;
 }
-
-p {
-    max-width: 600px;
-    line-height: 1.7;
+.button:hover {background: #393934; text-decoration: none}
+.button span {font-size: 22px; line-height: 1}
+figure, h2 {margin: 0}
+img {display: block; width: 100%; aspect-ratio: 1.62; object-fit: cover; object-position: 61% center}
+figcaption, small, footer, #result-count {color: #595952; font-size: 11px}
+figcaption {margin-top: 10px}
+h2 {font-size: 14px; font-weight: bold}
+h3, #term {font: 44px/1.08 'Times New Roman', serif; letter-spacing: -.045em; margin: 26px 0 10px; text-transform: none}
+#entries {display: grid; grid-template-columns: repeat(3,1fr); margin-top: 32px; row-gap: 35px}
+article {padding: 0 2.4vw; border-left: 1px solid var(--rule)}
+article:nth-child(3n+1) {padding-left: 0; border: none}
+article:last-child:nth-child(3n), article:nth-child(3n) {padding-right: 0}
+article a {display: block; position: relative}
+article a::after {content: '→'; transform: rotate(-45deg); position: absolute; right: 0; top: 0; font-size: 21px}
+article a:hover {text-decoration: none}
+article a:hover h3 {text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px}
+article h3 {margin-top: 16px; font-size: clamp(28px,3.1vw,53px)}
+article p {margin-top: 0}
+footer {padding: 30px 0}
+.controls {display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-top: 36px}
+input, select, button {
+  background: transparent;
+  border: 1px solid;
+  padding: 12px;
+  color: inherit;
+  border-radius: 0;
 }
-
-article {
-    padding: 20px 0;
-    border-bottom: 1px solid #C8C5BC;
-}
-
-footer {
-    padding: 30px 6%;
-    font-family: monospace;
-    font-size: 11px;
-}
-
-/* Mobile screens */
-
-@media (max-width: 600px) {
-    header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    nav a {
-        margin-left: 0;
-        margin-right: 15px;
-    }
-
-    .hero {
-        padding: 60px 0;
-    }
-}
-
-label[for="search"] {
-    display: block;
-    font-family: monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-
-#search {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 16px;
-    background: transparent;
-    border: 1px solid #C8C5BC;
-    color: #171717;
-    font-family: monospace;
-    font-size: 14px;
-    border-radius: 0;
-}
-
-#search:focus {
-    outline: 1px solid #171717;
-}
-
-#result-count {
-    font-family: monospace;
-    font-size: 11px;
-    color: #858580;
-    margin: 15px 0;
+input, select {display: block; margin-top: 8px; width: 100%; height: 48px; font: 16px Arial,sans-serif}
+button {float: right; cursor: pointer}
+dialog {width: min(92%,560px); background: var(--paper); color: inherit; border: 1px solid; padding: 32px}
+dialog::backdrop {background: #17171799}
+dialog a {display: inline-block; margin: 10px 18px 0 0}
+dialog small {display: block; margin-top: 12px}
+dialog p {margin: 5px 0 22px}
+@media(max-width: 850px) {
+  header {flex-wrap: wrap; gap: 18px; padding: 16px 0}
+  nav {order: 3; width: 100%}
+  .hero {grid-template-columns: 100%; gap: 32px; padding: 36px 0}
+  h1 {font-size: 14vw}
+  .hero p {width: 100%}
+  #entries {grid-template-columns: 1fr; gap: 0}
+  article:nth-child(n) {padding: 20px 0; border: none; border-top: 1px solid var(--rule)}
+  article h3 {font-size: 36px}
+  .controls {grid-template-columns: 1fr 1fr}
+  label:first-child {grid-column: 1/-1}
+  .row {flex-wrap: wrap; gap: 10px}
+  .row a, h2, nav {font-size: 13px}
+  figcaption {font-size: 10px}
+  dialog {padding: 20px}
 }

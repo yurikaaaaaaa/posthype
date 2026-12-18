@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>POSTHYPE — Lexicon</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">POSTHYPE.</a>
+  <nav aria-label="Main">
+    <a aria-current="page" href="lexicon.html">Lexicon</a>
+    <a href="./#index">Hype Index</a>
+    <a href="./#research">Research</a>
+    <a href="./#about">About</a>
+  </nav>
+  <a class="find" href="lexicon.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Search</a>
+</header>
+<main>
+  <section class="catalogue">
+    <div class="label dot">01 / Streetwear lexicon</div>
+    <h1>The lexicon</h1>
+    <div class="controls">
+      <label>Search the archive<input type="search" id="search" placeholder="Enter a word or concept…"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Sort by<select id="sort"><option value="1">A–Z</option><option value="-1">Z–A</option></select></label>
+    </div>
+    <p id="result-count" role="status">Loading entries…</p>
+    <div id="entries"></div>
+  </section>
+</main>
+<footer>POSTHYPE. &nbsp; / &nbsp; Independent cultural archive</footer>
+<dialog aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
+</body>
+</html>

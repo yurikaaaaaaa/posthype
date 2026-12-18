@@ -1,0 +1,442 @@
+[
+  {
+    "id": "001",
+    "word": "Grail",
+    "category": "Objects",
+    "definition": "A highly coveted, often rare garment.",
+    "interpretation": "The designation depends on who is looking. A cheap shirt can be someone’s grail.",
+    "examples": [
+      "That tour tee is my grail."
+    ],
+    "related": [
+      "Archive",
+      "Scarcity"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "002",
+    "word": "Archive",
+    "category": "Objects",
+    "definition": "Historically significant or collectible pieces from previous fashion collections.",
+    "interpretation": "Calling a garment archive can suggest curatorial value even in a sales listing.",
+    "examples": [
+      "The stylist pulled a coat from the designer’s archive."
+    ],
+    "related": [
+      "Provenance",
+      "Grail"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "003",
+    "word": "Gorpcore",
+    "category": "Aesthetics",
+    "definition": "An aesthetic that incorporates functional outdoor clothing into everyday fashion.",
+    "interpretation": "A shell jacket can signal familiarity with outdoor culture on a city street.",
+    "examples": [
+      "The trail shoes give this look a gorpcore feel."
+    ],
+    "related": [
+      "Techwear",
+      "Normcore"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "004",
+    "word": "Deadstock",
+    "category": "Commerce",
+    "definition": "Unsold inventory or, in sneaker resale, a pair described as unworn.",
+    "interpretation": "Sellers may disagree about whether trying shoes on affects this label.",
+    "examples": [
+      "The listing describes the pair as deadstock."
+    ],
+    "related": [
+      "Resell",
+      "Provenance"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "005",
+    "word": "Normcore",
+    "category": "Aesthetics",
+    "definition": "A deliberate embrace of ordinary, familiar clothing.",
+    "interpretation": "Recognizing deliberate ordinariness may itself require insider knowledge.",
+    "examples": [
+      "The plain fleece and jeans read as normcore."
+    ],
+    "related": [
+      "Gorpcore",
+      "Quiet Luxury"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "006",
+    "word": "Blokecore",
+    "category": "Aesthetics",
+    "definition": "Everyday styling built around football shirts and casual staples like denim.",
+    "interpretation": "A jersey can carry club loyalty and aesthetic appeal at once.",
+    "examples": [
+      "The vintage kit anchors a blokecore outfit."
+    ],
+    "related": [
+      "Fitpic",
+      "Authenticity"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "007",
+    "word": "Techwear",
+    "category": "Aesthetics",
+    "definition": "Clothing and styling emphasizing technical materials, movement and utility.",
+    "interpretation": "Visible hardware can make the promise of function part of the look.",
+    "examples": [
+      "I look for ventilation in techwear jackets."
+    ],
+    "related": [
+      "Gorpcore",
+      "Darkwear"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "008",
+    "word": "Darkwear",
+    "category": "Aesthetics",
+    "definition": "A loose term for dark, often layered outfits with pronounced silhouettes.",
+    "interpretation": "A shared palette can bring otherwise distinct styles under one name.",
+    "examples": [
+      "The long black layers suit a darkwear wardrobe."
+    ],
+    "related": [
+      "Techwear",
+      "Deconstruction"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "009",
+    "word": "Indie Sleaze",
+    "category": "Aesthetics",
+    "definition": "A retrospective label for dishevelled party looks associated with indie music and flash photography.",
+    "interpretation": "The label groups clothing with a way of photographing it.",
+    "examples": [
+      "The editorial revisits indie sleaze with torn tights and metallic flats."
+    ],
+    "related": [
+      "Underground",
+      "Fitpic"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "010",
+    "word": "Quiet Luxury",
+    "category": "Aesthetics",
+    "definition": "An approach to high-end dressing that emphasizes cut and material with minimal visible branding.",
+    "interpretation": "Subtle status cues reward those able to recognize them.",
+    "examples": [
+      "A logo-free cashmere coat illustrates quiet luxury."
+    ],
+    "related": [
+      "Normcore",
+      "Scarcity"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "011",
+    "word": "Hypebeast",
+    "category": "Community",
+    "definition": "A person perceived to pursue highly publicized fashion releases.",
+    "interpretation": "The word often passes judgment on someone else’s motives.",
+    "examples": [
+      "They called me a hypebeast for queuing overnight."
+    ],
+    "related": [
+      "Authenticity",
+      "Resell"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "012",
+    "word": "Fitpic",
+    "category": "Community",
+    "definition": "A photograph shared to show an outfit.",
+    "interpretation": "Pose and setting shape how viewers read the clothes.",
+    "examples": [
+      "I took a fitpic before leaving home."
+    ],
+    "related": [
+      "Blokecore",
+      "Hypebeast"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "013",
+    "word": "Deconstruction",
+    "category": "Design",
+    "definition": "A design approach that exposes or rearranges conventions of garment construction.",
+    "interpretation": "Exposed seams invite attention to the work of making clothes.",
+    "examples": [
+      "An inside-out lining suggests deconstruction."
+    ],
+    "related": [
+      "Bricolage",
+      "Anti-fashion"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "014",
+    "word": "Anti-fashion",
+    "category": "Design",
+    "definition": "Dress or design that challenges prevailing fashion conventions.",
+    "interpretation": "A gesture of refusal can become a recognizable style.",
+    "examples": [
+      "The show framed unfinished hems as anti-fashion."
+    ],
+    "related": [
+      "Deconstruction",
+      "Underground"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "015",
+    "word": "Provenance",
+    "category": "Commerce",
+    "definition": "The documented history of a garment’s origin and ownership.",
+    "interpretation": "Records can connect a piece to a collection or a particular wearer.",
+    "examples": [
+      "The original receipt helps establish provenance."
+    ],
+    "related": [
+      "Archive",
+      "Authenticity"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "016",
+    "word": "Scarcity",
+    "category": "Commerce",
+    "definition": "Limited availability of a garment relative to demand.",
+    "interpretation": "A restricted release can turn access into a status marker.",
+    "examples": [
+      "The small production run contributed to scarcity."
+    ],
+    "related": [
+      "Grail",
+      "Resell"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "017",
+    "word": "Resell",
+    "category": "Commerce",
+    "definition": "To sell a previously purchased item to another buyer.",
+    "interpretation": "Expected resale prices may influence the initial purchase.",
+    "examples": [
+      "I plan to resell the jacket."
+    ],
+    "related": [
+      "Deadstock",
+      "Scarcity"
+    ],
+    "partOfSpeech": "verb",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "018",
+    "word": "Bricolage",
+    "category": "Design",
+    "definition": "Making a new arrangement from materials or signs already at hand.",
+    "interpretation": "Reusing familiar objects can change their social meaning.",
+    "examples": [
+      "The belt made of shoelaces is an example of bricolage."
+    ],
+    "related": [
+      "Deconstruction",
+      "Anti-fashion"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "019",
+    "word": "Authenticity",
+    "category": "Community",
+    "definition": "A judgment that an object is genuine or that participation in a scene is sincere.",
+    "interpretation": "The two senses can diverge when a genuine item is worn by a perceived outsider.",
+    "examples": [
+      "The group debated the campaign’s authenticity."
+    ],
+    "related": [
+      "Provenance",
+      "Underground"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  },
+  {
+    "id": "020",
+    "word": "Underground",
+    "category": "Community",
+    "definition": "A cultural scene operating outside dominant channels of exposure.",
+    "interpretation": "Who considers a scene hidden depends on where they look.",
+    "examples": [
+      "The zine covers the local underground."
+    ],
+    "related": [
+      "Authenticity",
+      "Anti-fashion"
+    ],
+    "partOfSpeech": "noun",
+    "status": "Draft",
+    "pronunciation": null,
+    "etymology": null,
+    "earliestUsage": null,
+    "historicalContext": null,
+    "sources": [],
+    "popularity": []
+  }
+]

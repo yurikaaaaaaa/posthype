@@ -1,96 +1,59 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POSTHYPE — Cultural Archive</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>POSTHYPE — Independent Cultural Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>POSTHYPE.</h1>
-
-        <nav>
-            <a href="#lexicon">Lexicon</a>
-            <a href="#index">Hype Index</a>
-            <a href="#research">Research</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="hero">
-            <p class="label">INDEPENDENT CULTURAL ARCHIVE / 001</p>
-
-            <h2>What comes<br>after hype?</h2>
-
-            <p>
-                An investigation into streetwear,
-                language, identity, and the evolution
-                of underground culture.
-            </p>
-        </section>
-
-        <section id="lexicon">
-            <p class="label">01 / THE LEXICON</p>
-
-            <h2>The language of dressing.</h2>
-
-<label for="search">SEARCH THE ARCHIVE</label>
-
-<input
-    type="search"
-    id="search"
-    placeholder="Enter a word or concept..."
->
-
-<p id="result-count">3 entries found</p>
-
-            <article>
-                <h3>Grail</h3>
-                <p>A highly coveted, often rare garment.</p>
-            </article>
-
-            <article>
-                <h3>Archive</h3>
-                <p>
-                    Historically significant or collectible
-                    pieces from previous fashion collections.
-                </p>
-            </article>
-
-            <article>
-                <h3>Gorpcore</h3>
-                <p>
-                    An aesthetic that incorporates functional
-                    outdoor clothing into everyday fashion.
-                </p>
-            </article>
-        </section>
-
-        <section id="index">
-            <p class="label">02 / THE HYPE INDEX</p>
-            <h2>Culture in motion.</h2>
-            <p>Trend analysis coming soon.</p>
-        </section>
-
-        <section id="research">
-            <p class="label">03 / RESEARCH</p>
-            <h2>The death of the underground.</h2>
-            <p>
-                Can a subculture survive its own popularity?
-            </p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>POSTHYPE © 2027 — An independent project.</p>
-    </footer>
-<script src="app.js"></script>
+<header>
+  <a class="logo" href="./">POSTHYPE.</a>
+  <nav aria-label="Main">
+    <a href="lexicon.html">Lexicon</a>
+    <a href="./#index">Hype Index</a>
+    <a href="./#research">Research</a>
+    <a href="./#about">About</a>
+  </nav>
+  <a class="find" href="lexicon.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Search</a>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="label dot">Independent cultural archive</div>
+      <h1>What comes<br><em>after hype?</em></h1>
+      <p>POSTHYPE investigates how the language of streetwear changes when underground culture goes mainstream.</p>
+      <a class="button" href="lexicon.html">Explore the lexicon <span>→</span></a>
+    </div>
+    <figure>
+      <img src="shell.jpg" alt="Illustration of a black technical shell jacket against mountain peaks">
+      <figcaption><a href="lexicon.html#003">Fig. 01 &nbsp; / &nbsp; Gorpcore →</a><span>AI illustration</span></figcaption>
+    </figure>
+  </section>
+  <section id="lexicon">
+    <div class="row"><h2>01 &nbsp; / &nbsp; Featured lexicon</h2><a href="lexicon.html">View all entries →</a></div>
+    <div id="entries" aria-live="polite">Loading entries…</div>
+  </section>
+  <section id="index">
+    <h2>02 &nbsp; / &nbsp; Hype Index</h2>
+    <h3>Culture in motion.</h3>
+    <p>Coming soon. A comparison of search interest in fashion aesthetics over time.</p>
+  </section>
+  <section id="research">
+    <h2>03 &nbsp; / &nbsp; Research journal</h2>
+    <h3>The Death of the Underground</h3>
+    <p>Can a subculture survive its own popularity?</p>
+    <small>Planned essay · Unpublished</small>
+  </section>
+  <section id="about">
+    <h2>04 &nbsp; / &nbsp; About</h2>
+    <h3>The language of dressing.</h3>
+    <p>POSTHYPE is an independent digital humanities project studying how young people use clothing to express identity and belonging. What happens to that language when brands start selling it?</p>
+    <p>The lexicon pairs working definitions with critical readings. Examples are written for illustration. Historical claims and first uses await source verification.</p>
+  </section>
+</main>
+<footer>POSTHYPE. &nbsp; / &nbsp; Independent cultural archive</footer>
+<dialog aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
 </body>
 </html>
