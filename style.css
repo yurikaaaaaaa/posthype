@@ -115,3 +115,34 @@ footer {
         padding: 60px 0;
     }
 }
+
+label[for="search"] {
+    display: block;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+#search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid #C8C5BC;
+    color: #171717;
+    font-family: monospace;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+#search:focus {
+    outline: 1px solid #171717;
+}
+
+#result-count {
+    font-family: monospace;
+    font-size: 11px;
+    color: #858580;
+    margin: 15px 0;
+}
