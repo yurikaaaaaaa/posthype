@@ -1,0 +1,117 @@
+
+/* POSTHYPE — Visual Identity */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F2F0E9;
+    color: #171717;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 6%;
+    border-bottom: 1px solid #171717;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -2px;
+    margin: 0;
+}
+
+nav a {
+    color: #171717;
+    text-decoration: none;
+    font-size: 12px;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main content */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 6%;
+}
+
+section {
+    padding: 60px 0;
+    border-bottom: 1px solid #C8C5BC;
+}
+
+.hero {
+    padding: 100px 0;
+}
+
+.hero h2 {
+    font-size: clamp(48px, 9vw, 110px);
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+    margin: 30px 0;
+}
+
+.label {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #666660;
+}
+
+h2 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+}
+
+h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+p {
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+article {
+    padding: 20px 0;
+    border-bottom: 1px solid #C8C5BC;
+}
+
+footer {
+    padding: 30px 6%;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* Mobile screens */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+}
