@@ -1,10 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>POSTHYPE — Independent Cultural Archive</title>
-  <style>:root {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POSTHYPE — Independent cultural archive</title><style>:root {
   --paper: #f2f0e9;
   --ink: #171717;
   --rule: #c8c5bc;
@@ -162,29 +156,151 @@ td,th,caption {padding:10px 0;border-bottom:1px solid var(--rule)}
   #map {aspect-ratio:auto;height:400px}
   .stages p {margin:8px 0}
 }
-</style>
-  
-  
-  
-</head>
-<body><template id="index-view">
-<header>
-  <a class="logo" href="./">POSTHYPE.</a>
-  <nav aria-label="Main">
-    <a href="?page=lexicon">Lexicon</a>
-    <a href="./#index">Hype Index</a>
-    <a href="?page=archive">Archive</a>
-    <a href="./#research">Research</a>
-    <a href="./#about">About</a>
-  </nav>
-  <a class="find" href="?page=lexicon#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Search</a>
-</header>
-<main>
+
+/* Edition four */
+.night {--paper:#191918;--ink:#efeee7;--rule:#4b4a45;color-scheme:dark}
+.night :is(small,figcaption,footer,#result-count) {color:#bebeb7}
+.night .plot {background:#f2f0e9}
+button {float:none}
+header {gap:20px}
+header nav {gap:clamp(12px,2vw,36px)}
+header nav a {white-space:nowrap}
+.actions {display:flex;gap:12px}
+.actions button,#foot {padding:5px 0;border:0;background:transparent!important;color:var(--ink)!important}
+.actions button:hover {text-decoration:underline}
+#finder form,#reader form,#plate form,dialog form {text-align:right}
+#finder {width:min(740px,94%);max-height:85dvh}
+#results {height:45vh;overflow:auto}
+#results a,.essay-link {display:block;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--rule);text-align:left}
+#results a:hover,.essay-link:hover {text-decoration:underline;text-underline-offset:4px}
+#results small {display:inline}
+#results small::after {content:' '}
+#reader {width:min(760px,94%);padding:5vw}
+#essay h2 {font:clamp(34px,5vw,68px)/1 Georgia,serif;text-transform:none;letter-spacing:-.045em;margin:28px 0}
+#essay p,.intro,#contexts p {font:clamp(19px,1.65vw,26px)/1.5 Georgia,serif}
+#foot {vertical-align:super}
+#reference {line-height:1.6;border-block:1px solid var(--rule);padding:20px 0}
+.essay-link {font:clamp(20px,2.5vw,40px)/1.25 Georgia,serif;letter-spacing:-.035em;white-space:pre-wrap}
+#formats button {padding:7px 12px}
+#entries.list,#entries.catalogue {display:block}
+#entries:is(.list,.catalogue) article {padding:15px 0;border:none;border-top:1px solid var(--rule)}
+#entries:is(.list,.catalogue) article a {display:grid;grid-template-columns:1fr 2fr 2fr 75px;align-items:center;gap:18px}
+#entries.list article a {grid-template-columns:1fr 2fr 75px}
+#entries.list p {display:none}
+#entries:is(.list,.catalogue) :is(h3,p) {margin:0}
+#entries:is(.list,.catalogue) h3 {font-size:28px}
+article h3 {overflow-wrap:anywhere}
+#entries article a>small:first-child {display:block;padding-right:28px}
+#series label {display:flex;align-items:center;gap:6px;cursor:pointer}
+#series input {width:18px;height:18px;margin:0;accent-color:var(--ink)}
+#peaks p {margin:0}
+#peaks {flex-direction:column;align-items:start}
+.record {display:grid;grid-template-columns:25% 1fr;padding:32px 0;border-top:1px solid var(--rule)}
+.record h3 {margin-top:0}
+#cases,#issues {margin:36px 0}
+#case,#anatomy {padding:32px 0;border-block:1px solid var(--rule)}
+.branch {display:flex;align-items:center;justify-content:space-between;gap:18px;margin:35px 0}
+.branch a {font:clamp(22px,3vw,46px) Georgia,serif;text-decoration:underline;text-underline-offset:5px}
+.branch span {flex:1;display:flex;align-items:center;gap:10px;font:12px monospace;text-transform:uppercase}
+.branch span:before,.branch span:after {content:'';flex:1;border-top:1px solid}
+.plates {display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0}
+.plates button {padding:0 0 18px;text-align:left;border:none;border-bottom:1px solid var(--rule)}
+.plates button:hover:not(:disabled) {color:inherit;background:none;text-decoration:underline}
+.plates img,#object img {object-fit:contain;aspect-ratio:1;background:#e7e5df}
+.plates button:hover img {filter:contrast(1.1)}
+.plates small,.plates b {display:block;margin-top:12px}
+.plates b {font:26px Georgia,serif}
+#drawing {position:relative}
+#drawing svg {display:block;width:100%}
+#drawing button {position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:34px;height:34px;padding:0}
+#drawing button:not(:hover,[aria-pressed=true]) {background:var(--paper)}
+#contexts {max-height:48vh;overflow:auto}
+#contexts p {margin:8px 0;overflow-wrap:anywhere}
+#freq button {padding:6px;border:none;max-width:35vw;overflow-wrap:anywhere}
+#freq tr td:first-child {text-align:left}
+#path a,aside a {text-decoration:underline}
+#map {aspect-ratio:auto;height:420px}
+#map button,#map strong {font-size:12px;max-width:31%}
+#map strong {max-width:32%}
+#map button {line-height:1.15}
+#map button:nth-child(n) {overflow-wrap:anywhere}
+#events {display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory}
+#events>div:not([hidden]) {display:flex;flex-direction:column;min-width:min(360px,90%);scroll-snap-align:start}
+#events>div[hidden] {display:none}
+#events small {display:block;margin-bottom:12px}
+#events {scrollbar-color:var(--ink) var(--rule)}
+#events>div p {margin-bottom:6px}
+#map svg {display:block}
+#map button {padding:9px 4px}
+#part p {max-width:42ch}
+.workspace>h1 {font-size:clamp(44px,8vw,120px)}
+#lucky {font-weight:normal}
+@media(max-width:1100px){
+  header {flex-wrap:wrap;gap:12px}
+  header nav {order:3;width:100%;flex-wrap:wrap;gap:14px}
+}
+@media(max-width:760px){
+  .plates {grid-template-columns:repeat(2,1fr);gap:12px}
+  .plates b {font-size:21px}
+  .record {grid-template-columns:100%;gap:16px}
+  .branch {flex-direction:column;align-items:start}
+  .branch span::before {content:'↓';border:0}
+  #entries:is(.list,.catalogue) article a {display:block}
+  #entries:is(.list,.catalogue) article h3 {margin:10px 0}
+  .actions button {font-size:12px}
+  header nav {gap:12px;font-size:13px;justify-content:start}
+  #map button,#map strong {font-size:11px}
+  #reader {padding:22px}
+  .tools {gap:8px}
+  .tools button {padding:10px}
+}
+@media print{
+  :root,.night {--ink:black;--paper:white;--rule:#999;color-scheme:light}
+  body {width:100%;font-size:11pt}
+  header,footer,button,.tools,.controls,textarea,input,select,#formats {display:none!important}
+  body:has(dialog[open]) :is(main,section):not(:has(dialog[open])),body:has(dialog[open]) section:has(dialog[open])>*:not(dialog) {display:none}
+  dialog[open] {position:static;max-height:none;overflow:visible;border:0;width:100%}
+  dialog::backdrop {background:white}
+  #events {display:block;overflow:visible}
+  #events>div {min-width:0}
+  .record,article,#events>div {break-inside:avoid}
+  .plates button {display:block!important}
+  #contexts {overflow:visible;max-height:none}
+}
+[hidden] {display:none!important}
+#reading+label {display:block;margin-top:20px}
+#entry form {float:right}
+#entry #term {clear:both}
+#entry #term:focus {outline:0}
+#entry #detail a {text-decoration:underline}
+@media(max-width:480px){#map {height:485px} #map button {font-size:10px}}
+.trace {display:flex;gap:3px;height:134px;margin:20px 0 10px;border-bottom:1px solid;align-items:flex-end}
+.trace button {background:var(--ink);border:0;flex:1;padding:0}
+.trace button:hover,.trace button:focus {opacity:.5}
+.fork {display:grid;grid-template-columns:1fr 2fr;align-items:center;padding:24px 0;border-top:1px solid var(--rule);gap:20px}
+.fork div {display:grid;border-left:1px solid;gap:12px}
+.fork a:before {display:inline-block;width:30px;height:1px;content:'';background:var(--ink);vertical-align:middle;margin-right:10px}
+#reader textarea {text-transform:none;letter-spacing:normal}
+#writing {min-height:300px;font:20px/1.6 Georgia,serif}
+#reader label {display:block;margin-top:15px}
+#reader details {margin-top:18px}
+@media print {
+ #mount:has(~dialog[open]) {display:none}
+ #essay details {display:none}
+ #reader[open] {position:absolute;inset:0;max-height:none}
+ #reader #reference {display:block!important}
+}
+</style></head><body>
+<header><a class="logo" href="./">POSTHYPE.</a>
+<nav aria-label="Main"><a href="?page=lexicon">Lexicon</a><a href="?page=archive">Archive</a><a href="?page=objects">Objects</a><a href="?page=field">Field studies</a><a href="?page=lab">Lab</a><a href="./#index">Hype Index</a><a href="?page=journal">Journal</a><a href="?page=books">Reading</a></nav>
+<div class="actions"><button id="theme">Dark</button><button id="find">Search /</button></div></header>
+<dialog aria-label="Search everything" id="finder"><form method="dialog"><button>Close ×</button></form><label>Search the collection<input id="query" type="text" placeholder="A word, garment, collection or author"></label><div class="tools"><button id="lucky">Archive roulette →</button></div><div id="results"></div></dialog>
+<template id="index-view"><main>
   <section class="hero">
     <div>
       <div class="label dot">Independent cultural archive</div>
       <h1>What comes<br><em>after hype?</em></h1>
-      <p>POSTHYPE investigates how the language of streetwear changes when underground culture goes mainstream.</p>
+      <p>A jacket goes from the trail to the train. Who starts calling it gorpcore, and when does the wearer stop?</p>
       <a class="button" href="?page=lexicon">Explore the lexicon <span>→</span></a>
     </div>
     <figure>
@@ -196,18 +312,18 @@ td,th,caption {padding:10px 0;border-bottom:1px solid var(--rule)}
     <div class="row"><h2>01 &nbsp; / &nbsp; Featured lexicon</h2><a href="?page=lexicon">View all entries →</a></div>
     <div id="entries" aria-live="polite">Loading entries…</div>
   </section>
-  <section><h2>Fieldwork &nbsp; / &nbsp; Interactive archive</h2><h3>Follow a thread.</h3><div class="tools"><a href="?page=archive">Semantic Atlas →</a><a href="?page=archive#designers">Designer Archive →</a><a href="?page=archive#timeline">Subculture Timeline →</a><a href="?page=archive#study">Mainstreaming Index →</a></div></section>
+  <section><h2>Fieldwork &nbsp; / &nbsp; Interactive archive</h2><h3>The clothes, up close.</h3><div class="tools"><a href="?page=objects">Contact sheet →</a><a href="?page=field">Field studies →</a><a href="?page=lab">Language lab →</a><a href="?page=archive">Semantic Atlas →</a><a href="?page=archive#designers">Designer Archive →</a><a href="?page=archive#timeline">Subculture Timeline →</a><a href="?page=archive#study">Mainstreaming Index →</a></div></section>
   <section id="index">
     <h2>02 &nbsp; / &nbsp; Hype Index</h2>
-    <h3>Culture in motion.</h3>
-    <p>Compare relative search interest within one Google Trends export. Values are normalized from 0 to 100 for that comparison. Separate exports have different scales. Searches cannot measure adoption or belonging.</p>
+    <h3>Who’s looking?</h3>
+    <p>Start with monthly views of English Wikipedia articles, January 2024 through December 2025. A visit tells us someone opened a page. It tells us little about the contents of their wardrobe.</p><div class="tools" id="series"></div><div class="tools"><button id="wiki">Plot selected articles</button><button id="downloadData">Download pageviews</button></div><details><summary>Pageview sources and calculations</summary><p>Wikimedia Pageviews API, all access methods, user traffic. Each series covers one article title. Redirects, title changes and press coverage affect the totals. We report the first peak, months at or above half that peak, the final value relative to the peak and the largest recovery after a later low. A recovery does not establish a revival.</p><div class="tools" id="sources"></div></details><p>Alternatively, compare relative search interest within one Google Trends export. Values are normalized from 0 to 100 for that comparison. Separate exports have different scales. Searches cannot measure adoption or belonging.</p>
     <div class="tools"><label>Import CSV<input type="file" id="csv" accept=".csv"></label><button id="demo">Restore demo</button></div><p role="alert" id="problem"></p><strong id="dataset"></strong><div class="plot"><canvas id="chart" aria-label="Interest over time" role="img"></canvas></div><div id="peaks"></div><details><summary>Method and file format</summary><p>Use an English Google Trends Interest over time CSV containing up to five terms together. Each upload replaces the comparison and stays on your device. Select a legend item to hide a line. We show the first maximum. Values below one plot at 0.5. Zero can mean insufficient data.</p></details>
   </section>
   <section id="research">
     <h2>03 &nbsp; / &nbsp; Research journal</h2>
     <h3>The Death of the Underground</h3>
     <p>Can a subculture survive its own popularity?</p>
-    <small>Planned essay · Unpublished</small>
+    <small>Planned essay · Unpublished</small><div class="tools"><a href="?page=journal">Browse three issues →</a><a href="?page=books">Reading room →</a></div>
   </section>
   <section id="about">
     <h2>04 &nbsp; / &nbsp; About</h2>
@@ -215,22 +331,7 @@ td,th,caption {padding:10px 0;border-bottom:1px solid var(--rule)}
     <p>POSTHYPE is an independent digital humanities project studying how young people use clothing to express identity and belonging. What happens to that language when brands start selling it?</p>
     <p>The lexicon pairs working definitions with critical readings. Examples are written for illustration. Historical claims and first uses await source verification.</p>
   </section>
-</main>
-<footer>POSTHYPE. &nbsp; / &nbsp; Independent cultural archive</footer>
-<dialog aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
-</template><template id="lexicon-view">
-<header>
-  <a class="logo" href="./">POSTHYPE.</a>
-  <nav aria-label="Main">
-    <a aria-current="page" href="?page=lexicon">Lexicon</a>
-    <a href="./#index">Hype Index</a>
-    <a href="?page=archive">Archive</a>
-    <a href="./#research">Research</a>
-    <a href="./#about">About</a>
-  </nav>
-  <a class="find" href="?page=lexicon#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Search</a>
-</header>
-<main>
+</main></template><template id="lexicon-view"><main>
   <section class="catalogue">
     <div class="label dot">01 / Streetwear lexicon</div>
     <h1>The lexicon</h1>
@@ -240,43 +341,29 @@ td,th,caption {padding:10px 0;border-bottom:1px solid var(--rule)}
       <label>Sort by<select id="sort"><option value="1">A–Z</option><option value="-1">Z–A</option></select></label>
     </div>
     <div class="tools"><button id="saved" aria-pressed="false">Saved</button><button id="random">Random entry</button><button id="reset">Reset filters</button><button id="export" disabled>Download notebook</button></div><small class="notice">Notes stay in this browser. Export before switching devices.</small>
+    <div class="tools" id="formats"><button aria-pressed="true">Grid</button><button>List</button><button>Catalogue</button></div><details><summary>Recently viewed</summary><div class="tools" id="recent"></div></details>
     <p id="result-count" role="status">Loading entries…</p>
     <div id="entries"></div>
   </section>
-</main>
-<footer>POSTHYPE. &nbsp; / &nbsp; Independent cultural archive</footer>
-<dialog aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
-</template><template id="archive-view">
-<header>
-  <a class="logo" href="./">POSTHYPE.</a>
-  <nav aria-label="Main">
-    <a href="?page=lexicon">Lexicon</a>
-    <a href="./#index">Hype Index</a>
-    <a aria-current="page" href="?page=archive">Archive</a>
-    <a href="./#research">Research</a>
-    <a href="./#about">About</a>
-  </nav>
-  <a class="find" href="?page=lexicon#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Search</a>
-</header>
-<main>
+</main></template><template id="archive-view"><main>
 <section id="atlas">
   <div class="label dot">01 / Vocabulary connections</div>
   <h1>Semantic Atlas</h1>
-  <div class="tools"><a href="#designers">Designers ↓</a><a href="#timeline">Timeline ↓</a><a href="#study">Mainstreaming Index ↓</a></div>
+  <div class="tools"><a href="#designers">Designers ↓</a><a href="#timeline">Timeline ↓</a><a href="?page=field">Genealogy →</a><a href="#study">Mainstreaming Index ↓</a></div>
   <div class="spread">
     <div>
       <label>Explore a term<select id="focus"></select></label>
       <div id="reading" aria-live="polite">Loading the atlas…</div>
-      <p>Choose a neighboring term to recenter the map. Each line represents an editorial link in either direction. Position and distance carry no statistical meaning.</p>
+      <label>Trace a path to<select id="to"></select></label><p id="path"></p><p>Choose a neighboring term to recenter the map. Each line represents an editorial link in either direction. Position and distance carry no statistical meaning.</p>
     </div>
-    <div id="map"></div>
+    <div><div id="map"></div><div id="extra" class="tools"></div></div>
   </div>
 </section>
 <section id="designers">
   <h2>02 / Designer archive</h2>
-  <h3>Six collections, six questions.</h3>
-  <p>Open a file to compare a runway detail with a term in the lexicon. The questions are prompts for your own reading.</p>
-  <div id="files"></div>
+  <h3>After the show.</h3>
+  <p>25 collection files. Open a file to compare a runway detail with a term in the lexicon. The questions are prompts for your own reading.</p>
+  <label>Filter by house, material or season<input id="house" type="search"></label><p id="found" role="status"></p><div id="files"></div>
 </section>
 <section id="timeline">
   <h2>03 / Subculture timeline</h2>
@@ -309,14 +396,429 @@ td,th,caption {padding:10px 0;border-bottom:1px solid var(--rule)}
     <p>We count letter sequences with internal apostrophes as words, ignore case and split hyphenated words. No stemming or sentiment detection. “Never basic” counts as one use of “basic.” Read the context before drawing conclusions. This exercise assigns no score or stage.</p>
   </details>
 </section>
-</main>
-<footer>POSTHYPE. / Independent cultural archive</footer>
-</template><script>
+</main></template><div id="mount"></div><footer>POSTHYPE. / Independent cultural archive &nbsp; <a href="./#about">About</a> &nbsp; <button id="paper">Print</button> &nbsp; Press / to search</footer>
+<dialog id="entry" aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
+<script>
 const page = new URLSearchParams(location.search).get('page');
-const view = ['archive','lexicon'].includes(page) ? page : 'index';
-document.body.append(document.getElementById(view+'-view').content.cloneNode(true));
-const vocabulary = [{"id":"001","word":"Grail","category":"Objects","definition":"A highly coveted, often rare garment.","interpretation":"The designation depends on who is looking. A cheap shirt can be someone’s grail.","examples":["That tour tee is my grail."],"related":["Archive","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"002","word":"Archive","category":"Objects","definition":"Historically significant or collectible pieces from previous fashion collections.","interpretation":"Calling a garment archive can suggest curatorial value even in a sales listing.","examples":["The stylist pulled a coat from the designer’s archive."],"related":["Provenance","Grail"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"003","word":"Gorpcore","category":"Aesthetics","definition":"An aesthetic that incorporates functional outdoor clothing into everyday fashion.","interpretation":"A shell jacket can signal familiarity with outdoor culture on a city street.","examples":["The trail shoes give this look a gorpcore feel."],"related":["Techwear","Normcore"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"004","word":"Deadstock","category":"Commerce","definition":"Unsold inventory or, in sneaker resale, a pair described as unworn.","interpretation":"Sellers may disagree about whether trying shoes on affects this label.","examples":["The listing describes the pair as deadstock."],"related":["Resell","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"005","word":"Normcore","category":"Aesthetics","definition":"A deliberate embrace of ordinary, familiar clothing.","interpretation":"Recognizing deliberate ordinariness may itself require insider knowledge.","examples":["The plain fleece and jeans read as normcore."],"related":["Gorpcore","Quiet Luxury"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"006","word":"Blokecore","category":"Aesthetics","definition":"Everyday styling built around football shirts and casual staples like denim.","interpretation":"A jersey can carry club loyalty and aesthetic appeal at once.","examples":["The vintage kit anchors a blokecore outfit."],"related":["Fitpic","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"007","word":"Techwear","category":"Aesthetics","definition":"Clothing and styling emphasizing technical materials, movement and utility.","interpretation":"Visible hardware can make the promise of function part of the look.","examples":["I look for ventilation in techwear jackets."],"related":["Gorpcore","Darkwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"008","word":"Darkwear","category":"Aesthetics","definition":"A loose term for dark, often layered outfits with pronounced silhouettes.","interpretation":"A shared palette can bring otherwise distinct styles under one name.","examples":["The long black layers suit a darkwear wardrobe."],"related":["Techwear","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"009","word":"Indie Sleaze","category":"Aesthetics","definition":"A retrospective label for dishevelled party looks associated with indie music and flash photography.","interpretation":"The label groups clothing with a way of photographing it.","examples":["The editorial revisits indie sleaze with torn tights and metallic flats."],"related":["Underground","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"010","word":"Quiet Luxury","category":"Aesthetics","definition":"An approach to high-end dressing that emphasizes cut and material with minimal visible branding.","interpretation":"Subtle status cues reward those able to recognize them.","examples":["A logo-free cashmere coat illustrates quiet luxury."],"related":["Normcore","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"011","word":"Hypebeast","category":"Community","definition":"A person perceived to pursue highly publicized fashion releases.","interpretation":"The word often passes judgment on someone else’s motives.","examples":["They called me a hypebeast for queuing overnight."],"related":["Authenticity","Resell"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"012","word":"Fitpic","category":"Community","definition":"A photograph shared to show an outfit.","interpretation":"Pose and setting shape how viewers read the clothes.","examples":["I took a fitpic before leaving home."],"related":["Blokecore","Hypebeast"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"013","word":"Deconstruction","category":"Design","definition":"A design approach that exposes or rearranges conventions of garment construction.","interpretation":"Exposed seams invite attention to the work of making clothes.","examples":["An inside-out lining suggests deconstruction."],"related":["Bricolage","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"014","word":"Anti-fashion","category":"Design","definition":"Dress or design that challenges prevailing fashion conventions.","interpretation":"A gesture of refusal can become a recognizable style.","examples":["The show framed unfinished hems as anti-fashion."],"related":["Deconstruction","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"015","word":"Provenance","category":"Commerce","definition":"The documented history of a garment’s origin and ownership.","interpretation":"Records can connect a piece to a collection or a particular wearer.","examples":["The original receipt helps establish provenance."],"related":["Archive","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"016","word":"Scarcity","category":"Commerce","definition":"Limited availability of a garment relative to demand.","interpretation":"A restricted release can turn access into a status marker.","examples":["The small production run contributed to scarcity."],"related":["Grail","Resell"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"017","word":"Resell","category":"Commerce","definition":"To sell a previously purchased item to another buyer.","interpretation":"Expected resale prices may influence the initial purchase.","examples":["I plan to resell the jacket."],"related":["Deadstock","Scarcity"],"partOfSpeech":"verb","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"018","word":"Bricolage","category":"Design","definition":"Making a new arrangement from materials or signs already at hand.","interpretation":"Reusing familiar objects can change their social meaning.","examples":["The belt made of shoelaces is an example of bricolage."],"related":["Deconstruction","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"019","word":"Authenticity","category":"Community","definition":"A judgment that an object is genuine or that participation in a scene is sincere.","interpretation":"The two senses can diverge when a genuine item is worn by a perceived outsider.","examples":["The group debated the campaign’s authenticity."],"related":["Provenance","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"020","word":"Underground","category":"Community","definition":"A cultural scene operating outside dominant channels of exposure.","interpretation":"Who considers a scene hidden depends on where they look.","examples":["The zine covers the local underground."],"related":["Authenticity","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"021","word":"Ametora","category":"Aesthetics","definition":"Japanese interpretations of American traditional dress, particularly Ivy styles.","interpretation":"Which details survive when campus clothing travels abroad?","examples":["The Ametora display pairs loafers with button-down shirts."],"related":["Ivy","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"022","word":"Ivy","category":"Aesthetics","definition":"Collegiate dress associated with American campuses, soft tailoring and casual sportswear.","interpretation":"A jacket can suggest institutional belonging far from campus.","examples":["The sack jacket gives this outfit an Ivy silhouette."],"related":["Ametora","Quiet Luxury"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"023","word":"Ura-Hara","category":"Community","definition":"Shorthand for the backstreets of Harajuku in Tokyo and the streetwear scene around their independent shops.","interpretation":"A place name can become a claim to insider knowledge.","examples":["The zine maps Ura-Hara through shop flyers."],"related":["Underground","Drop"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"024","word":"Decora","category":"Aesthetics","definition":"A Japanese street style built around dense layers of accessories such as colorful hair clips.","interpretation":"Repetition gives inexpensive objects visual force.","examples":["Star clips cover the fringe in this Decora look."],"related":["Bricolage","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"025","word":"Mori kei","category":"Aesthetics","definition":"A Japanese forest-inspired style using loose layers, soft textures and earthy tones.","interpretation":"An imagined landscape can organize an urban wardrobe.","examples":["Lace peeks out beneath the linen in this mori kei look."],"related":["Dolly kei","Layering"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"026","word":"Dolly kei","category":"Aesthetics","definition":"A Japanese style combining vintage garments with ornate textiles and references to European folk dress.","interpretation":"Mixed references can suggest a past with no single date.","examples":["The embroidered bag completes the dolly kei ensemble."],"related":["Mori kei","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"027","word":"Visual kei","category":"Community","definition":"A Japanese music scene in which many performers use theatrical dress, hair and makeup.","interpretation":"A clothing checklist can obscure the relationship between fans and bands.","examples":["The zine interviews visual kei fans about concert outfits."],"related":["Underground","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"028","word":"Avant-garde","category":"Design","definition":"A label for work that tests prevailing conventions.","interpretation":"What happens when a retail category promises experimentation?","examples":["The store groups experimental tailoring under the avant-garde."],"related":["Deconstruction","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"029","word":"Artisanal","category":"Design","definition":"A descriptor for production involving skilled handwork.","interpretation":"Which workers does the label acknowledge?","examples":["The catalogue calls the painted coat artisanal."],"related":["Boro","Provenance"],"partOfSpeech":"adjective","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"030","word":"Boro","category":"Textiles","definition":"Japanese textiles built up through repeated patching and repair.","interpretation":"Who benefits when collectors prize traces of material hardship?","examples":["This boro panel contains layers of reused cloth."],"related":["Sashiko","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"031","word":"Sashiko","category":"Textiles","definition":"A family of Japanese running-stitch techniques for reinforcement, joining layers and decoration.","interpretation":"A stitch alone cannot establish a textile’s origin.","examples":["Rows of sashiko reinforce the elbow."],"related":["Boro","Visible mending"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"032","word":"Visible mending","category":"Design","definition":"Repair that deliberately leaves the intervention visible.","interpretation":"A repair can become part of the garment’s public identity.","examples":["Contrasting yarn makes this visible mending."],"related":["Sashiko","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"033","word":"Selvedge","category":"Textiles","definition":"The self-finished woven edge of cloth, often displayed at a turned denim cuff.","interpretation":"A cuff can reveal manufacturing details to enthusiasts.","examples":["The white selvedge runs along the outseam."],"related":["Raw denim","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"034","word":"Raw denim","category":"Textiles","definition":"Denim sold without a garment wash after sewing. It may be treated to limit shrinkage.","interpretation":"Photographing fades makes wear a record of ownership.","examples":["The raw denim softened after a month."],"related":["Selvedge","Honeycombs"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"035","word":"Honeycombs","category":"Textiles","definition":"A network of crease fades behind the knees of jeans.","interpretation":"Repeated movement leaves a pattern factories can imitate.","examples":["Honeycombs are forming behind both knees."],"related":["Whiskers","Raw denim"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"036","word":"Whiskers","category":"Textiles","definition":"Fade lines radiating across the upper front of jeans.","interpretation":"Similar marks may record months of sitting or a factory finish.","examples":["Pale whiskers extend across the lap."],"related":["Honeycombs","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"037","word":"Distressing","category":"Design","definition":"Deliberate tearing, abrasion or fading to produce signs of wear.","interpretation":"What does a buyer acquire when wear precedes ownership?","examples":["Distressing exposes white threads at the knee."],"related":["Whiskers","Visible mending"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"038","word":"Overdye","category":"Textiles","definition":"A layer of dye applied to previously colored material.","interpretation":"The earlier shade can complicate the idea of an original finish.","examples":["The black overdye left the stitching orange."],"related":["Garment dye","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"039","word":"Garment dye","category":"Textiles","definition":"Coloring an already sewn garment.","interpretation":"Seams reveal how different fibers absorb color.","examples":["The garment dye settled unevenly around the pockets."],"related":["Overdye","Patina"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"040","word":"Patina","category":"Textiles","definition":"Surface character acquired through handling, exposure or age, especially on leather.","interpretation":"Calling a mark patina can turn a flaw into a selling point.","examples":["The handle has a darker patina than the bag."],"related":["Provenance","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"041","word":"Repro","category":"Objects","definition":"A reproduction of a historical design, often with close attention to construction.","interpretation":"A copy may be valued for fidelity and an original for provenance.","examples":["The repro jacket copies vintage pocket placement."],"related":["Archive","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"042","word":"Sample","category":"Objects","definition":"A garment or shoe made for development, fitting, display or sales presentation.","interpretation":"A production problem can become a collectible variation.","examples":["The fitting sample has longer sleeves."],"related":["Runway piece","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"043","word":"Runway piece","category":"Objects","definition":"A garment associated with a particular runway look, sometimes the actual item worn.","interpretation":"What evidence separates a show garment from a retail version?","examples":["The dealer matched the runway piece to look twelve."],"related":["Sample","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"044","word":"Colorway","category":"Objects","definition":"One arrangement of colors on a product design.","interpretation":"A palette can identify a specific release.","examples":["I prefer the grey colorway."],"related":["Retro","Drop"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"045","word":"Retro","category":"Objects","definition":"In sneaker collecting, a reissue of an earlier shoe design.","interpretation":"Small differences reward familiarity with originals.","examples":["This retro uses a different lining."],"related":["Colorway","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"046","word":"Drop","category":"Commerce","definition":"A product release promoted around a scheduled time.","interpretation":"Shared timing turns shopping into a collective event.","examples":["The next drop opens at noon."],"related":["Raffle","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"047","word":"Raffle","category":"Commerce","definition":"A draw assigning selected participants a chance to buy an item.","interpretation":"Permission to pay can feel like winning.","examples":["I entered the raffle for my size."],"related":["Drop","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"048","word":"Legit check","category":"Community","definition":"An assessment of whether an item is genuine, often requested from fellow collectors.","interpretation":"Who counts as an expert when evidence consists of photographs?","examples":["The seller shared tag photos for a legit check."],"related":["Authenticity","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"049","word":"Silhouette","category":"Design","definition":"The outline formed by a garment or outfit on the body.","interpretation":"An outline can communicate style without logos or colors.","examples":["The short jacket changes the silhouette."],"related":["Layering","Darkwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"050","word":"Layering","category":"Design","definition":"Arranging garments over one another for warmth, volume or contrast.","interpretation":"Which layers are supposed to show?","examples":["Layering different hem lengths creates a stepped outline."],"related":["Silhouette","Mori kei"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]}];
-</script><script crossorigin="anonymous" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script crossorigin="anonymous" integrity="sha384-Jd2/X5FXVKahwaY2nivvw4LfSTg9idSj8yNXWtT4qef0fHSYr6M7M8bJAfbFYoMc" src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script><script>
+const view = ['lexicon','archive','field','books','journal','lab','objects'].includes(page) ? page : 'index';
+const template = document.getElementById(view+'-view');
+document.getElementById('mount').append(template?template.content.cloneNode(true):document.createElement('main'));
+document.getElementById('paper').onclick=()=>window.print();
+for(const a of document.querySelectorAll('nav a'))if(a.search==='?page='+view)a.setAttribute('aria-current','page');
+const vocabulary = [{"id":"001","word":"Grail","category":"Objects","definition":"A highly coveted, often rare garment.","interpretation":"The designation depends on who is looking. A cheap shirt can be someone’s grail.","examples":["That tour tee is my grail."],"related":["Archive","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"002","word":"Archive","category":"Objects","definition":"Historically significant or collectible pieces from previous fashion collections.","interpretation":"Calling a garment archive can suggest curatorial value even in a sales listing.","examples":["The stylist pulled a coat from the designer’s archive."],"related":["Provenance","Grail"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"003","word":"Gorpcore","category":"Aesthetics","definition":"An aesthetic that incorporates functional outdoor clothing into everyday fashion.","interpretation":"A shell jacket can signal familiarity with outdoor culture on a city street.","examples":["The trail shoes give this look a gorpcore feel."],"related":["Techwear","Normcore"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"004","word":"Deadstock","category":"Commerce","definition":"Unsold inventory or, in sneaker resale, a pair described as unworn.","interpretation":"Sellers may disagree about whether trying shoes on affects this label.","examples":["The listing describes the pair as deadstock."],"related":["Resell","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"005","word":"Normcore","category":"Aesthetics","definition":"A deliberate embrace of ordinary, familiar clothing.","interpretation":"Recognizing deliberate ordinariness may itself require insider knowledge.","examples":["The plain fleece and jeans read as normcore."],"related":["Gorpcore","Quiet Luxury"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"006","word":"Blokecore","category":"Aesthetics","definition":"Everyday styling built around football shirts and casual staples like denim.","interpretation":"A jersey can carry club loyalty and aesthetic appeal at once.","examples":["The vintage kit anchors a blokecore outfit."],"related":["Fitpic","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"007","word":"Techwear","category":"Aesthetics","definition":"Clothing and styling emphasizing technical materials, movement and utility.","interpretation":"Visible hardware can make the promise of function part of the look.","examples":["I look for ventilation in techwear jackets."],"related":["Gorpcore","Darkwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"008","word":"Darkwear","category":"Aesthetics","definition":"A loose term for dark, often layered outfits with pronounced silhouettes.","interpretation":"A shared palette can bring otherwise distinct styles under one name.","examples":["The long black layers suit a darkwear wardrobe."],"related":["Techwear","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"009","word":"Indie Sleaze","category":"Aesthetics","definition":"A retrospective label for dishevelled party looks associated with indie music and flash photography.","interpretation":"The label groups clothing with a way of photographing it.","examples":["The editorial revisits indie sleaze with torn tights and metallic flats."],"related":["Underground","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"010","word":"Quiet Luxury","category":"Aesthetics","definition":"An approach to high-end dressing that emphasizes cut and material with minimal visible branding.","interpretation":"Subtle status cues reward those able to recognize them.","examples":["A logo-free cashmere coat illustrates quiet luxury."],"related":["Normcore","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"011","word":"Hypebeast","category":"Community","definition":"A person perceived to pursue highly publicized fashion releases.","interpretation":"The word often passes judgment on someone else’s motives.","examples":["They called me a hypebeast for queuing overnight."],"related":["Authenticity","Resell"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"012","word":"Fitpic","category":"Community","definition":"A photograph shared to show an outfit.","interpretation":"Pose and setting shape how viewers read the clothes.","examples":["I took a fitpic before leaving home."],"related":["Blokecore","Hypebeast"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"013","word":"Deconstruction","category":"Design","definition":"A design approach that exposes or rearranges conventions of garment construction.","interpretation":"Exposed seams invite attention to the work of making clothes.","examples":["An inside-out lining suggests deconstruction."],"related":["Bricolage","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"014","word":"Anti-fashion","category":"Design","definition":"Dress or design that challenges prevailing fashion conventions.","interpretation":"A gesture of refusal can become a recognizable style.","examples":["The show framed unfinished hems as anti-fashion."],"related":["Deconstruction","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"015","word":"Provenance","category":"Commerce","definition":"The documented history of a garment’s origin and ownership.","interpretation":"Records can connect a piece to a collection or a particular wearer.","examples":["The original receipt helps establish provenance."],"related":["Archive","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"016","word":"Scarcity","category":"Commerce","definition":"Limited availability of a garment relative to demand.","interpretation":"A restricted release can turn access into a status marker.","examples":["The small production run contributed to scarcity."],"related":["Grail","Resell"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"017","word":"Resell","category":"Commerce","definition":"To sell a previously purchased item to another buyer.","interpretation":"Expected resale prices may influence the initial purchase.","examples":["I plan to resell the jacket."],"related":["Deadstock","Scarcity"],"partOfSpeech":"verb","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"018","word":"Bricolage","category":"Design","definition":"Making a new arrangement from materials or signs already at hand.","interpretation":"Reusing familiar objects can change their social meaning.","examples":["The belt made of shoelaces is an example of bricolage."],"related":["Deconstruction","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"019","word":"Authenticity","category":"Community","definition":"A judgment that an object is genuine or that participation in a scene is sincere.","interpretation":"The two senses can diverge when a genuine item is worn by a perceived outsider.","examples":["The group debated the campaign’s authenticity."],"related":["Provenance","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"020","word":"Underground","category":"Community","definition":"A cultural scene operating outside dominant channels of exposure.","interpretation":"Who considers a scene hidden depends on where they look.","examples":["The zine covers the local underground."],"related":["Authenticity","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"021","word":"Ametora","category":"Aesthetics","definition":"Japanese interpretations of American traditional dress, particularly Ivy styles.","interpretation":"Which details survive when campus clothing travels abroad?","examples":["The Ametora display pairs loafers with button-down shirts."],"related":["Ivy","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"022","word":"Ivy","category":"Aesthetics","definition":"Collegiate dress associated with American campuses, soft tailoring and casual sportswear.","interpretation":"A jacket can suggest institutional belonging far from campus.","examples":["The sack jacket gives this outfit an Ivy silhouette."],"related":["Ametora","Quiet Luxury"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"023","word":"Ura-Hara","category":"Community","definition":"Shorthand for the backstreets of Harajuku in Tokyo and the streetwear scene around their independent shops.","interpretation":"A place name can become a claim to insider knowledge.","examples":["The zine maps Ura-Hara through shop flyers."],"related":["Underground","Drop"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"024","word":"Decora","category":"Aesthetics","definition":"A Japanese street style built around dense layers of accessories such as colorful hair clips.","interpretation":"Repetition gives inexpensive objects visual force.","examples":["Star clips cover the fringe in this Decora look."],"related":["Bricolage","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"025","word":"Mori kei","category":"Aesthetics","definition":"A Japanese forest-inspired style using loose layers, soft textures and earthy tones.","interpretation":"An imagined landscape can organize an urban wardrobe.","examples":["Lace peeks out beneath the linen in this mori kei look."],"related":["Dolly kei","Layering"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"026","word":"Dolly kei","category":"Aesthetics","definition":"A Japanese style combining vintage garments with ornate textiles and references to European folk dress.","interpretation":"Mixed references can suggest a past with no single date.","examples":["The embroidered bag completes the dolly kei ensemble."],"related":["Mori kei","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"027","word":"Visual kei","category":"Community","definition":"A Japanese music scene in which many performers use theatrical dress, hair and makeup.","interpretation":"A clothing checklist can obscure the relationship between fans and bands.","examples":["The zine interviews visual kei fans about concert outfits."],"related":["Underground","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"028","word":"Avant-garde","category":"Design","definition":"A label for work that tests prevailing conventions.","interpretation":"What happens when a retail category promises experimentation?","examples":["The store groups experimental tailoring under the avant-garde."],"related":["Deconstruction","Anti-fashion"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"029","word":"Artisanal","category":"Design","definition":"A descriptor for production involving skilled handwork.","interpretation":"Which workers does the label acknowledge?","examples":["The catalogue calls the painted coat artisanal."],"related":["Boro","Provenance"],"partOfSpeech":"adjective","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"030","word":"Boro","category":"Textiles","definition":"Japanese textiles built up through repeated patching and repair.","interpretation":"Who benefits when collectors prize traces of material hardship?","examples":["This boro panel contains layers of reused cloth."],"related":["Sashiko","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"031","word":"Sashiko","category":"Textiles","definition":"A family of Japanese running-stitch techniques for reinforcement, joining layers and decoration.","interpretation":"A stitch alone cannot establish a textile’s origin.","examples":["Rows of sashiko reinforce the elbow."],"related":["Boro","Visible mending"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"032","word":"Visible mending","category":"Design","definition":"Repair that deliberately leaves the intervention visible.","interpretation":"A repair can become part of the garment’s public identity.","examples":["Contrasting yarn makes this visible mending."],"related":["Sashiko","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"033","word":"Selvedge","category":"Textiles","definition":"The self-finished woven edge of cloth, often displayed at a turned denim cuff.","interpretation":"A cuff can reveal manufacturing details to enthusiasts.","examples":["The white selvedge runs along the outseam."],"related":["Raw denim","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"034","word":"Raw denim","category":"Textiles","definition":"Denim sold without a garment wash after sewing. It may be treated to limit shrinkage.","interpretation":"Photographing fades makes wear a record of ownership.","examples":["The raw denim softened after a month."],"related":["Selvedge","Honeycombs"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"035","word":"Honeycombs","category":"Textiles","definition":"A network of crease fades behind the knees of jeans.","interpretation":"Repeated movement leaves a pattern factories can imitate.","examples":["Honeycombs are forming behind both knees."],"related":["Whiskers","Raw denim"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"036","word":"Whiskers","category":"Textiles","definition":"Fade lines radiating across the upper front of jeans.","interpretation":"Similar marks may record months of sitting or a factory finish.","examples":["Pale whiskers extend across the lap."],"related":["Honeycombs","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"037","word":"Distressing","category":"Design","definition":"Deliberate tearing, abrasion or fading to produce signs of wear.","interpretation":"What does a buyer acquire when wear precedes ownership?","examples":["Distressing exposes white threads at the knee."],"related":["Whiskers","Visible mending"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"038","word":"Overdye","category":"Textiles","definition":"A layer of dye applied to previously colored material.","interpretation":"The earlier shade can complicate the idea of an original finish.","examples":["The black overdye left the stitching orange."],"related":["Garment dye","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"039","word":"Garment dye","category":"Textiles","definition":"Coloring an already sewn garment.","interpretation":"Seams reveal how different fibers absorb color.","examples":["The garment dye settled unevenly around the pockets."],"related":["Overdye","Patina"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"040","word":"Patina","category":"Textiles","definition":"Surface character acquired through handling, exposure or age, especially on leather.","interpretation":"Calling a mark patina can turn a flaw into a selling point.","examples":["The handle has a darker patina than the bag."],"related":["Provenance","Distressing"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"041","word":"Repro","category":"Objects","definition":"A reproduction of a historical design, often with close attention to construction.","interpretation":"A copy may be valued for fidelity and an original for provenance.","examples":["The repro jacket copies vintage pocket placement."],"related":["Archive","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"042","word":"Sample","category":"Objects","definition":"A garment or shoe made for development, fitting, display or sales presentation.","interpretation":"A production problem can become a collectible variation.","examples":["The fitting sample has longer sleeves."],"related":["Runway piece","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"043","word":"Runway piece","category":"Objects","definition":"A garment associated with a particular runway look, sometimes the actual item worn.","interpretation":"What evidence separates a show garment from a retail version?","examples":["The dealer matched the runway piece to look twelve."],"related":["Sample","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"044","word":"Colorway","category":"Objects","definition":"One arrangement of colors on a product design.","interpretation":"A palette can identify a specific release.","examples":["I prefer the grey colorway."],"related":["Retro","Drop"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"045","word":"Retro","category":"Objects","definition":"In sneaker collecting, a reissue of an earlier shoe design.","interpretation":"Small differences reward familiarity with originals.","examples":["This retro uses a different lining."],"related":["Colorway","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"046","word":"Drop","category":"Commerce","definition":"A product release promoted around a scheduled time.","interpretation":"Shared timing turns shopping into a collective event.","examples":["The next drop opens at noon."],"related":["Raffle","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"047","word":"Raffle","category":"Commerce","definition":"A draw assigning selected participants a chance to buy an item.","interpretation":"Permission to pay can feel like winning.","examples":["I entered the raffle for my size."],"related":["Drop","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"048","word":"Legit check","category":"Community","definition":"An assessment of whether an item is genuine, often requested from fellow collectors.","interpretation":"Who counts as an expert when evidence consists of photographs?","examples":["The seller shared tag photos for a legit check."],"related":["Authenticity","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"049","word":"Silhouette","category":"Design","definition":"The outline formed by a garment or outfit on the body.","interpretation":"An outline can communicate style without logos or colors.","examples":["The short jacket changes the silhouette."],"related":["Layering","Darkwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"050","word":"Layering","category":"Design","definition":"Arranging garments over one another for warmth, volume or contrast.","interpretation":"Which layers are supposed to show?","examples":["Layering different hem lengths creates a stepped outline."],"related":["Silhouette","Mori kei"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"051","word":"Kawaii","category":"Scenes","definition":"A Japanese word for cuteness, also used to describe a range of expressive styles.","interpretation":"Can a tiny charm change the tone of a severe suit?","examples":["A rabbit charm lends the briefcase a kawaii touch."],"related":["Decora","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"052","word":"Yami kawaii","category":"Scenes","definition":"A style juxtaposing cute imagery with signs of illness or distress.","interpretation":"Who gets to decide whether the imagery is confessional or decorative?","examples":["The pastel print in this yami kawaii look includes pill motifs."],"related":["Kawaii","Decora"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"053","word":"Angura","category":"Scenes","definition":"A Japanese term for underground culture, particularly in experimental performance and art.","interpretation":"What disappears when a theatre scene becomes a clothing tag?","examples":["The programme connects the costumes to angura theatre."],"related":["Underground","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"054","word":"Gyaru","category":"Scenes","definition":"A family of Japanese youth styles with distinct approaches to hair, makeup and clothes.","interpretation":"Which version of gyaru does a revival photograph privilege?","examples":["Her gyaru reference board separates several magazine eras."],"related":["Kawaii","Decora"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"055","word":"Kogal","category":"Scenes","definition":"A Japanese youth style associated with altered school uniforms, short skirts and loose socks.","interpretation":"How much can a uniform change before it stops working as one?","examples":["The photographer singles out loose socks in the kogal spread."],"related":["Gyaru","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"056","word":"Shibuya-kei","category":"Scenes","definition":"A Japanese music category whose eclectic references also circulate in sleeve design and fashion.","interpretation":"Could a record sleeve double as a shopping list?","examples":["The exhibition pairs Shibuya-kei releases with street photographs."],"related":["Bricolage","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"057","word":"City boy","category":"Scenes","definition":"A fashion label for relaxed urban combinations of casual basics, often associated with Japanese menswear magazines.","interpretation":"What does the imagined city dweller do for work?","examples":["The city boy spread pairs a roomy Oxford shirt with shorts."],"related":["Ametora","Ivy"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"058","word":"Lolita fashion","category":"Scenes","definition":"A Japanese fashion with structured skirts, coordinated accessories and elaborate substyles.","interpretation":"What work does the hidden petticoat do?","examples":["The Lolita fashion meetup includes a sewing exchange."],"related":["Dolly kei","Mori kei"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"059","word":"Menhera","category":"Scenes","definition":"Japanese internet slang associated with mental health, sometimes adopted as a style label. It can be stigmatizing.","interpretation":"Is the speaker naming themselves or labeling someone else?","examples":["The author explains her own use of menhera."],"related":["Yami kawaii","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"060","word":"Ero guro","category":"Scenes","definition":"A cultural idiom bringing erotic imagery into contact with the grotesque and uncanny.","interpretation":"How does a gallery caption change the way a print is read?","examples":["The essay traces ero guro through illustration."],"related":["Angura","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"061","word":"Object dyeing","category":"Construction","definition":"Dyeing a finished object with components such as hardware still attached.","interpretation":"Where does the dye fail to take?","examples":["Object dyeing left the zipper tape a different shade."],"related":["Garment dye","Overdye"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"062","word":"Anatomical cutting","category":"Construction","definition":"Pattern cutting that follows the body’s contours or articulations.","interpretation":"Whose resting posture is built into the sleeve?","examples":["Anatomical cutting gives the trouser leg a bent knee."],"related":["Silhouette","Layering"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"063","word":"Bias cut","category":"Construction","definition":"A cut made diagonally across woven cloth, often near 45 degrees to the grain.","interpretation":"What changes when gravity pulls on a diagonal?","examples":["The bias cut lets the skirt stretch across the hip."],"related":["Silhouette","Layering"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"064","word":"Trompe-l’œil","category":"Construction","definition":"An illusion that makes a flat image appear to have depth or material structure.","interpretation":"What does the hand discover that the eye missed?","examples":["The pocket is a trompe-l’œil print."],"related":["Deconstruction","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"065","word":"Replica","category":"Construction","definition":"A copy of an existing object. Authorization and disclosure depend on the context.","interpretation":"How is the copied object credited?","examples":["The museum supplied a replica for handling."],"related":["Repro","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"066","word":"Tabi","category":"Construction","definition":"Japanese split-toe socks and, by extension, footwear separating the big toe.","interpretation":"Which uses predate the designer version on the resale page?","examples":["The tabi divide the toes around a sandal thong."],"related":["Archive","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"067","word":"Raw edge","category":"Construction","definition":"A cut edge left without a conventional enclosing finish.","interpretation":"Is fraying planned or simply tolerated?","examples":["The raw edge curls after washing."],"related":["Deconstruction","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"068","word":"Reverse seam","category":"Construction","definition":"A seam arranged so that its allowances show on the outside.","interpretation":"Who normally sees this part of the garment?","examples":["A reverse seam runs down the spine."],"related":["Raw edge","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"069","word":"Lagenlook","category":"Construction","definition":"Layered dressing with varied lengths and generous shapes, often in natural fibers.","interpretation":"Which hems remain visible when the wearer sits?","examples":["The linen tunic anchors a Lagenlook outfit."],"related":["Layering","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"070","word":"Draping","category":"Construction","definition":"Shaping cloth directly on a body or form to develop a pattern or silhouette.","interpretation":"Where would a paper pattern need a dart?","examples":["The student tried draping before cutting the silk."],"related":["Bias cut","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"071","word":"Opium aesthetic","category":"Internet","definition":"An online label for dark, often exaggerated looks associated with the music label Opium and its artists.","interpretation":"When does a fan outfit become a uniform?","examples":["The playlist cover borrows the Opium aesthetic."],"related":["Darkwear","Techwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"072","word":"Avant apocalypse","category":"Internet","definition":"A loose online tag for distressed, asymmetric clothing with a speculative survival theme.","interpretation":"What emergency would those straps actually help with?","examples":["The board files the torn knit under avant apocalypse."],"related":["Distressing","Whiskers"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"073","word":"Archivist","category":"Internet","definition":"A person who cares for records. In fashion circles the title also appears in collectors’ bios.","interpretation":"Can anyone else consult the collection?","examples":["The archivist photographed every care label."],"related":["Archive","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"074","word":"Rickaholic","category":"Internet","definition":"Informal fan slang for an enthusiastic Rick Owens collector or wearer.","interpretation":"Does the joke invite a newcomer in?","examples":["The profile describes its owner as a Rickaholic."],"related":["Darkwear","Techwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"075","word":"Recessioncore","category":"Internet","definition":"A shifting online label linking dress to economic anxiety, restraint or their visual cues.","interpretation":"Can a photograph tell us what the wearer spent?","examples":["The column calls the plain coat recessioncore."],"related":["Quiet Luxury","Normcore"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"076","word":"Twee","category":"Internet","definition":"A label for deliberately quaint styling, often involving small collars, cardigans or whimsical prints.","interpretation":"Which details make sweetness feel self-conscious?","examples":["The scalloped collar tips the look toward twee."],"related":["Indie Sleaze","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"077","word":"McBling","category":"Internet","definition":"A retrospective tag for conspicuous sparkle, logos and celebrity styling associated with the 2000s.","interpretation":"Which parts of the decade disappear from this mood board?","examples":["The rhinestone buckle fits the McBling theme."],"related":["Hypebeast","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"078","word":"Frutiger Aero","category":"Internet","definition":"A retrospective design tag for glossy interfaces, clear water, skies and optimistic nature imagery.","interpretation":"How does a screen effect migrate onto a jacket?","examples":["The translucent vinyl echoes Frutiger Aero graphics."],"related":["Trompe-l’œil","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"079","word":"Acubi","category":"Internet","definition":"An online styling label often used for muted fitted layers, cutouts and utilitarian details.","interpretation":"Do sellers and wearers apply the tag to the same pieces?","examples":["The Acubi tutorial starts with a sheer long sleeve."],"related":["Layering","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"080","word":"Weirdcore","category":"Internet","definition":"A digital aesthetic using disorienting spaces, low-resolution images and incongruous text.","interpretation":"Which cues make a familiar room unsettling?","examples":["The shirt reproduces a weirdcore collage."],"related":["Bricolage","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"081","word":"Semiotics","category":"Theory","definition":"The study of signs and the systems through which they make meaning.","interpretation":"How many meanings can one safety pin carry?","examples":["The seminar uses semiotics to read a uniform."],"related":["Signifier","Signified"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"082","word":"Signifier","category":"Theory","definition":"The perceptible form of a sign, such as a printed stripe.","interpretation":"Would the stripe work in a different color?","examples":["The badge is the visible signifier."],"related":["Signified","Semiotics"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"083","word":"Signified","category":"Theory","definition":"The concept associated with a signifier in a particular sign system.","interpretation":"Do fans and security staff read the same badge alike?","examples":["Membership is one possible signified."],"related":["Signifier","Semiotics"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"084","word":"Cultural capital","category":"Theory","definition":"Knowledge, dispositions or cultural goods that can confer advantages in a social setting.","interpretation":"Where does knowing a season code pay off?","examples":["Recognizing the cut earned cultural capital in the group."],"related":["Provenance","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"085","word":"Subcultural capital","category":"Theory","definition":"Status attached to knowledge, taste and participation within a particular scene.","interpretation":"What happens when an insider guide goes public?","examples":["Knowing the old venue carried subcultural capital."],"related":["Cultural capital","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"086","word":"Commodification","category":"Theory","definition":"The process by which something acquires a form that can be bought and sold.","interpretation":"What exactly does the ticket price buy?","examples":["The essay follows the commodification of a local dance night."],"related":["Scarcity","Grail"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"087","word":"Recuperation","category":"Theory","definition":"In radical cultural criticism, the absorption of oppositional gestures into the order they challenged.","interpretation":"Does the slogan still threaten the company printing it?","examples":["The critic reads the advert as recuperation."],"related":["Commodification","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"088","word":"Spectacle","category":"Theory","definition":"In Debord’s account, social relations mediated by images.","interpretation":"Would the queue feel the same without cameras?","examples":["The essay reads the launch through the spectacle."],"related":["Commodification","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"089","word":"Simulacrum","category":"Theory","definition":"A representation whose relationship to an original is unstable or absent.","interpretation":"What period does a fictional vintage tour tee remember?","examples":["The imaginary souvenir functions as a simulacrum."],"related":["Replica","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"090","word":"Hauntology","category":"Theory","definition":"An approach to traces of unresolved pasts and unrealized futures in the present.","interpretation":"Which imagined future does the old technical jacket recall?","examples":["The critic invokes hauntology to read a faded space-age print."],"related":["Archive","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"091","word":"Pastiche","category":"Theory","definition":"Imitation or combination of recognizable styles, often without explicit ridicule.","interpretation":"How many sources can a viewer name?","examples":["The collection is a pastiche of campus catalogues."],"related":["Bricolage","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"092","word":"Distinction","category":"Theory","definition":"Social differentiation through judgments of taste, central to Bourdieu’s account of class.","interpretation":"Who can afford to look indifferent to price?","examples":["The study links plain tailoring to distinction."],"related":["Cultural capital","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"093","word":"Conspicuous consumption","category":"Theory","definition":"Visible expenditure that communicates wealth or standing.","interpretation":"How does the price become public knowledge?","examples":["The unboxing video stages conspicuous consumption."],"related":["McBling","Hypebeast"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"094","word":"Symbolic violence","category":"Theory","definition":"In Bourdieusian theory, domination sustained through classifications experienced as natural or legitimate.","interpretation":"Whose accent or clothing is treated as inherently professional?","examples":["The paper asks whether the dress code reproduces symbolic violence."],"related":["Distinction","Semiotics"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"095","word":"Détournement","category":"Theory","definition":"Reusing existing cultural material in a new arrangement that turns it against its earlier message.","interpretation":"Can a logo parody survive a brand collaboration?","examples":["The altered billboard is a détournement of a luxury advert."],"related":["Recuperation","Co-option"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"096","word":"Twee revival","category":"Scenes","definition":"A renewed interest in earlier versions of twee, often mediated through archived outfit photos.","interpretation":"Which images get recirculated first?","examples":["The twee revival brought her old collar pattern back into use."],"related":["Twee","Indie Sleaze"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"097","word":"Iryō","category":"Scenes","definition":"In the spelling 衣料, a Japanese word for clothing or clothing materials. Romanization alone leaves other readings possible.","interpretation":"What does a translation lose when the characters vanish?","examples":["The glossary prints 衣料 beside iryō."],"related":["Ametora","Ivy"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"098","word":"Poellism","category":"Scenes","definition":"An informal collector label for a reading of Carol Christian Poell’s design practice. Its boundaries vary by speaker.","interpretation":"Would the maker recognize the category?","examples":["The writer uses Poellism for an interest in unusual leather treatments."],"related":["Object dyeing","Garment dye"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"099","word":"Mod","category":"Scenes","definition":"A youth culture associated with sharp dress, modern jazz, soul and scooters, with several regional revivals.","interpretation":"Which details travel from dance floor to street?","examples":["The mod club specified slim suits for the photograph."],"related":["Ivy","Ametora"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"100","word":"Casuals","category":"Scenes","definition":"A football terrace culture associated with close attention to branded sportswear and trainers.","interpretation":"Can a shoe mark allegiance without team colors?","examples":["The interview asks casuals about buying trainers abroad."],"related":["Blokecore","Fitpic"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"101","word":"Gusset","category":"Construction","definition":"An inserted piece that adds room or reinforces a junction.","interpretation":"Where would the fabric pull without it?","examples":["A gusset opens space under the arm."],"related":["Anatomical cutting","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"102","word":"Raglan","category":"Construction","definition":"A sleeve extending to the neckline along a diagonal seam.","interpretation":"How does the cut change the perceived shoulder width?","examples":["The raglan sleeve has a contrasting color."],"related":["Silhouette","Layering"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"103","word":"Armscye","category":"Construction","definition":"The opening of a garment body into which a sleeve fits.","interpretation":"Can you reach overhead without lifting the hem?","examples":["The tailor raised the armscye."],"related":["Raglan","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"104","word":"Bar tack","category":"Construction","definition":"A short dense group of stitches reinforcing a stress point.","interpretation":"Why choose a contrasting thread here?","examples":["A red bar tack secures the pocket corner."],"related":["Sashiko","Boro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"105","word":"Welt pocket","category":"Construction","definition":"A slit pocket finished with one or more narrow bands of cloth.","interpretation":"What evidence of the pocket remains when it is closed?","examples":["A single welt pocket sits above the waist."],"related":["Trompe-l’œil","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"106","word":"Storm flap","category":"Construction","definition":"A layer covering an opening to help keep out wind or rain.","interpretation":"Does the flap cover the entire fastening?","examples":["The storm flap snaps over the zip."],"related":["Gorpcore","Techwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"107","word":"Seam tape","category":"Construction","definition":"A strip applied along a seam, often to seal needle holes in waterproof clothing.","interpretation":"What happens when the adhesive ages?","examples":["The seam tape has peeled at the neck."],"related":["Storm flap","Gorpcore"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"108","word":"Articulated knee","category":"Construction","definition":"A shaped trouser knee designed to accommodate bending.","interpretation":"How does a cycling posture look at rest?","examples":["The articulated knee uses two small darts."],"related":["Anatomical cutting","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"109","word":"Bellows pocket","category":"Construction","definition":"A pocket with folded sides that expand to hold more.","interpretation":"What happens to the silhouette when the pocket is full?","examples":["A bellows pocket carries the map."],"related":["Gusset","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"110","word":"Placket","category":"Construction","definition":"A finished strip or opening that often holds fasteners.","interpretation":"Which buttons are visible when it closes?","examples":["The concealed placket hides every button."],"related":["Storm flap","Gorpcore"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"111","word":"Ripstop","category":"Textiles","definition":"Cloth reinforced at intervals with stronger yarns to limit tearing.","interpretation":"Can the grid alone establish tear strength?","examples":["Light reveals the ripstop grid."],"related":["Gorpcore","Techwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"112","word":"Gabardine","category":"Textiles","definition":"A tightly woven fabric with a pronounced diagonal twill line.","interpretation":"How does the cloth behave after a day of sitting?","examples":["The gabardine trousers hold a crease."],"related":["Bias cut","Silhouette"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"113","word":"Slub","category":"Textiles","definition":"A thickened section of yarn producing an irregular surface.","interpretation":"When is irregularity sold as evidence of craft?","examples":["A dark slub interrupts the weave."],"related":["Raw denim","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"114","word":"Nep","category":"Textiles","definition":"A small knot or cluster of tangled fibers visible in yarn or cloth.","interpretation":"Would the mill and the buyer grade it alike?","examples":["White neps dot the denim."],"related":["Slub","Raw denim"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"115","word":"Crocking","category":"Textiles","definition":"Color transfer by rubbing, often from dark dyed fabric.","interpretation":"Who bears the cost of that transfer?","examples":["Crocking left blue marks on a canvas seat."],"related":["Raw denim","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"116","word":"Sanforization","category":"Textiles","definition":"A controlled compressive treatment used to reduce later fabric shrinkage.","interpretation":"Can untreated and treated jeans share a size chart?","examples":["The mill uses sanforization before cutting."],"related":["Raw denim","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"117","word":"Chain stitch","category":"Textiles","definition":"A sequence of looped stitches resembling linked rings on one face.","interpretation":"Which side does a collector photograph?","examples":["A chain stitch runs around the hem."],"related":["Selvedge","Raw denim"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"118","word":"Roping","category":"Textiles","definition":"A raised, twisting fade along a denim hem.","interpretation":"Is the effect valued before the hem has been worn?","examples":["Roping emerged after repeated washes."],"related":["Chain stitch","Selvedge"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"119","word":"Jacquard","category":"Textiles","definition":"A weaving system with individual warp control, also used for patterned fabrics it produces.","interpretation":"Is the motif woven in or printed on top?","examples":["The reverse reveals the jacquard pattern."],"related":["Trompe-l’œil","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"120","word":"Moiré","category":"Textiles","definition":"A rippled visual effect made by finishing fabric or superimposing fine patterns.","interpretation":"Did the cloth or the camera create those waves?","examples":["The mesh layers create a moiré."],"related":["Jacquard","Patina"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"121","word":"Proxy","category":"Commerce","definition":"An intermediary who buys on someone else’s behalf, often across borders.","interpretation":"Which fees are invisible in the listing price?","examples":["A proxy placed the domestic order."],"related":["Resell","Deadstock"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"122","word":"Full set","category":"Commerce","definition":"A resale description indicating accompanying packaging or accessories, with contents varying by seller.","interpretation":"Is the receipt actually included?","examples":["The full set includes spare laces and a box."],"related":["Provenance","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"123","word":"Hangtag","category":"Commerce","definition":"A detachable product label attached by string or a similar fastener.","interpretation":"Does an unattached tag prove anything about wear?","examples":["The seller photographed both sides of the hangtag."],"related":["Full set","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"124","word":"Season code","category":"Commerce","definition":"An identifier linking a product to a collection period within a label’s own system.","interpretation":"Can the decoding guide be independently checked?","examples":["The season code narrowed the search."],"related":["Archivist","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"125","word":"Size run","category":"Commerce","definition":"The assortment of sizes available for a product.","interpretation":"Whose size goes missing before release?","examples":["The store ordered a limited size run."],"related":["Scarcity","Grail"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"126","word":"Restock","category":"Commerce","definition":"A return of inventory after an earlier allocation.","interpretation":"Did the seller promise a single release?","examples":["The restock included only two sizes."],"related":["Drop","Raffle"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"127","word":"Backdoor","category":"Commerce","definition":"Slang for privileged access to stock outside an announced release process.","interpretation":"What evidence separates rumor from a documented allocation?","examples":["The forum disputed a claim of backdoor sales."],"related":["Raffle","Drop"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"128","word":"Friends and family","category":"Commerce","definition":"A release designation for items intended for a label’s associates or invited recipients.","interpretation":"How does a gift acquire a resale price?","examples":["The friends and family pair has a different lining."],"related":["Colorway","Retro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"129","word":"General release","category":"Commerce","definition":"A relatively broad release compared with restricted editions of a product.","interpretation":"Broadly available in which country?","examples":["The general release followed a small preview."],"related":["Drop","Raffle"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"130","word":"Price check","category":"Commerce","definition":"A request for an estimate of current market value.","interpretation":"Are replies based on completed sales or asking prices?","examples":["The price check included photos of the worn soles."],"related":["Legit check","Authenticity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"131","word":"Zōri","category":"Scenes","definition":"Japanese sandals secured by a thong between the toes.","interpretation":"How do socks and footwear divide the work of keeping a foot dressed?","examples":["The display pairs zōri with tabi."],"related":["Tabi","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"132","word":"Hakama","category":"Scenes","definition":"A Japanese garment tied at the waist over other clothing, with divided and undivided forms.","interpretation":"What do pleats hide when the wearer stands still?","examples":["The hakama open into deep folds in motion."],"related":["Draping","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"133","word":"Haori","category":"Scenes","definition":"A Japanese jacket worn over a kimono.","interpretation":"Who gets to see a decorated lining?","examples":["The haori lining carries a landscape."],"related":["Kimono","Obi"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"134","word":"Kimono","category":"Scenes","definition":"A Japanese wrap garment with a straight-cut body, overlapping fronts and rectangular sleeves.","interpretation":"How does a continuous motif cross the sewn panels?","examples":["The kimono lies flat for photography."],"related":["Haori","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"135","word":"Obi","category":"Scenes","definition":"A sash used to secure and style garments such as kimono.","interpretation":"Which side of the knot faces the viewer?","examples":["The obi interrupts the vertical pattern."],"related":["Kimono","Haori"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"136","word":"Goth","category":"Scenes","definition":"A music-rooted subculture with multiple dress traditions, including dramatic makeup and dark clothing.","interpretation":"What happens when a playlist is removed from the definition?","examples":["The goth night advertises its DJs before its dress code."],"related":["Darkwear","Techwear"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"137","word":"Punk","category":"Scenes","definition":"A constellation of music scenes and DIY practices with conflicting politics and styles.","interpretation":"What did a torn shirt cost in this particular scene?","examples":["The punk zine printed sewing instructions."],"related":["Détournement","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"138","word":"New Romantic","category":"Scenes","definition":"A club and music milieu associated with theatrical styling and historical references.","interpretation":"How much of an outfit survives the walk home?","examples":["The New Romantic portrait shows an oversized ruff."],"related":["Pastiche","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"139","word":"Northern soul","category":"Scenes","definition":"A dance scene centered on American soul records and all-night events in northern England and beyond.","interpretation":"How much floor space does a trouser leg need?","examples":["The Northern soul dancer pinned badges to a bag."],"related":["Mod","Ivy"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"140","word":"B-boy","category":"Scenes","definition":"A dancer in breaking culture. Some participants use B-girl or breaker.","interpretation":"Which seams take the strain during floorwork?","examples":["The B-boy tested the jacket during rehearsal."],"related":["Articulated knee","Underground"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"141","word":"Bricoleur","category":"Theory","definition":"A person who works with the materials and signs at hand.","interpretation":"Who controls access to the available scraps?","examples":["The bricoleur made a fastening from a key ring."],"related":["Bricolage","Deconstruction"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"142","word":"Habitus","category":"Theory","definition":"Socially formed dispositions that guide what feels natural or possible.","interpretation":"Which clothes feel wrong before a mirror is involved?","examples":["The interview links posture to habitus."],"related":["Cultural capital","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"143","word":"Aura","category":"Theory","definition":"In Benjamin’s writing, a kind of distance and singular presence associated with a work.","interpretation":"Does a show-worn jacket retain something its photographs cannot?","examples":["The catalogue invokes aura when describing the original."],"related":["Replica","Repro"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"144","word":"Commodity fetishism","category":"Theory","definition":"Marx’s account of social relations between producers appearing as relations between things.","interpretation":"Whose labor disappears behind a resale graph?","examples":["The class studied commodity fetishism through sneakers."],"related":["Commodification","Scarcity"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"145","word":"Intertextuality","category":"Theory","definition":"The production of meaning through relations among texts, applied here to garments and images.","interpretation":"How does an earlier photograph change a current look?","examples":["The essay locates intertextuality in repeated poses."],"related":["Pastiche","Bricolage"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"146","word":"Polysemy","category":"Theory","definition":"The coexistence of several related meanings within a word or sign.","interpretation":"Does archive refer to a room, an item or an activity here?","examples":["The listing exploits the polysemy of archive."],"related":["Archive","Provenance"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"147","word":"Indexicality","category":"Theory","definition":"A sign’s capacity to point to a context, identity or material trace.","interpretation":"Does a crease actually document a body’s movement?","examples":["The study questions the indexicality of factory fades."],"related":["Whiskers","Honeycombs"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"148","word":"Gatekeeping","category":"Theory","definition":"Controlling access to membership, resources or recognition.","interpretation":"Who decides what counts as knowing enough?","examples":["The quiz turned into a form of gatekeeping."],"related":["Subcultural capital","Semiotics"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"149","word":"Co-option","category":"Theory","definition":"The incorporation of an outside practice or group into an established structure, often changing its power.","interpretation":"Who owns the images after a collaboration?","examples":["The zine debates the co-option of DIY graphics."],"related":["Recuperation","Détournement"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]},{"id":"150","word":"Anachronism","category":"Theory","definition":"An object or detail placed outside its expected historical period.","interpretation":"Was the mismatch a mistake or a deliberate clue?","examples":["The plastic zip is an anachronism in the period costume."],"related":["Hauntology","Archive"],"partOfSpeech":"noun","status":"Draft","pronunciation":null,"etymology":null,"earliestUsage":null,"historicalContext":null,"sources":[],"popularity":[]}];
+const runway = 'https://www.vogue.com/fashion-shows/';
+const collections = [
+  ['Helmut Lang','Spring 1998','spring-1998-ready-to-wear/helmut-lang','Pleats and folded strips sit alongside flat slippers and flower-like belt bags.','How much ornament can a minimalist label absorb?','Silhouette','049'],
+  ['Raf Simons','Fall 2001','fall-2001-menswear/raf-simons','Oversized bombers and scarves obscure faces and change the proportions of bodies.','When does protection from the cold begin to read as defiance?','Layering','050'],
+  ['Maison Margiela','Spring 2009','spring-2009-ready-to-wear/maison-martin-margiela','The house marked its twentieth anniversary amid speculation about Martin Margiela’s departure.','Who gets to define a house’s legacy as its founder steps away?','Archive','002'],
+  ['Undercover','Fall 2018','fall-2018-menswear/undercover','Jun Takahashi and Takahiro Miyashita staged a shared finale with opposing groups in black and white.','How can a group announce allegiance using only a silhouette?','Darkwear','008'],
+  ['Junya Watanabe','Fall 2022','fall-2022-menswear/junya-watanabe','The collaboration with Jay Kay brought textile motifs from several communities into patchworked jackets.','Whose names appear in the credits when designers borrow patterns?','Bricolage','018'],
+  ['Martine Rose','Spring 2023','spring-2023-menswear/martine-rose','Rose staged a show beneath a Vauxhall arch, drawing attention to London nightlife.','Who gets access when a club space becomes a runway?','Underground','020']
+];
+// Collection, Vogue season slug, observation, question and vocabulary record.
+const spring = [
+ ['Comme des Garçons','rcomme-des-garcons','Rei Kawakubo put tartan, hibiscus and neon graphics across bulbous forms.','If you drew only the outer edge, could you tell which way the model faced?',49],
+ ['Yohji Yamamoto','ryohji-yamamoto','Double Y chain belts and two-tone shoes punctuate familiar silhouettes.','Where does a signature end and a logo begin?',82],
+ ['Dries Van Noten','mdries-van-noten','Compare the jackets in looks 23 and 52. Both meet sequined shorts, with different traces of wear.','What makes one jacket look as if somebody has already lived in it?',37],
+ ['Prada','rprada','Printed fringe breaks floral shirts into moving strips.','Pause on a single flower. How much of it survives a step?',119],
+ ['Miu Miu','rmiu-miu','Coats sit over nightwear. Some saddle shoes are left unbuckled.','What distinguishes getting dressed in a hurry from performing haste?',50],
+ ['Rick Owens','mrick-owens','Broad shoulders and flared ankles pull the eye away from a narrow middle.','Cover the shoes. Does the upper body still look as wide?',49],
+ ['Kenzo','mkenzo','Nigo brought the wide pleats of hakama into shorts and crossed a pinstripe jacket like a kimono.','How far can the hem rise before a viewer loses the reference?',132],
+ ['Chanel','rchanel','Tweed caftans share the runway with swimwear and blanket-like capes.','Which fabric gives away the house first?',92],
+ ['Loewe','mloewe','Crystal surfaces catch the light as the proportions of the body stretch.','Which effects would disappear under a different ceiling?',49],
+ ['Louis Vuitton','mlouis-vuitton','Pharrell Williams moved between knits, jacquard suiting and a leather bomber.','Find one motif that changes scale as it crosses materials.',119],
+ ['Diesel','rdiesel','Glenn Martens showed shredded denim and areas thinned by devoré in the rain.','Where would ordinary use have worn through the cloth first?',37],
+ ['Gucci','rgucci','A striped ribbon sits inside the opening charcoal coat.','Who sees the stripe when the coat is buttoned?',10],
+ ['Sacai','rsacai','Slashes at the pockets of a loose jacket expose skin.','Where would your hand go if you reached for your keys?',105],
+ ['Y-3','my-3','Yohji Yamamoto and adidas share authorship here. Compare the collection with Yamamoto’s own label in the same season.','Try identifying the sportswear partner without using the stripes.',82],
+ ['Issey Miyake','rissey-miyake','Satoshi Kondo uses the movement of hips and shoulders to give fabric volume.','Which folds would vanish if you laid the garment flat?',70],
+ ['Balenciaga','rbalenciaga','BFRND scored the show and appeared in its final wedding dress.','How does hearing the wearer’s work change the last look?',145],
+ ['Rhude','mrhude','Strawberry, navy, cream and sky blue run through Rhuigi Villaseñor’s palette.','Which leisure activities does that palette suggest to you?',44],
+ ['Valentino','mvalentino','Printed words travel across a black suit and the front of jeans.','Does the sentence address the wearer or the person opposite?',81],
+ ['Fendi','rfendi','Kim Jones hid visible fastenings on mohair tailoring, including skirts.','How would a viewer reconstruct the act of putting it on?',110]
+].map(([name,slug,copy,q,id])=>[name,'Spring 2024','spring-2024-'+(slug[0]==='m'?'menswear/':'ready-to-wear/')+slug.slice(1),copy,q,vocabulary[id-1].word,String(id).padStart(3,'0')]);
+
+const books = [
+ ['Roland Barthes','The Fashion System','1967','Take a magazine caption and cover its picture. Underline the words that tell you when and where the outfit belongs. How much of the garment can you reconstruct?',81],
+ ['Dick Hebdige','Subculture: The Meaning of Style','1979','Follow the safety pin from a sewing kit to a face to a shop window. Mark the point at which an audience might stop reading it as a threat.',87],
+ ['Pierre Bourdieu','Distinction','1979','Collect two descriptions of the same plain white shirt. Which writer expects the reader to recognize quality without being told the price?',92],
+ ['Walter Benjamin','The Work of Art in the Age of Mechanical Reproduction','1930s · multiple versions','Put a runway photograph beside a resale listing of the same design. Which one asks you to believe that you are close to an original?',143],
+ ['Guy Debord','The Society of the Spectacle','1967','A queue appears in a launch video. Who supplies the evidence that the product matters, the maker or the people waiting outside?',88],
+ ['Georg Simmel','Fashion','1904 essay','Follow one pair of shoes through a friend group. Separate the moment of wanting to match from the moment of wanting a different color.',92],
+ ['Sarah Thornton','Club Cultures','1995','Write down three ways somebody can prove they were there. A ticket stub, a name on the door and a story about the last bus have different audiences.',85],
+ ['Elizabeth Wilson','Adorned in Dreams','1985','Read an outfit in motion. Move it from a bedroom mirror to a crowded train and record which parts start to matter.',49]
+];
+const issues = [
+ ['The Death of the Underground',[
+ ['The Semantic Death of a Trend','Trace the word “dead” across three dated posts. Who declares an ending, and who keeps wearing the clothes?',146,1],
+ ['Can a Subculture Survive Its Own Popularity?','Interview a long-time participant and a newcomer about the same night. Where do their accounts of the door differ?',85,6],
+ ['The Commodification of Rebellion','Follow a graphic from a photocopied flyer to a product page. Record the changes in credit and price.',86,4],
+ ['Why We Stop Wearing What We Love','Start with a garment that still fits. Reconstruct the last occasion on which it left the house.',142,5],
+ ['The Internet and the End of Obscurity','Compare a public tutorial with an invitation-only conversation about the same technique. Obtain permission before quoting.',148,6]]],
+ ['The Body as Text',[
+ ['The Grammar of Silhouette','Photograph the same trousers with three jackets. Keep the camera still and mark the apparent waist.',49,0],
+ ['Clothing as a Second Language','Ask two viewers to describe an outfit without naming brands. Where do their verbs differ?',81,0],
+ ['The Poetics of Distress','Describe one tear first as damage, then as workmanship. Which verbs had to change?',37,7],
+ ['Deconstruction and the Unfinished Garment','Turn a jacket inside out. List everything the lining normally conceals.',68,1],
+ ['What Does a Uniform Say?','Compare a school handbook with a student’s account of getting dressed.',55,2]]],
+ ['The Politics of Authenticity',[
+ ['The Counterfeit and the Original','Write two captions for an object with uncertain provenance. Which claims require a receipt?',65,3],
+ ['Manufactured Scarcity','Compare a release announcement and its restock notice. Circle every expression of time.',16,4],
+ ['The Mythology of the Archive','Read an anonymous listing before learning its season. Document what changed in your description.',2,3],
+ ['Who Owns a Subculture?','Follow the credits on one collaboration. Which participants are named collectively and which individually?',149,6]]]
+];
+const dossiers = [
+ ['Gorpcore',3,'The shell in the subway','Look at the cuffs first. A cinched cuff keeps rain out. On a crowded train it also keeps a sleeve out of a closing door.','Compare a gear review with a city retailer’s copy for the same shell. Which one mentions the cuffs?','Pull the next winter’s listings. Did the word disappear while the jacket stayed?',106,107],
+ ['Normcore',5,'An ordinary shoe, carefully chosen','A white trainer photographed alone tells you very little about deliberate ordinariness. Keep the trousers in the frame.','Compare descriptions of the same shoe in a comfort shop and a fashion editorial.','Search for the model number after the label falls out of use.',22,92],
+ ['Blokecore',6,'Whose shirt is it?','A crest, a sponsor and a name on the back give a football shirt three different addresses. A seller can crop out two.','Count how many sellers identify the season, the player or just the colors.','Do supporters and resellers date the same shirt differently?',100,124],
+ ['Indie Sleaze',9,'Leave the flash on','The shadow on a wall may date a party photograph more convincingly than a pair of jeans. Reframe it without the wall.','Compare period photographs with restyled campaigns. Keep a separate column for the camera.','Which details return only in retrospective captions?',76,90],
+ ['Quiet Luxury',10,'The lining knows','A label can travel inside a jacket. A stripe can sit beneath the lapel. The person paying may be the only intended witness.','Read a sales page aloud without the brand and fiber names. Which adjectives still communicate price?','When a label stops using “quiet,” check the price and cut again.',92,93],
+ ['Techwear',7,'The empty pocket','An expanding pocket changes the outline of a trouser leg when loaded. Many product images show it empty.','Count loaded pockets in studio shots and in commuting photographs, keeping the sample sizes.','Track the component names after the umbrella tag fades.',109,108]
+];
+
+collections.push(...spring);
+
+const readership = [["Gorpcore", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Gorpcore/monthly/20240101/20251231", [22630, 17894, 11297, 12882, 13817, 9592, 11087, 11951, 14000, 15492, 12249, 12611, 12792, 13237, 13839, 9506, 8185, 13927, 10558, 9841, 9157, 10279, 10756, 10101]], ["Normcore", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Normcore/monthly/20240101/20251231", [8233, 7757, 7306, 7109, 6109, 5987, 5395, 6807, 6309, 6714, 5792, 6445, 7180, 5783, 7467, 5214, 5422, 5241, 5446, 6251, 5897, 5474, 5016, 4896]], ["Indie_sleaze", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Indie_sleaze/monthly/20240101/20251231", [11053, 9836, 8491, 7301, 7246, 9456, 8418, 24520, 19283, 12077, 9601, 9948, 9706, 10475, 8637, 7771, 7956, 7850, 8348, 12206, 9366, 8621, 7744, 7161]], ["Quiet_luxury", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Quiet_luxury/monthly/20240101/20251231", [2783, 3574, 3609, 4288, 4705, 3556, 3594, 3744, 3627, 3347, 3387, 4067, 4933, 3386, 3822, 3504, 3923, 3224, 3367, 3325, 2644, 3043, 3300, 3897]], ["Dark_academia", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Dark_academia/monthly/20240101/20251231", [25950, 19730, 19065, 23267, 19031, 16045, 18626, 21861, 21836, 23548, 20262, 17154, 16798, 14354, 18385, 12161, 10756, 10095, 11315, 13786, 13622, 16640, 13808, 11520]], ["Y2K_fashion", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Y2K_fashion/monthly/20240101/20251231", [495, 428, 468, 507, 542, 488, 531, 473, 513, 339, 398, 464, 482, 383, 605, 508, 530, 513, 657, 3558, 5912, 3502, 3839, 2856]], ["Punk_fashion", "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Punk_fashion/monthly/20240101/20251231", [10723, 9670, 9546, 9058, 8857, 7642, 7324, 7581, 8815, 9535, 8766, 7797, 8611, 7884, 8314, 7683, 8039, 6390, 6407, 7640, 7679, 8332, 7750, 6582]]];
+const plates = [[50806, "Sashiko Kimono", "mid-19th century", "Indigo-dyed plain-weave cotton, quilted and embroidered with white cotton thread", "https://images.metmuseum.org/CRDImages/as/web-large/217906.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/217906.jpg"], [70778, "Short Kimono", "early 20th century", "Silk kasuri / Damask", "https://images.metmuseum.org/CRDImages/as/web-large/245445.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/245445.jpg"], [69947, "Woman's Kimono", "19th century", "Silk", "https://images.metmuseum.org/CRDImages/as/web-large/147490.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/147490.jpg"], [69946, "Woman's Kimono", "19th century", "Silk", "https://images.metmuseum.org/CRDImages/as/web-large/147489.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/147489.jpg"], [45416, "Summer Kimono", "early 20th century", "Ramie plain-weave crepe with geometric warp and weft kasuri (ikat) patterning", "https://images.metmuseum.org/CRDImages/as/web-large/RT790A.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/RT790A.jpg"], [65755, "Kimono (Shijira)", "mid-19th century", "Extended plain-weave silk", "https://images.metmuseum.org/CRDImages/as/web-large/DP-22455-003.jpg", "https://images.metmuseum.org/CRDImages/as/web-large/DP-22455-003.jpg"]];
+// Only curated catalogue content goes into HTML templates.
+// Reader-supplied text is rendered with textContent.
+const $ = id=>document.getElementById(id);
+const make = (tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
+const number = n=>String(n).padStart(3,'0');
+const termURL = n=>'?page=lexicon#'+number(n);
+const termRef = n=>'<a href="'+termURL(n)+'">'+vocabulary[n-1].word+' →</a>';
+const root = document.querySelector('main');
+function saveFile(name,text){
+  const a=make('a');
+  a.download=name;
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function storage(key,value){
+  try{
+    if(value!==undefined)localStorage.setItem('posthype-'+key,JSON.stringify(value));
+    return JSON.parse(localStorage.getItem('posthype-'+key));
+  }catch{return null}
+}
+function remember(t){
+  const ids=storage('recent')||[];
+  if(t)storage('recent',[t.id,...ids.filter(id=>id!==t.id)].slice(0,10));
+  if($('recent')){
+    $('recent').replaceChildren();
+    for(const id of storage('recent')||[]){
+      const item=vocabulary.find(x=>x.id===id);
+      if(item)$('recent').append(Object.assign(make('a',item.word),{href:'#'+id}));
+    }
+    if(!$('recent').children.length)$('recent').textContent='Open a term to start a list on this device.';
+    else {
+      const clear=make('button','Clear history');
+      clear.onclick=()=>{storage('recent',[]);remember()};
+      $('recent').append(clear);
+    }
+  }
+}
+function theme(dark){
+  document.documentElement.classList.toggle('night',dark);
+  $('theme').textContent=dark?'Light':'Dark';
+}
+theme(storage('dark')||false);
+$('theme').onclick=()=>{const dark=!document.documentElement.classList.contains('night');storage('dark',dark);theme(dark)};
+if($('formats')){
+  remember();
+  for(const button of $('formats').children)button.onclick=()=>{
+    for(const b of $('formats').children)b.setAttribute('aria-pressed',b===button);
+    $('entries').className=button.textContent.toLowerCase();
+  };
+}
+function filterFiles(input,selector,counter){
+  const records=[...document.querySelectorAll(selector)];
+  $(input).oninput=()=>{
+    const query=$(input).value.toLowerCase().trim();
+    for(const item of records)item.hidden=!item.textContent.toLowerCase().includes(query);
+    $(counter).textContent=records.filter(item=>!item.hidden).length+' of '+records.length+' records';
+  };
+  $(input).oninput();
+}
+function screen(title,subtitle,html){
+  document.title=title+' — POSTHYPE';
+  root.innerHTML='<section class="workspace"><div class="label dot">POSTHYPE / Research collection</div><h1>'+title+'</h1><p class="intro">'+subtitle+'</p>'+html+'</section>';
+}
+function readingRoom(){
+  screen('Reading room','Eight ways to read a garment. Dates refer to the original works. These are reading prompts, written for the archive.','<label>Search by author, title or idea<input type="search" id="shelf"></label><p id="matches" role="status"></p><div id="books"></div>');
+  books.forEach(([author,title,date,note,id],i)=>{
+    $('books').insertAdjacentHTML('beforeend',`<div id="book-${i}" class="record"><small>${number(i+1)} / ${date}</small><div><h3>${title}</h3><b>${author}</b><p>${note}</p><div class="tools">${termRef(id)}<a href="https://search.worldcat.org/search?q=${encodeURIComponent(author+' '+title)}">Find an edition →</a></div></div></div>`);
+  });
+  filterFiles('shelf','.record','matches');
+}
+function journal(){
+  screen('Journal','Three issues in preparation. Open a working title for its research question, proposed reading and vocabulary.','<div id="issues" class="tools"></div><div id="contents"></div><dialog id="reader"><form method="dialog"><button>Close ×</button></form><div id="essay"></div></dialog>');
+  function showIssue(i){
+    const [title,essays]=issues[i];
+    for(const [j,b] of [...$('issues').children].entries())b.setAttribute('aria-pressed',i===j);
+    $('contents').innerHTML='<h3>'+title+'</h3>';
+    essays.forEach(([name,prompt,id,book],j)=>{
+      const btn=make('button',number(j+1)+'     '+name+'   →');
+      btn.className='essay-link';
+      btn.onclick=()=>{
+        const [author,work]=books[book];
+        $('essay').innerHTML=`<small>Issue ${number(i+1)} / Unpublished outline</small><h2>${name}</h2><p>${prompt}<button id="foot" aria-expanded="false" aria-label="Show reading note">[1]</button></p><aside id="reference" hidden>1. Suggested reading · ${author}, <i>${work}</i>. <a href="?page=books#book-${book}">Reading note →</a></aside><div class="tools">${termRef(id)}<button id="print">Print outline</button></div>`;
+        $('foot').onclick=()=>{$('reference').hidden=!$('reference').hidden;$('foot').setAttribute('aria-expanded',!$('reference').hidden)};
+        $('print').onclick=()=>window.print();
+        draftPanel(i+'-'+j,name,prompt,author+' / '+work);
+        $('reader').showModal();
+      };
+      $('contents').append(btn);
+    });
+  }
+  issues.forEach((_,i)=>{
+    const b=make('button','Issue '+number(i+1));
+    b.onclick=()=>showIssue(i);
+    $('issues').append(b);
+  });
+  const obituary=make('button','Special file     Cultural obituary   →');
+  obituary.className='essay-link';
+  obituary.onclick=()=>{
+    const prompt='Name a style that someone pronounced dead. Start with the date and the speaker. Find a photograph of somebody wearing it afterwards. Give that person the last paragraph.';
+    $('essay').innerHTML='<small>Open commission / Unpublished</small><h2>Cultural obituary</h2><p>'+prompt+'</p>';
+    draftPanel('obituary','Cultural obituary',prompt,'Use dated sources for both the declaration and the later sighting.');
+    $('reader').showModal();
+  };
+  $('contents').after(obituary);
+  const [i,j]=(location.hash.slice(1)||'0').split('-').map(Number);
+  showIssue(issues[i]?i:0);
+  if(Number.isInteger(j))$('contents').querySelectorAll('button')[j]?.click();
+}
+function draftPanel(id,title,prompt,reference){
+  const key='draft-'+id;
+  const panel=make('details');
+  panel.innerHTML='<summary>Write a private draft</summary><p>Stored in this browser profile. Download a copy before clearing site data. Nothing is published here.</p><label>Author<input id="byline"></label><label>Essay<textarea id="writing"></textarea></label><label>References<textarea id="refs"></textarea></label><small id="progress"></small><div class="tools"><button id="saveEssay">Download text</button><button id="deleteEssay">Delete draft</button></div>';
+  $('essay').append(panel);
+  const fields=['byline','writing','refs'];
+  const saved=storage(key)||{};
+  function update(write){
+    const data=Object.fromEntries(fields.map(f=>[f,$(f).value]));
+    const words=data.writing.trim().split(/\s+/).filter(Boolean).length;
+    $('progress').textContent=words+' words · '+Math.ceil(words/220)+' min read';
+    if(write)$('progress').textContent+=storage(key,data)?' · Saved locally':' · Storage unavailable. Download now.';
+  }
+  for(const f of fields){$(f).value=saved[f]||'';$(f).oninput=()=>update(true)}
+  update(false);
+  $('saveEssay').onclick=()=>saveFile('posthype-'+id+'.txt',[title,$('byline').value,$('writing').value,'References',$('refs').value,'Working prompt',prompt,'Suggested reading',reference].join('\n\n'));
+  $('deleteEssay').onclick=()=>{
+    if(!confirm('Delete this draft from this browser?'))return;
+    fields.forEach(f=>$(f).value='');
+    update(true);
+  };
+}
+const connections=[
+ ['Punk','DIY','Visible mending','A rip can signal refusal. A repair can signal care. Compare the meanings of the exposed thread.','1970s punk → couture is documented by the Met. The link to repair is a visual comparison.',137,32,'https://www.metmuseum.org/exhibitions/listings/2013/punk'],
+ ['Ivy','Japanese reinterpretation','Ametora','Compare the break in the trousers and the roll of a button-down collar in two campus photographs.','A route through menswear publishing. Read W. David Marx, Ametora.',22,21,'https://search.worldcat.org/search?q=Ametora+Marx'],
+ ['Terrace casuals','Football dress','Blokecore','A plain branded jacket and a conspicuous team shirt offer two ways to dress around football.','Parallel uses of affiliation. A shared setting alone cannot establish descent.',100,6],
+ ['Outdoor equipment','City wear','Gorpcore','The taped seam remains inside a jacket even when the hill has become a railway platform.','A shift in use. Try distinguishing technical specifications from styling advice.',107,3],
+ ['Club dress','Staging nightlife','Martine Rose','How does a club change when the guest list belongs to a fashion house?','Site reference in the Spring 2023 show. See the Martine Rose file.',20,85,'?page=archive#file-5'],
+ ['Indie sleaze','The party photograph','Twee','Both labels travel through archived flash photographs. Compare a blown-out collar with a glittering eyelid.','Photographic comparison. The two styles can overlap without one producing the other.',9,76]
+];
+function field(){
+  screen('Field studies','Choose a case. Start with the object, follow its sales language, then try to find a counterexample.','<h2>Aesthetic autopsies</h2><div class="tools" id="cases"></div><div id="case"></div><h3 id="genealogy">Fashion genealogy</h3><p>Trace a documented connection or test a visual resemblance. Read the note under each route before treating it as influence.</p><label>Subculture compass<select id="route"></select></label><div id="tree"></div>');
+  function select(i){
+    const [name,id,title,lead,study,after,a,b]=dossiers[i];
+    for(const [j,button] of [...$('cases').children].entries())button.setAttribute('aria-pressed',i===j);
+    const series=readership.find(r=>r[0].replaceAll('_',' ').toLowerCase()===name.toLowerCase());
+    $('case').innerHTML=`<div class="spread"><div><small>Case ${number(i+1)} / ${name}</small><h3>${title}</h3><p class="intro">${lead}</p></div><div><h2>At the point of sale</h2><p>${study}</p><h2>Afterlife</h2><p>${after}</p></div></div><div class="tools">${termRef(id)}${termRef(a)}${termRef(b)}<a href="?page=lab">Test the wording →</a></div>`;
+    if(series){
+      const values=series[2], peak=Math.max(...values);
+      const bar=make('figure');bar.className='trace';
+      values.forEach((n,m)=>{
+        const time=(2024+Math.floor(m/12))+'-'+String(m%12+1).padStart(2,'0');
+        const stick=make('button');
+        stick.style.height=(n*100/peak)+'%';
+        stick.setAttribute('aria-label',time+' · '+n+' views');
+        stick.onfocus=stick.onmouseenter=stick.onclick=()=>{caption.textContent=time+' · '+n.toLocaleString('en')+' pageviews'};
+        bar.append(stick);
+      });
+      const caption=make('small','Select a month to see pageviews');
+      $('case').append(make('h2','English Wikipedia / Jan 2024 – Dec 2025'),bar,caption,make('p','Each bar is one month, scaled to the highest month for this title. Pageviews measure reader attention. A falling line cannot establish the end of a style.'),Object.assign(make('a','Wikimedia data →'),{href:series[1]}));
+    }
+  }
+  dossiers.forEach(([name],i)=>{
+    const b=make('button',name);
+    b.onclick=()=>select(i);
+    $('cases').append(b);
+  });
+  select(dossiers[Number(location.hash.slice(1))]?Number(location.hash.slice(1)):0);
+  connections.forEach(([a,,b],i)=>$('route').add(new Option(a+' / '+b,i)));
+  $('route').onchange=()=>{
+    const [a,axis,b,question,note,left,right,source]=connections[$('route').value];
+    $('tree').innerHTML=`<div class="branch"><a href="${termURL(left)}">${a}</a><span>${axis}</span><a href="${b==='Martine Rose'?source:termURL(right)}">${b}</a></div><p>${question}</p><p>${note}</p><div class="tools">${source?'<a href="'+source+'">Source →</a>':''}<a href="?page=archive&term=${number(left)}">Explore the network →</a><a href="?page=books">Theory & literature →</a></div>`;
+  };
+  $('route').onchange();
+  const branches=[
+    ['Music and dance', ['Northern soul',139],['Mod',99],['Shibuya-kei',56],['Visual kei',27]],
+    ['Words and power',['Distinction',92],['Gatekeeping',148],['Recuperation',87],['Spectacle',88]],
+    ['Literary devices',['Pastiche',91],['Intertextuality',145],['Anachronism',150],['Polysemy',146]]
+  ];
+  const compass=make('div');
+  compass.innerHTML='<h3>Other ways in</h3><p>These branches group questions by discipline. Choose a word to trace its connections in the Atlas.</p>';
+  for(const [title,...items] of branches){
+    const row=make('div');row.className='fork';
+    row.append(make('b',title));
+    const children=make('div');
+    for(const [word,id] of items)children.append(Object.assign(make('a',word),{href:'?page=archive&term='+number(id)}));
+    row.append(children);compass.append(row);
+  }
+  $('tree').after(compass);
+}
+
+function objects(){
+  screen('Object files','Six garments from The Metropolitan Museum of Art. Open a photograph for the catalogue record and a closer look at the cloth.','<div class="plates" id="plates"></div><dialog id="plate"><form method="dialog"><button>Close ×</button></form><div id="object"></div></dialog><div id="anatomy"><h3>Inside a shell jacket</h3><p>Construction study / schematic. Select a number to examine a detail.</p><div class="spread"><div id="drawing"></div><div id="part" aria-live="polite"></div></div></div>');
+  plates.forEach(([id,name,date,medium,url,src],i)=>{
+    const b=make('button');
+    b.innerHTML=`<img src="${src}" alt="${name}, ${date}"><small>Plate ${number(i+1)} / ${id}</small><b>${name}</b>`;
+    b.onclick=()=>{
+      $('object').innerHTML=`<small>Met Open Access / Public domain</small><h3>${name}</h3><img src="${src}" alt="${name}"><p>${date} · ${medium}</p><div class="tools"><a href="https://www.metmuseum.org/art/collection/search/${id}">Met object ${id} →</a><a href="${url}">Full photograph →</a>${termRef(i?134:31)}</div>`;
+      $('plate').showModal();
+    };
+    $('plates').append(b);
+  });
+  const i=Number(location.hash.slice(1));
+  if(location.hash && plates[i])$('plates').children[i].click();
+  $('drawing').innerHTML=`<svg viewBox="0 0 400 400" aria-label="Front view of a hooded jacket" role="img"><g stroke="currentColor" stroke-width="1.6" fill="none">
+    <path d="M145 98Q135 72 151 41Q200 -4 249 41Q265 72 255 98L327 129L382 326L337 343L287 207L297 373H103L113 207L63 343L18 326L73 129Z"/>
+    <path d="M145 98L200 137L255 98Q238 53 200 50Q162 53 145 98M157 105Q200 85 243 105M145 98L113 207M255 98L287 207M190 131V373M210 131V373M103 358H297M25 305L71 321M375 305L329 321M122 246L172 224V311L122 331ZM278 246L228 224V311L278 331Z"/>
+    <path stroke-dasharray="4 4" d="M200 137V373M151 102L118 211M249 102L282 211M122 254L171 232M278 254L229 232M108 365H292"/></g></svg>`;
+  [[106,50,45,'The strip covers a line of tiny openings. Check which way the overlap faces.'],[102,33,36,'Trace the diagonal from collar to underarm. Raise your arm and see where tension moves.'],[109,64,69,'Try loading one side. A full pocket pulls the hem off level.'],[107,68,43,'Turn the jacket inside out. Look for lifting at the junction of several seams.'],[104,31,62,'Look for a short, dense line where a hand repeatedly pulls at the mouth of the pocket.']].forEach(([id,x,y,note],i)=>{
+    const b=make('button',i+1);
+    b.setAttribute('aria-label',vocabulary[id-1].word);
+    b.style.left=x+'%';b.style.top=y+'%';
+    b.onclick=()=>{
+      for(const item of $('drawing').querySelectorAll('button'))item.setAttribute('aria-pressed',item===b);
+      $('part').innerHTML='<small>Detail '+number(i+1)+'</small><h3>'+vocabulary[id-1].word+'</h3><p>'+vocabulary[id-1].definition+'</p><p>'+note+'</p>'+termRef(id);
+    };
+    $('drawing').append(b);
+    if(!i)b.click();
+  });
+}
+
+function lab(){
+  screen('Language lab','Compare words in context. Use material you have permission to study. Text stays in this tab.','<label>Experiment<select id="experiment"><option>Semantic drift / earlier and later</option><option>Authenticity / brand and community</option><option>Luxury / two product descriptions</option></select></label><p id="guide"></p><div class="spread"><label><span id="la"></span><textarea maxlength="60000" id="ta"></textarea></label><label><span id="lb"></span><textarea maxlength="60000" id="tb"></textarea></label></div><div class="tools"><button id="fiction">Try fictional texts</button><button id="wipe">Clear</button><button id="report">Download counts</button></div><label>Concordance · enter one word<input type="search" id="keyword" value="archive"></label><p id="total" role="status"></p><div id="contexts"></div><h3>Word frequency</h3><p>Exact matches / per 1,000 words. Select any word to see its surrounding text.</p><div id="freq"></div><details><summary>Methods and limits</summary><p>We count sequences of letters with optional internal apostrophes, ignoring case. Hyphens separate words. The rate equals matches divided by passage length times 1,000. Contexts show up to six words on either side and retain punctuation. The table shows the 40 most frequent words plus the selected term. The export includes every word. Small samples amplify differences. Compare speakers, dates and genres before inferring a change of meaning.</p></details><div class="tools"><a href="?page=archive#study">Mainstreaming hypothesis →</a><a href="./#index">Trend longevity →</a></div>');
+  const experiments=[
+    ['Earlier text','Later text','archive','Does “archive” name a room, an activity or something you can buy? Keep the dates in your field notes.'],
+    ['Brand copy','Community post','authentic','Check who uses “authentic” sincerely, who quotes another speaker and who rejects the term.'],
+    ['Product A','Product B','craft','Choose the same garment type and language. Which description names a worker or a process?']
+  ];
+  let rows=[];
+  function analyze(){
+    const parts=['ta','tb'].map(id=>{
+      const text=$(id).value;
+      const tokens=[...text.matchAll(/\p{L}+(?:['’]\p{L}+)*/gu)];
+      const counts=new Map();
+      for(const [raw] of tokens){
+        const word=raw.toLowerCase();
+        counts.set(word,(counts.get(word)||0)+1);
+      }
+      return {text,tokens,counts};
+    });
+    const q=$('keyword').value.trim().toLowerCase();
+    const terms=new Set(parts.flatMap(p=>[...p.counts.keys()]));
+    const hits=(p,w)=>p.counts.get(w)||0;
+    const score=w=>hits(parts[0],w)+hits(parts[1],w);
+    const sorted=[...terms].sort((a,b)=>score(b)-score(a)||a.localeCompare(b));
+    const rate=(p,w)=>p.tokens.length?(hits(p,w)*1000/p.tokens.length).toFixed(2):'';
+    rows=sorted.map(w=>[w,...parts.flatMap(p=>[hits(p,w),rate(p,w)])]);
+    $('total').textContent='A · '+parts[0].tokens.length+' words / B · '+parts[1].tokens.length+' words / '+score(q)+' matches';
+    $('contexts').replaceChildren();
+    parts.forEach(({tokens,text},j)=>{
+      let seen=0;
+      tokens.forEach((token,i)=>{
+        if(token[0].toLowerCase()!==q||++seen>40)return;
+        const start=tokens[Math.max(0,i-6)].index;
+        const end=tokens[Math.min(tokens.length-1,i+6)];
+        const line=make('p');
+        line.append(make('small',j?'B / ':'A / '),text.slice(start,token.index),make('mark',token[0]),text.slice(token.index+token[0].length,end.index+end[0].length));
+        $('contexts').append(line);
+      });
+      if(seen>40)$('contexts').append(make('small','First 40 shown for '+(j?'B':'A')));
+    });
+    const table=make('table');
+    table.innerHTML='<thead><tr><th>Word</th><th>A</th><th>B</th></tr></thead>';
+    const body=table.createTBody();
+    rows.forEach(([word,a,ar,b,br],i)=>{
+      if(i>=40 && word!==q)return;
+      const row=body.insertRow();
+      const pick=make('button',word);
+      pick.onclick=()=>{$('keyword').value=word;analyze();$('keyword').focus()};
+      row.insertCell().append(pick);
+      row.insertCell().textContent=ar?a+' / '+ar:'—';
+      row.insertCell().textContent=br?b+' / '+br:'—';
+    });
+    $('freq').replaceChildren(table);
+    $('report').disabled=!rows.length;
+  }
+  $('experiment').onchange=()=>{
+    const [a,b,w,g]=experiments[$('experiment').selectedIndex];
+    $('la').textContent='A / '+a;$('lb').textContent='B / '+b;
+    $('keyword').value=w;$('guide').textContent=g;analyze();
+  };
+  $('experiment').onchange();
+  $('fiction').onclick=()=>{
+    if(($('ta').value||$('tb').value)&&!confirm('Replace both passages with invented examples?'))return;
+    const [a,b]=[
+      ['I spent Friday in the archive, turning over photographs with a pencil beside me.','Selling three archive jackets. One has the wrong zip. Open to trades for archive denim.'],
+      ['An authentic terrace classic, reissued in the original colors.','Authentic? My dad had the cheap pair and wore them to every match.'],
+      ['Our craft is visible in every stitch.','Two cutters shape each collar. We teach this craft at the workbench.']
+    ][$('experiment').selectedIndex];
+    $('ta').value=a;$('tb').value=b;$('experiment').onchange();
+  };
+  $('wipe').onclick=()=>{$('ta').value=$('tb').value='';analyze()};
+  for(const id of ['ta','tb','keyword'])$(id).oninput=analyze;
+  $('report').onclick=()=>saveFile('word-counts.csv',['word,A,A_per_1000,B,B_per_1000',...rows.map(r=>r.join(','))].join('\n'));
+}
+
+const screens={books:readingRoom,field,journal,objects,lab};
+if(Object.hasOwn(screens,view))screens[view]();
+
+const indexRecords=[
+ ...vocabulary.map(t=>[t.word,'Lexicon',termURL(t.id),t.category+' '+t.definition]),
+ ...collections.map(([name,date,,copy],i)=>[name,'Collection','?page=archive#file-'+i,date+' '+copy]),
+ ...books.map(([author,title,,note],i)=>[title+' · '+author,'Reading','?page=books#book-'+i,note]),
+ ...issues.flatMap(([title,items],i)=>items.map(([name,prompt],j)=>[name,'Journal outline','?page=journal#'+i+'-'+j,title+' '+prompt])),
+ ...dossiers.map(([name,,title],i)=>[name+' / '+title,'Field study','?page=field#'+i]),
+ ...plates.map(([id,name,date,medium],i)=>[name+' / '+id,'Object','?page=objects#'+i,date+' '+medium]),
+ ['Semantic Atlas','Tool','?page=archive'],['Subculture timeline','Tool','?page=archive#timeline'],['Mainstreaming Index','Tool','?page=archive#study'],['Genealogy','Tool','?page=field#genealogy'],['Concordance','Tool','?page=lab','language frequency semantic drift'],['Hype Index','Tool','./#index','pageviews trends']
+];
+function openSearch(){
+  $('finder').showModal();$('query').select();results();
+}
+function results(){
+  const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const q=norm($('query').value);
+  const hits=indexRecords.filter(row=>norm([row[0],row[1],row[3]].join(' ')).includes(q)).sort((a,b)=>Number(norm(b[0]).startsWith(q))-Number(norm(a[0]).startsWith(q)));
+  $('results').replaceChildren(make('small',hits.length+' results'));
+  for(const [title,type,href] of hits){
+    const a=make('a',title);
+    a.prepend(make('small',type+' / '));
+    a.href=href;
+    a.onclick=e=>{
+      $('finder').close();
+      if(a.search===location.search && a.hash && view!=='lexicon'){
+        e.preventDefault();
+        history.pushState(null,'',a.href);
+        location.reload();
+      }
+      if(href.includes('#file-'))$(href.split('#')[1])?.setAttribute('open','')};
+    $('results').append(a);
+  }
+}
+$('find').onclick=openSearch;
+$('query').oninput=results;
+$('lucky').onclick=()=>{location.href=indexRecords[Math.floor(Math.random()*indexRecords.length)][2]};
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,select'))return;
+  if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k')){e.preventDefault();openSearch()}
+});
+if(location.hash)requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
+
 if(view==='archive'){
 const get = id => document.getElementById(id);
 function node(tag, text) {
@@ -333,10 +835,39 @@ function link(label, href) {
 // Draw a one-step neighborhood with keyboard-accessible HTML buttons.
 function drawMap(terms) {
   const term = terms.find(t => t.id === get('focus').value);
+  // Breadth-first search finds a shortest chain of editorial connections.
+  const queue=[[term]], seen=new Set([term.id]);
+  const path=get('path');
+  path.textContent='No connected path in this edition.';
+  for(const chain of queue){
+    const last=chain.at(-1);
+    if(last.id===get('to').value){
+      path.replaceChildren();
+      for(const item of chain){
+        if(path.childElementCount)path.append(' → ');
+        path.append(link(item.word,'?page=lexicon#'+item.id));
+      }
+      break;
+    }
+    for(const t of terms){
+      if(!seen.has(t.id)&&(t.related.includes(last.word)||last.related.includes(t.word))){
+        seen.add(t.id);queue.push([...chain,t]);
+      }
+    }
+  }
   const neighbors = terms.filter(t => term.related.includes(t.word) || t.related.includes(term.word));
   get('reading').replaceChildren(node('h3',term.word),node('p',term.definition),
     link('Read draft entry →','?page=lexicon#'+term.id));
   const map = get('map');
+  const limit = 6;
+  const extra = get('extra');
+  extra.replaceChildren();
+  for (const item of neighbors.slice(limit)) {
+    const chip = node('button',item.word);
+    chip.onclick = () => {get('focus').value=item.id;drawMap(terms)};
+    extra.append(chip);
+  }
+  neighbors.length = Math.min(limit,neighbors.length);
   const lines = document.createElementNS('http://www.w3.org/2000/svg','svg');
   lines.setAttribute('aria-hidden','true');
   map.replaceChildren(lines,node('strong',term.word));
@@ -360,31 +891,28 @@ function drawMap(terms) {
     map.append(button);
   });
 }
-async function atlas() {
+function atlas() {
   try {
-    const terms = vocabulary;
+    const terms = [...vocabulary];
     terms.sort((a,b) => a.word.localeCompare(b.word,'en'));
     for (const t of terms) get('focus').add(new Option(t.word,t.id));
-    get('focus').value = '019';
+    get('focus').value = new URLSearchParams(location.search).get('term') || '019';
+    if (!get('focus').value) get('focus').value='019';
+    for (const t of terms) get('to').add(new Option(t.word,t.id));
+    get('to').value='086';
+    get('to').onchange=()=>drawMap(terms);
     get('focus').onchange = () => drawMap(terms);
     drawMap(terms);
   } catch { get('reading').textContent = 'Atlas unavailable. Refresh to reload vocabulary.'; }
 }
 atlas();
 
-const runway = 'https://www.vogue.com/fashion-shows/';
-const collections = [
-  ['Helmut Lang','Spring 1998','spring-1998-ready-to-wear/helmut-lang','Pleats and folded strips sit alongside flat slippers and flower-like belt bags.','How much ornament can a minimalist label absorb?','Silhouette','049'],
-  ['Raf Simons','Fall 2001','fall-2001-menswear/raf-simons','Oversized bombers and scarves obscure faces and change the proportions of bodies.','When does protection from the cold begin to read as defiance?','Layering','050'],
-  ['Maison Margiela','Spring 2009','spring-2009-ready-to-wear/maison-martin-margiela','The house marked its twentieth anniversary amid speculation about Martin Margiela’s departure.','Who gets to define a house’s legacy as its founder steps away?','Archive','002'],
-  ['Undercover','Fall 2018','fall-2018-menswear/undercover','Jun Takahashi and Takahiro Miyashita staged a shared finale with opposing groups in black and white.','How can a group announce allegiance using only a silhouette?','Darkwear','008'],
-  ['Junya Watanabe','Fall 2022','fall-2022-menswear/junya-watanabe','The collaboration with Jay Kay brought textile motifs from several communities into patchworked jackets.','Whose names appear in the credits when designers borrow patterns?','Bricolage','018'],
-  ['Martine Rose','Spring 2023','spring-2023-menswear/martine-rose','Rose staged a show beneath a Vauxhall arch, drawing attention to London nightlife.','Who gets access when a club space becomes a runway?','Underground','020']
-];
 for (const [name,season,path,detail,question,word,id] of collections) {
   const file = node('details','');
   file.append(node('summary',name+' / '+season),node('p',detail),node('p',question),
-    link(word+' →','?page=lexicon#'+id),link('Vogue Runway ↗',runway+path));
+    link(word+' →','?page=lexicon#'+id),link('Vogue Runway →',runway+path));
+  file.id='file-'+collections.findIndex(item=>item[0]===name);
+  file.open=location.hash==='#'+file.id;
   get('files').append(file);
 }
 
@@ -405,7 +933,7 @@ function timeline() {
     if (get('thread').selectedIndex && thread!==get('thread').value) continue;
     const row = node('div','');
     const body = node('div','');
-    body.append(node('b',title),node('p',copy),link(url.startsWith(met)?'The Met ↗':'Vogue Runway ↗',url));
+    body.append(node('b',title),node('p',copy),link(url.startsWith(met)?'The Met →':'Vogue Runway →',url));
     row.append(node('small',date+' / '+thread),body);
     get('events').append(row);
   }
@@ -446,7 +974,10 @@ get('clear').onclick = () => {
 };
 compare();
 
-}else{
+filterFiles('house','#files details','found');
+
+
+}else if(view==='index'||view==='lexicon'){
 let visible = [];
 let onlySaved = false;
 let notes = {};
@@ -528,7 +1059,7 @@ const category = document.querySelector('#category');
 const sort = document.querySelector('#sort');
 const count = document.querySelector('#result-count');
 const entries = document.querySelector('#entries');
-const dialog = document.querySelector('dialog');
+const dialog = document.querySelector('#entry');
 let terms = [];
 
 // Keep text from the database separate from HTML markup.
@@ -578,12 +1109,16 @@ function showEntry() {
     dialog.close();
     return;
   }
+  remember(term);
   const detail = document.querySelector('#detail');
   const title = element('h2', term.word);
   title.id = 'term';
   detail.replaceChildren(element('small', term.id + ' / ' + term.status), title,
     element('small', term.partOfSpeech + ' / ' + term.category), element('p', term.definition));
   addNotebook(term, detail);
+  const atlas = element('a','Map connections →');
+  atlas.href='?page=archive&term='+term.id;
+  detail.append(atlas);
   const fields = [
     ['Pronunciation', term.pronunciation], ['Critical reading', term.interpretation],
     ['Illustrative usage', term.examples.join(' ')], ['Etymology', term.etymology],
@@ -609,9 +1144,9 @@ dialog.addEventListener('close', () => {
   }
 });
 
-async function loadLexicon() {
+function loadLexicon() {
   try {
-    terms = vocabulary;
+    terms = [...vocabulary];
     if (!terms.length) throw new Error('Empty catalogue');
     if (search) {
       const categories = new Set(terms.map(term => term.category));
@@ -632,12 +1167,11 @@ async function loadLexicon() {
 }
 loadLexicon();
 
-}
-if(view==='index' && window.Chart && window.Papa){
+}</script><script crossorigin="anonymous" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script crossorigin="anonymous" integrity="sha384-Jd2/X5FXVKahwaY2nivvw4LfSTg9idSj8yNXWtT4qef0fHSYr6M7M8bJAfbFYoMc" src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script><script>if(view==='index' && window.Chart && window.Papa){
 const csv = document.querySelector('#csv');
 const problem = document.querySelector('#problem');
 let plot;
-function draw(rows, title) {
+function draw(rows, title, wikiMode=false) {
   const [header,...values] = rows;
   const labels = values.map(r => r[0]);
   const peaks = document.querySelector('#peaks');
@@ -647,6 +1181,7 @@ function draw(rows, title) {
     const max = Math.max(...data);
     const summary = document.createElement('p');
     summary.textContent = label + ' · Peak ' + (max === 0.5 ? '<1' : max) + ' / ' + labels[data.indexOf(max)];
+    if(wikiMode) summary.textContent += statistics(data, labels);
     peaks.append(summary);
     return {label,data,borderColor:['#171717','#66665e','#393936','#777770','#292927'][i],
       borderDash:[[],[8,4],[2,3],[12,3,2,3],[5,5]][i],borderWidth:2,pointRadius:data.length>36?0:2};
@@ -655,7 +1190,7 @@ function draw(rows, title) {
   plot = new Chart(document.querySelector('#chart'),{
     type:'line',data:{labels,datasets},
     options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      scales:{y:{min:0,max:100},x:{ticks:{maxTicksLimit:8}}}}
+      scales:{y:{min:0,max:wikiMode?undefined:100},x:{ticks:{maxTicksLimit:8}}}}
   });
   problem.textContent = '';
   document.querySelector('#dataset').textContent = title;
@@ -691,7 +1226,40 @@ csv.onchange = async () => {
   } catch { problem.textContent = 'Import failed. Check the English CSV format, values and 1 MB limit.'; }
 };
 document.querySelector('#demo').onclick = demo;
-demo();
+function statistics(data,labels) {
+  const peak = Math.max(...data);
+  let low=peak, gain=0, date='';
+  for(let i=data.indexOf(peak)+1;i<data.length;i++){
+    low=Math.min(low,data[i]);
+    if(data[i]-low>gain){gain=data[i]-low;date=labels[i]}
+  }
+  return ' · '+data.filter(n=>n>=peak/2).length+' months at ≥50% · End '+(100*data.at(-1)/peak).toFixed(1)+'% of peak · Largest rebound '+(gain?'+'+gain+' by '+date:'none');
+}
+const months=Array.from({length:24},(_,i)=>(2024+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'));
+const choices=readership.map(([id,url],i)=>{
+  const name=id.replaceAll('_',' ');
+  const input=document.createElement('input');
+  input.type='checkbox';
+  input.checked=i<2;
+  const label=document.createElement('label');
+  label.append(input,name);
+  document.querySelector('#series').append(label);
+  const a=document.createElement('a');
+  a.href=url;a.textContent=name+' →';
+  document.querySelector('#sources').append(a);
+  return input;
+});
+function tableFor(series){
+  return [['Month',...series.map(r=>r[0].replaceAll('_',' '))],...months.map((m,i)=>[m,...series.map(r=>r[2][i])])];
+}
+document.querySelector('#wiki').onclick=()=>{
+  const picked=readership.filter((_,i)=>choices[i].checked);
+  if(!picked.length||picked.length>5){problem.textContent='Choose one to five titles.';return}
+  csv.value='';
+  draw(tableFor(picked),'English Wikipedia · monthly pageviews · 2024–25',true);
+};
+document.querySelector('#downloadData').onclick=()=>saveFile('wikipedia-2024-2025.csv',Papa.unparse(tableFor(readership)));
+document.querySelector('#wiki').click();
 
 }else if(view==='index'){document.querySelector('#problem').textContent='Chart unavailable. Check your connection to jsDelivr.';}
 </script></body></html>
