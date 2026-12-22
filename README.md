@@ -56,9 +56,15 @@ There are two kinds of source:
 
 To add one, copy a `{ … }` line and change every field. Copy quotations exactly. If you read older words in a later source, use `kind:'quoted'` and name that source in `via`.
 
-An entry moves from Draft to Partially verified by itself. To mark it Verified, open each of its links, check each quotation and add a line with your name to `const reviews` in `src/main.js`. The entry needs two different publications behind it.
+An entry moves from Draft to Partially verified by itself. To mark it Verified, open each of its links, check each quotation and tick it off on the Sign-off desk (`?page=review`) and paste the line it gives you into `data/reviews.json`. The entry needs two different publications behind it.
 
 After publishing, open the lexicon and press F12. The Console names any record with a missing or invalid field. "Download evidence" saves every quotation as a CSV for Excel, R or pandas.
+
+## Fieldwork and studies
+
+- `?page=fieldwork` holds an interview form, a usability test sheet and a tool that prepares photographs. Pictures go in `photos/`.
+- `?page=study` shows Study 01. To repeat it, run `python3 analysis/wikipedia_snapshots.py download snapshots` and then `python3 analysis/wikipedia_snapshots.py count snapshots`. The site reads the counts from `data/study.json`.
+- An essay in `data/essays.json` can have a `note`, which appears under the author. Use it to say how the piece was made.
 
 ## How the code is arranged
 

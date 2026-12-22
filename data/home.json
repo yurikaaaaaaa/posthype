@@ -5,9 +5,9 @@
  "statement": "An independent archive of streetwear, the people who wear it and the words they use for it.",
  "features": [
   [
-   "Ballhog",
-   "Who spotted the jeans?",
-   "?page=ballhog"
+   "Essay",
+   "The Social Life of an ID Request",
+   "?page=journal#essay-the-social-life-of-an-id-request"
   ],
   [
    "Modern archive",
@@ -51,6 +51,10 @@
  "changelog": [
   [
    "December 2026",
+   "First essay and first study published. 150 field notes rewritten. Dated examples for 108 words, up from 10. Sign-off desk and Fieldwork opened."
+  ],
+  [
+   "December 2026",
    "Modern Archive, Acquisition Guide, Identification Desk, Fit Lab and Personal Archive opened."
   ],
   [
@@ -61,5 +65,6 @@
    "December 2026",
    "Definitions compared with published references. 46 were rewritten."
   ]
- ]
+ ],
+ "essayLine": "What happens after somebody comments “ID?” under a photograph."
 }
