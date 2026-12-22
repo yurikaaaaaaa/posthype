@@ -390,6 +390,8 @@ h4 {font:28px/1.15 var(--serif);margin:10px 0}
 #markets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:5%}
 .cite,.cite a {font:13px/1.6 var(--mono);overflow-wrap:anywhere}
 .label-file {padding:0}
+.label-file .ledger>li {padding:14px 0}
+.ledger p {margin:6px 0}
 .label-file summary {display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:16px;align-items:baseline;padding:14px 0;font-weight:400}
 .label-file summary span {font:26px/1.1 var(--serif)}
 .label-file[open] {padding-bottom:24px}
