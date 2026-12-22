@@ -491,3 +491,19 @@ input[type=checkbox] {width:20px;height:20px;flex:none;margin:0;accent-color:var
 }
 @media(max-width:480px){header nav {display:flex;justify-content:flex-start;gap:10px 16px}.actions button {font-size:13px}}
 @media print{.jump,.filters,.skip {display:none!important}}
+
+/* Study, sign-off and fieldwork */
+.panels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin:24px 0}
+.panel svg {width:100%;height:auto;overflow:visible}
+.panel text {font:12px var(--mono);fill:currentColor}
+#studyRead {font:13px/1.5 var(--mono);flex:1 1 300px}
+input[type=range] {padding:0;height:30px;border:0;accent-color:var(--ink);min-width:240px}
+.question {display:block;margin:20px 0;text-transform:none!important;font:18px/1.4 var(--sans)!important;letter-spacing:0!important}
+.question textarea {min-height:90px}
+.task {border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:2fr 1fr 2fr;gap:20px;align-items:end}
+.task p {font:22px/1.2 var(--serif);margin:0 0 12px}
+#tasks .tick {border:0;padding:4px 14px 4px 0;font-size:15px}
+#shotView {max-width:360px;aspect-ratio:auto;height:auto;margin:18px 0}
+#latest h3 a {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.workspace ul>li {line-height:1.5;margin:8px 0;max-width:75ch}
+@media(max-width:850px){.task {grid-template-columns:1fr;gap:10px}}

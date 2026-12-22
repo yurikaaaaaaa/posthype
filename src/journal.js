@@ -30,7 +30,7 @@ function journal() {
   screen('Journal', essays.length ? essays.length + ' published. ' + total + ' outlines in ' + issues.length + ' planned issues.' : issues.length + ' issues in preparation. ' + total + ' outlines, nothing published yet.',
     '<div id="published"></div><div id="issues" class="tools"></div><div id="contents"></div><dialog id="reader" aria-label="Journal page"><form method="dialog"><button>Close ×</button></form><div id="essay"></div></dialog>');
   function read(e) {
-    $('essay').innerHTML = `<small>${esc([e.issue && 'Issue ' + number(e.issue), e.date, readingTime(e.text)].filter(Boolean).join(' / '))}</small><h2>${esc(e.title)}</h2><p class="byline">${esc(e.author)}</p>${markdown(e.text)}${e.references?.trim() ? '<h4>Bibliography</h4>' + markdown(e.references) : ''}<div class="tools"><button id="print">Print</button></div>`;
+    $('essay').innerHTML = `<small>${esc([e.issue && 'Issue ' + number(e.issue), e.date, readingTime(e.text)].filter(Boolean).join(' / '))}</small><h2>${esc(e.title)}</h2><p class="byline">${esc(e.author)}</p>${e.note ? `<p class="count">${esc(e.note)}</p>` : ''}${markdown(e.text)}${e.references?.trim() ? '<h4>Bibliography</h4>' + markdown(e.references) : ''}<div class="tools"><button id="print">Print</button></div>`;
     wireNotes($('essay')); $('print').onclick = () => window.print();
     history.replaceState(null, '', '#essay-' + slug(e.title)); $('reader').showModal(); $('reader').scrollTop = 0;
   }

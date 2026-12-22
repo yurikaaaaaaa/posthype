@@ -6,7 +6,7 @@
 <header><a class="logo" href="./">POSTHYPE.</a>
 <nav aria-label="Main"><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles</a><a href="?page=modern">Modern Archive</a><a href="?page=objects">Objects</a><a href="?page=lab">Lab</a><a href="?page=journal">Journal</a><a href="?page=closet">My Archive</a></nav>
 <div class="actions"><label class="palette">Theme<select id="theme"></select></label><button id="settings">Display</button><button id="directoryButton">Index</button><button id="find">Search</button></div></header>
-<dialog id="directory" aria-label="Site index"><form method="dialog"><button>Close ×</button></form><div class="directory"><div><h2>Read</h2><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles &amp; scenes</a><a href="?page=ballhog">Ballhog case study</a><a href="?page=journal">Journal</a><a href="?page=books">Reading room</a></div><div><h2>Garments</h2><a href="?page=modern">Modern Archive</a><a href="?page=modern&area=JP#labels">Japanese designers</a><a href="?page=modern&area=US#labels">Contemporary labels</a><a href="?page=modern#collections">Collections by season</a><a href="?page=modern#garments">Garment files</a><a href="?page=objects">Museum objects</a></div><div><h2>Find and keep</h2><a href="?page=acquire">Acquisition Guide</a><a href="?page=identify">Identification Desk</a><a href="?page=fit">Fit Lab</a><a href="?page=care">Garment care</a><a href="?page=closet">Personal Archive</a></div><div><h2>Research</h2><a href="?page=archive">Cultural Atlas</a><a href="?page=lab">Language lab</a><a href="./#index">Hype Index</a><a href="?page=prices">Price research</a><a href="?page=about">Method</a></div></div></dialog>
+<dialog id="directory" aria-label="Site index"><form method="dialog"><button>Close ×</button></form><div class="directory"><div><h2>Read</h2><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles &amp; scenes</a><a href="?page=ballhog">Ballhog case study</a><a href="?page=journal">Journal</a><a href="?page=books">Reading room</a></div><div><h2>Garments</h2><a href="?page=modern">Modern Archive</a><a href="?page=modern&area=JP#labels">Japanese designers</a><a href="?page=modern&area=US#labels">Contemporary labels</a><a href="?page=modern#collections">Collections by season</a><a href="?page=modern#garments">Garment files</a><a href="?page=objects">Museum objects</a></div><div><h2>Find and keep</h2><a href="?page=acquire">Acquisition Guide</a><a href="?page=identify">Identification Desk</a><a href="?page=fit">Fit Lab</a><a href="?page=care">Garment care</a><a href="?page=closet">Personal Archive</a></div><div><h2>Research</h2><a href="?page=archive">Cultural Atlas</a><a href="?page=lab">Language lab</a><a href="./#index">Hype Index</a><a href="?page=prices">Price research</a><a href="?page=study">Study 01</a><a href="?page=fieldwork">Fieldwork</a><a href="?page=about">Method</a></div></div></dialog>
 <dialog id="display" aria-label="Display settings"><form method="dialog"><button>Close ×</button></form><h2>Theme</h2><div id="swatches"></div><h2>Reading</h2><div id="displayOptions" class="filters"></div><small>Saved in this browser.</small></dialog>
 <dialog aria-label="Search everything" id="finder"><form method="dialog"><button>Close ×</button></form><label>Search the collection<input id="query" type="text" placeholder="A word, garment, collection or author"></label><div class="tools"><button id="lucky">Archive roulette</button></div><div id="results"></div></dialog>
 <template id="index-view"><main>
@@ -44,15 +44,13 @@
   </section>
   <section id="research">
     <h2>Journal</h2>
-    <h3>The Death of the Underground</h3>
-    <p>Can a subculture survive its own popularity?</p>
-    <small>Planned essay · Unpublished</small><div class="tools"><a id="journalLink" href="?page=journal"></a><a href="?page=books">Reading room</a></div>
+    <div id="latest"><h3>The Death of the Underground</h3><p>Can a subculture survive its own popularity?</p><small>Planned essay · Unpublished</small></div><div class="tools"><a id="journalLink" href="?page=journal"></a><a href="?page=study">Study 01</a><a href="?page=books">Reading room</a></div>
   </section>
   <section id="about">
     <h2>About</h2>
     <h3>Four names for one pair of jeans</h3>
     <p>There’s a code on the tag, a name in the catalogue, a nickname in a group chat and a string of search terms on the listing. POSTHYPE keeps track of the differences.</p>
-    <p>Every entry says what it rests on. Usage examples are invented. Field notes are editorial. The journal is still in preparation.</p>
+    <p>Every entry says what it rests on. Usage examples are invented. Field notes are editorial. One essay is published and the rest of the journal is in outline.</p>
     <div class="tools"><a href="?page=about">Method and open questions</a></div>
     <details><summary>Recent changes</summary><ul id="changes" class="changes"></ul></details>
   </section>
@@ -137,6 +135,8 @@
 {{data/lexicon.json}}
 {{data/references.json}}
 {{data/evidence.json}}
+{{data/reviews.json}}
+{{data/study.json}}
 {{data/books.json}}
 {{data/issues.json}}
 {{data/essays.json}}
@@ -157,6 +157,8 @@
 {{src/closet.js}}
 {{src/pages.js}}
 {{src/journal.js}}
+{{src/field-kit.js}}
+{{src/study.js}}
 {{src/main.js}}
 </script><script crossorigin="anonymous" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script crossorigin="anonymous" integrity="sha384-Jd2/X5FXVKahwaY2nivvw4LfSTg9idSj8yNXWtT4qef0fHSYr6M7M8bJAfbFYoMc" src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script><script>
 {{src/hype.js}}

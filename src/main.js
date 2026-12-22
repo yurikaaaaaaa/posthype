@@ -1,22 +1,21 @@
 const page = new URLSearchParams(location.search).get('page');
-const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','acquire','identify','fit','care','closet','prices','ballhog','about'];
+const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
 const view = pageNames.includes(page) ? page : 'index';
 const template = document.getElementById(view+'-view');
 document.getElementById('mount').append(template?template.content.cloneNode(true):document.createElement('main'));
 document.getElementById('paper').onclick=()=>window.print();
 for(const a of document.querySelectorAll('nav a'))if(a.search==='?page='+view)a.setAttribute('aria-current','page');
-/* A person signs an entry off here after opening every link and checking every quotation.
-   Example: {term:'003', by:'Your name', date:'2027-01-15'}
-   A review only counts if the entry has two different publications behind it. */
-const reviews = [];
-
+// data/reviews.json lists the entries a person has checked. The Sign-off desk (?page=review) writes the lines.
 // All evidence for one entry, oldest first. Dates written year-first sort correctly as text.
 const evidenceFor = id => evidence.filter(e => e.term === id).sort((a,b) => a.date.localeCompare(b.date));
 const referencesFor = id => references.filter(r => r.term === id);
 
+// A headline listed on Wikipedia shows that a word was used. It says little about the meaning, so it does not count here.
+const publicationsFor = id => new Set([...referencesFor(id).map(r => r.work), ...evidenceFor(id).filter(e => e.via !== 'Wikipedia').map(e => e.publication)]);
+
 // The status is worked out from the records, so nobody can forget to update it.
 function statusOf(id) {
-  const publications = new Set([...referencesFor(id).map(r => r.work), ...evidenceFor(id).map(e => e.publication)]);
+  const publications = publicationsFor(id);
   if (!publications.size) return 'Draft';
   const reviewed = reviews.some(r => r.term === id && r.by && r.date);
   return reviewed && publications.size >= 2 ? 'Verified' : 'Partially verified';
@@ -364,7 +363,7 @@ function lab(){
 applyDisplay();
 $('settings').onclick=openDisplay;
 $('directoryButton').onclick=()=>$('directory').showModal();
-const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about};
+const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage};
 if(Object.hasOwn(screens,view))screens[view]();
 
 const indexRecords=[
@@ -381,7 +380,7 @@ const indexRecords=[
  ...japanese.map(t=>[t.word+' · '+t.reading,'Japanese term','?page=acquire#glossary',t.english]),
  ...care.map(c=>[c.name,'Garment care','?page=care',c.note]),
  ...essays.map(e=>[e.title,'Essay','?page=journal#essay-'+slug(e.title),e.author]),
- ['Modern Archive','Section','?page=modern'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Method','Section','?page=about','sources verification labels'],
+ ['Modern Archive','Section','?page=modern'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
  ['Semantic Atlas','Tool','?page=archive'],['Subculture timeline','Tool','?page=archive#timeline'],['Mainstreaming Index','Tool','?page=archive#study'],['Genealogy','Tool','?page=field#genealogy'],['Concordance','Tool','?page=lab','language frequency semantic drift'],['Hype Index','Tool','./#index','pageviews trends']
 ];
 function openSearch(){
