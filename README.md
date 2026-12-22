@@ -1,5 +1,20 @@
 # POSTHYPE
 
+## Sourcing the lexicon
+
+The live site keeps everything in `index.html`. It does not read `lexicon.json`, `app.js`, `style.css` or `lexicon.html`, and the older notes further down describe those files.
+
+There are two kinds of source:
+
+- `const references` quotes how a dictionary or encyclopedia explains the word.
+- `const evidence` quotes somebody using the word on a known date.
+
+To add one, open `index.html` in GitHub's editor, search for the list, copy a `{ … }` block and change every field. Copy quotations exactly. If you read older words in a later source, use `kind:'quoted'` and name that source in `via`.
+
+An entry moves from Draft to Partially verified by itself. To mark it Verified, open each of its links, check each quotation and add a line with your name to `const reviews`. The entry needs two different publications behind it.
+
+After publishing, open the lexicon and press F12. The Console names any record with a missing or invalid field. "Download evidence" saves every quotation as a CSV for Excel, R or pandas.
+
 Run `python3 -m http.server 8000` in this folder and visit http://localhost:8000/ in your browser. Opening HTML directly can block the JSON request. No packages or build required.
 
 ## Editing
