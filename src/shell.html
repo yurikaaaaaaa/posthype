@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POSTHYPE — Independent cultural archive</title><meta name="description" content="An independent archive of streetwear, its vocabulary, its garments and the people who wear them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"><style>
+{{src/style.css}}
+</style></head><body><a class="skip" href="#mount">Skip to content</a>
+<header><a class="logo" href="./">POSTHYPE.</a>
+<nav aria-label="Main"><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles</a><a href="?page=modern">Modern Archive</a><a href="?page=objects">Objects</a><a href="?page=lab">Lab</a><a href="?page=journal">Journal</a><a href="?page=closet">My Archive</a></nav>
+<div class="actions"><label class="palette">Theme<select id="theme"></select></label><button id="settings">Display</button><button id="directoryButton">Index</button><button id="find">Search</button></div></header>
+<dialog id="directory" aria-label="Site index"><form method="dialog"><button>Close ×</button></form><div class="directory"><div><h2>Read</h2><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles &amp; scenes</a><a href="?page=ballhog">Ballhog case study</a><a href="?page=journal">Journal</a><a href="?page=books">Reading room</a></div><div><h2>Garments</h2><a href="?page=modern">Modern Archive</a><a href="?page=modern&area=JP#labels">Japanese designers</a><a href="?page=modern&area=US#labels">Contemporary labels</a><a href="?page=modern#collections">Collections by season</a><a href="?page=modern#garments">Garment files</a><a href="?page=objects">Museum objects</a></div><div><h2>Find and keep</h2><a href="?page=acquire">Acquisition Guide</a><a href="?page=identify">Identification Desk</a><a href="?page=fit">Fit Lab</a><a href="?page=care">Garment care</a><a href="?page=closet">Personal Archive</a></div><div><h2>Research</h2><a href="?page=archive">Cultural Atlas</a><a href="?page=lab">Language lab</a><a href="./#index">Hype Index</a><a href="?page=prices">Price research</a><a href="?page=about">Method</a></div></div></dialog>
+<dialog id="display" aria-label="Display settings"><form method="dialog"><button>Close ×</button></form><h2>Theme</h2><div id="swatches"></div><h2>Reading</h2><div id="displayOptions" class="filters"></div><small>Saved in this browser.</small></dialog>
+<dialog aria-label="Search everything" id="finder"><form method="dialog"><button>Close ×</button></form><label>Search the collection<input id="query" type="text" placeholder="A word, garment, collection or author"></label><div class="tools"><button id="lucky">Archive roulette</button></div><div id="results"></div></dialog>
+<template id="index-view"><main>
+  <section class="hero">
+  <div class="cover-copy">
+    <div class="label" id="issue"></div>
+    <h1>What comes<br><em>after hype?</em></h1>
+    <p id="statement"></p>
+    <div class="contents" id="features"></div>
+    <a class="allstyles" id="styleLink" href="?page=field"></a>
+  </div>
+  <figure>
+    <img id="plate" fetchpriority="high" alt="">
+    <figcaption><span id="plateText"></span><span class="turn"><button id="previous" aria-label="Previous photograph">Previous</button><span id="plateCount" aria-live="polite"></span><button id="next" aria-label="Next photograph">Next</button></span></figcaption>
+  </figure>
+</section>
+  <section><h2>Selected files</h2><div id="spotlight"></div></section>
+  <section id="lexicon">
+    <div class="row"><h2>Lexicon</h2><a id="lexiconLink" href="?page=lexicon"></a></div>
+    <div id="entries" aria-live="polite">Loading entries…</div>
+  </section>
+  <section id="index">
+    <h2>Hype Index</h2>
+    <h3>Readers by month</h3>
+    <p>English Wikipedia, January 2024 to December 2025. The lines count pageviews, including repeat visits. Select up to five articles.</p>
+    <div class="tools" id="series"></div>
+    <div class="tools"><button id="wiki">Plot selected articles</button><label class="button-like">Import Google Trends CSV<input type="file" id="csv" accept=".csv"></label><button id="demo">Load invented example</button></div>
+    <p role="alert" id="problem"></p>
+    <div class="filters"><label>From<select id="from"></select></label><label>Until<select id="until"></select></label><label>Smoothing<select id="smooth"><option value="1">None</option><option value="3">Average of 3 points</option><option value="6">Average of 6 points</option></select></label></div>
+    <strong id="dataset"></strong><div class="plot"><canvas id="chart" aria-label="Interest over time. The table below gives the same series in numbers." role="img"></canvas></div><ol id="markList" class="marks"></ol><div id="peaks"></div>
+    <div class="tools"><button id="downloadShown">Download shown data</button><button id="downloadGraph">Download graph</button><button id="downloadData">Download all pageviews</button></div>
+    <details><summary>Add a note to the graph</summary><div class="filters"><label>Date<select id="markDate"></select></label><label>Note<input id="markText" maxlength="80" placeholder="Magazine explainer published"></label></div><button id="addMark">Add note</button><p>Notes stay in this browser. A note beside a peak does not show what caused it.</p></details>
+    <details><summary>What the numbers mean</summary><dl class="terms"><dt>Peak</dt><dd>The highest value and its first date.</dd><dt>Growth</dt><dd>The average of the last three points compared with the first three points in the range you selected. Seasons can cause it.</dd><dt>Volatility</dt><dd>The standard deviation as a share of the average. Higher means more uneven.</dd><dt>Persistence</dt><dd>How many points stay at or above half of the peak.</dd><dt>Largest rebound</dt><dd>The biggest rise from a low after the peak. It does not establish a revival.</dd></dl></details>
+    <details><summary>Sources and limits</summary><p>Wikipedia counts article visits. Each series covers one article title, all access methods, user traffic only. Redirects, title changes and press coverage affect it. Google Trends reports search interest from 0 to 100 inside one export, so two exports cannot be compared directly. Use an English “Interest over time” file with up to five terms. Values below one plot at 0.5, and zero can mean too little data. Neither source measures how many people wear something or belong to a scene.</p><div class="tools" id="sources"></div></details>
+  </section>
+  <section id="research">
+    <h2>Journal</h2>
+    <h3>The Death of the Underground</h3>
+    <p>Can a subculture survive its own popularity?</p>
+    <small>Planned essay · Unpublished</small><div class="tools"><a id="journalLink" href="?page=journal"></a><a href="?page=books">Reading room</a></div>
+  </section>
+  <section id="about">
+    <h2>About</h2>
+    <h3>Four names for one pair of jeans</h3>
+    <p>There’s a code on the tag, a name in the catalogue, a nickname in a group chat and a string of search terms on the listing. POSTHYPE keeps track of the differences.</p>
+    <p>Every entry says what it rests on. Usage examples are invented. Field notes are editorial. The journal is still in preparation.</p>
+    <div class="tools"><a href="?page=about">Method and open questions</a></div>
+    <details><summary>Recent changes</summary><ul id="changes" class="changes"></ul></details>
+  </section>
+</main></template><template id="lexicon-view"><main>
+  <section class="catalogue">
+    <div class="label dot">Lexicon</div>
+    <h1>The lexicon</h1>
+    <div class="controls">
+      <label>Search the archive<input type="search" id="search" placeholder="Enter a word or concept…"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Sort by<select id="sort"><option value="1">A–Z</option><option value="-1">Z–A</option></select></label>
+      <label>Evidence<select id="evidence"><option value="">Any status</option><option>Draft</option><option>Partially verified</option><option>Verified</option></select></label>
+      <label>Kind of term<select id="termType"><option value="">All kinds</option></select></label>
+    </div>
+    <div class="tools"><button id="saved" aria-pressed="false">Saved</button><button id="random">Random entry</button><button id="reset">Reset filters</button><button id="export" disabled>Download notebook</button><button id="exportEvidence">Download evidence</button></div><small class="notice">Notes stay in this browser. Export before switching devices.</small>
+    <div class="tools" id="formats"><button aria-pressed="true">Grid</button><button>List</button><button>Catalogue</button></div><details><summary>How entries are sourced</summary>
+      <p id="evidence-total"></p>
+      <p><b>Draft</b> entries have no source yet. <b>Partially verified</b> entries have been compared with a linked reference work or have a dated quotation, but nobody has signed them off. <b>Verified</b> entries rest on two or more publications, and a named person has opened every link and checked every quotation.</p>
+      <p>A reference definition shows how a dictionary or encyclopedia explains the word. Dated evidence shows somebody using it. Wikipedia can be edited by anyone, so its links lead to the exact version that was read. Text quoted from Wikipedia and Wiktionary is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p>Status describes the evidence. It does not settle what a word means, and sources under one entry can disagree.</p>
+      <p>“Earliest example collected here” is the oldest record in this archive. People may have used the word years before.</p>
+    </details><details><summary>Recently viewed</summary><div class="tools" id="recent"></div></details>
+    <p id="result-count" role="status">Loading entries…</p>
+    <div id="entries"></div>
+  </section>
+</main></template><template id="archive-view"><main>
+<section id="atlas">
+  <div class="label dot">Cultural Atlas</div>
+  <h1>Semantic Atlas</h1>
+  <div class="tools"><a href="#designers">Designers</a><a href="#timeline">Timeline</a><a href="?page=field">Genealogy</a><a href="#study">Mainstreaming Index</a></div>
+  <div class="spread">
+    <div>
+      <label>Explore a term<select id="focus"></select></label>
+      <div id="reading" aria-live="polite">Loading the atlas…</div>
+      <label>Trace a path to<select id="to"></select></label><p id="path"></p><p>Choose a neighboring term to recenter the map. Each line represents an editorial link in either direction. Position and distance carry no statistical meaning.</p>
+    </div>
+    <div><div id="map"></div><div id="extra" class="tools"></div></div>
+  </div>
+</section>
+<section id="designers">
+  <h2>02 / Designer archive</h2>
+  <h3>After the show.</h3>
+  <p>25 collection files. Open a file to compare a runway detail with a term in the lexicon. The questions are prompts for your own reading.</p>
+  <label>Filter by house, material or season<input id="house" type="search"></label><p id="found" role="status"></p><div id="files"></div>
+</section>
+<section id="timeline">
+  <h2>03 / Subculture timeline</h2>
+  <h3>From scene to institution.</h3>
+  <p>Trace selected encounters between street culture, runway collections and museums. Dates mark periods, collection seasons or exhibitions. They do not establish origins.</p>
+  <label>Follow a thread<select id="thread"><option>All threads</option><option>Punk</option><option>Youth and nightlife</option><option>Experimental dress</option></select></label>
+  <div id="events" aria-live="polite"></div>
+</section>
+<section id="study">
+  <h2>04 / Mainstreaming Index</h2>
+  <h3>When does “niche” become “basic”?</h3>
+  <p>One hypothesis is that language shifts as visibility grows. Early adopters may distance themselves, embrace wider recognition or do both. These possible stages can overlap or never occur.</p>
+  <div class="stages">
+    <p><b>01 Emergence</b> A small group adopts a style.</p>
+    <p><b>02 Discovery</b> Outsiders begin to name it.</p>
+    <p><b>03 Saturation</b> The style circulates widely.</p>
+    <p><b>04 Rejection</b> Some early adopters pull away.</p>
+    <p><b>05 Afterlife</b> Revivals give the style new meanings.</p>
+  </div>
+  <p>Paste two comparable English passages, such as reviews of the same style from different years. Text stays in this tab. Avoid personal information.</p>
+  <div class="spread">
+    <label>Passage A<textarea id="before" placeholder="Earlier text"></textarea></label>
+    <label>Passage B<textarea id="after" placeholder="Later text"></textarea></label>
+  </div>
+  <div class="tools"><button id="example">Try fictional example</button><button id="clear">Clear texts</button></div>
+  <p id="totals" role="status"></p>
+  <div id="comparison"></div>
+  <details><summary>How to read the counts</summary>
+    <p>Each cell shows exact matches followed by matches per 1,000 words. Divide hits by the passage’s total word count and multiply by 1,000. The length adjustment helps compare passages, though short texts can exaggerate differences.</p>
+    <p>We count letter sequences with internal apostrophes as words, ignore case and split hyphenated words. No stemming or sentiment detection. “Never basic” counts as one use of “basic.” Read the context before drawing conclusions. This exercise assigns no score or stage.</p>
+  </details>
+</section>
+</main></template><div id="mount"></div><footer>POSTHYPE. / Independent cultural archive &nbsp; <a href="?page=about">Method</a> &nbsp; <button id="paper">Print</button> &nbsp; Press / to search</footer>
+<dialog id="entry" aria-labelledby="term"><form method="dialog"><button aria-label="Close entry">Close ×</button></form><div id="detail"></div></dialog>
+<script>
+{{data/home.json}}
+{{data/palettes.json}}
+{{data/lexicon.json}}
+{{data/references.json}}
+{{data/evidence.json}}
+{{data/books.json}}
+{{data/issues.json}}
+{{data/essays.json}}
+{{data/styles.json}}
+{{data/readership.json}}
+{{data/plates.json}}
+{{data/connections.json}}
+{{data/designers.json}}
+{{data/collections.json}}
+{{data/garments.json}}
+{{data/marketplaces.json}}
+{{data/japanese.json}}
+{{data/identification.json}}
+{{data/care.json}}
+{{src/archive.js}}
+{{src/acquire.js}}
+{{src/desk.js}}
+{{src/closet.js}}
+{{src/pages.js}}
+{{src/journal.js}}
+{{src/main.js}}
+</script><script crossorigin="anonymous" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script crossorigin="anonymous" integrity="sha384-Jd2/X5FXVKahwaY2nivvw4LfSTg9idSj8yNXWtT4qef0fHSYr6M7M8bJAfbFYoMc" src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script><script>
+{{src/hype.js}}
+</script></body></html>

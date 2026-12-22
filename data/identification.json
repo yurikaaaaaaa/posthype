@@ -1,0 +1,9 @@
+[
+{"name": "Reissue or original", "checks": ["Photograph every label, including the inner care tag.", "Compare the care symbols and company name with a dated example.", "Look for a line name such as 1995, Archive or Reissue.", "Search for a news report of a reissue and note its date."]},
+{"name": "Diffusion or mainline", "checks": ["Write down the exact words on the main label.", "Search the wording as a phrase. A second line often adds one word.", "Compare the fabric and the country of manufacture.", "Check that the seller’s title repeats what the label says."]},
+{"name": "Sample", "checks": ["Look for a handwritten or stamped tag, or no size at all.", "Ask who had it before the seller.", "Compare it with the sold version for a changed zip, fabric or length.", "Consider that “sample” may only mean it came from a sample sale."]},
+{"name": "Altered garment", "checks": ["Check hems and side seams for a second line of holes.", "Compare thread color inside and out.", "Measure both sides. An altered leg is often uneven.", "Compare the rise and inseam with another listing in the same size."]},
+{"name": "Reproduction", "checks": ["Find out whether the maker says it is a reproduction.", "Compare hardware, label wording and stitch type with the model.", "Check that wear appears where a body would cause it."]},
+{"name": "Counterfeit", "checks": ["Compare the font, spacing and spelling on every label.", "Check that the product code belongs to that type of garment.", "Look at the least visible parts: pocket bags, zip backs and seam allowances.", "Reverse-search the listing photographs.", "Ask a specialist before paying a specialist price."]},
+{"name": "Wrong collection", "checks": ["Search the claimed season for the fabric or graphic, not for the title.", "Look for a runway or lookbook photograph that shows the piece.", "Record where the season name comes from: a label, a source or a seller.", "Leave it as “season unknown” if nothing confirms it."]}
+]

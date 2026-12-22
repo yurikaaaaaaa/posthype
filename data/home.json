@@ -1,0 +1,65 @@
+{
+ "issue": "Vol. 06",
+ "edition": "Winter 2026",
+ "headline": "What comes after hype?",
+ "statement": "An independent archive of streetwear, the people who wear it and the words they use for it.",
+ "features": [
+  [
+   "Ballhog",
+   "Who spotted the jeans?",
+   "?page=ballhog"
+  ],
+  [
+   "Modern archive",
+   "Which Undercover, exactly?",
+   "?page=modern"
+  ],
+  [
+   "Acquisition",
+   "Buying through translation",
+   "?page=acquire"
+  ]
+ ],
+ "photographs": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Classic-gyaru-ikebukuro2009.jpg",
+   "alt": "Three women pose on an Ikebukuro street beside a photographer and an assistant holding a reflector",
+   "caption": "Ikebukuro, Tokyo / 2009",
+   "credit": "Nesnad · CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Classic-gyaru-ikebukuro2009.jpg",
+   "width": 960,
+   "height": 1077
+  },
+  {
+   "object": 0
+  },
+  {
+   "object": 1
+  },
+  {
+   "object": 2
+  }
+ ],
+ "words": [
+  "185",
+  "180",
+  "265"
+ ],
+ "garment": "“Nebraska” sweatshirt",
+ "collection": "Riot! Riot! Riot!",
+ "book": 2,
+ "changelog": [
+  [
+   "December 2026",
+   "Modern Archive, Acquisition Guide, Identification Desk, Fit Lab and Personal Archive opened."
+  ],
+  [
+   "December 2026",
+   "Lexicon grew from 174 to 300 entries. 257 now have a linked source."
+  ],
+  [
+   "December 2026",
+   "Definitions compared with published references. 46 were rewritten."
+  ]
+ ]
+}
