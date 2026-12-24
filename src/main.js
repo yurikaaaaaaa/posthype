@@ -1,5 +1,5 @@
 const page = new URLSearchParams(location.search).get('page');
-const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
+const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','brands','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
 const view = pageNames.includes(page) ? page : 'index';
 const template = document.getElementById(view+'-view');
 document.getElementById('mount').append(template?template.content.cloneNode(true):document.createElement('main'));
@@ -363,7 +363,7 @@ function lab(){
 applyDisplay();
 $('settings').onclick=openDisplay;
 $('directoryButton').onclick=()=>$('directory').showModal();
-const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage};
+const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage,brands:brandsPage};
 if(Object.hasOwn(screens,view))screens[view]();
 
 const indexRecords=[
@@ -374,13 +374,15 @@ const indexRecords=[
  ...dossiers.map(([name,,title],i)=>[name+' / '+title,'Style','?page=field#'+i,dossiers[i][4]]),
  ...plates.map(([id,name,date,medium],i)=>[name+' / '+id,'Object','?page=objects#'+i,date+' '+medium]),
  ...designers.map(d=>[d.name,'Label','?page=modern#label-'+slug(d.name),d.japanese+' '+d.note]),
+ ...brands.map(b=>[b.name,'Brand','?page=brands#brand-'+slug(b.name),b.people+' '+b.scene]),
+ ...releases.map(r=>[r.text+' · '+r.brand.name,'Piece','?page=brands#brand-'+slug(r.brand.name),String(r.year)]),
  ...collectionsBySeason.map(c=>[c.title+' · '+c.label,'Season','?page=modern#collections',seasonName(c)+' '+c.note]),
  ...garments.map(g=>[g.name+' · '+g.label,'Garment','?page=modern#garments',g.season+' '+g.description]),
  ...marketplaces.map(m=>[m.name,'Marketplace','?page=acquire#where',m.country+' '+m.note]),
  ...japanese.map(t=>[t.word+' · '+t.reading,'Japanese term','?page=acquire#glossary',t.english]),
  ...care.map(c=>[c.name,'Garment care','?page=care',c.note]),
  ...essays.map(e=>[e.title,'Essay','?page=journal#essay-'+slug(e.title),e.author]),
- ['Modern Archive','Section','?page=modern'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
+ ['Modern Archive','Section','?page=modern'],['Brands & Pieces','Section','?page=brands','streetwear supreme catalogue catalog archive'],['Costume Institute objects','Section','?page=brands#museum','met museum'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
  ['Semantic Atlas','Tool','?page=archive'],['Subculture timeline','Tool','?page=archive#timeline'],['Mainstreaming Index','Tool','?page=archive#study'],['Genealogy','Tool','?page=field#genealogy'],['Concordance','Tool','?page=lab','language frequency semantic drift'],['Hype Index','Tool','./#index','pageviews trends']
 ];
 function openSearch(){

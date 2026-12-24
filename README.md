@@ -31,6 +31,8 @@ JSON rules: text goes in double quotes, items are separated by commas, and the l
 | --- | --- | --- |
 | Home page | `data/home.json` | Issue, features, photographs, chosen words, garment, collection, changes. A photograph needs `src`, `alt`, `caption`, `credit` and `link`. Only use pictures whose license allows it. `{"object": 0}` uses the first museum object. |
 | A word | `data/lexicon.json` | Add to the end with the next number. Other pages count positions, so never delete or reorder. `related` must match existing words exactly. |
+| A brand or a piece | `data/brands.json` | Each entry is year, kind and text. Kind is `piece`, `history` or `lead`. Use `lead` with a source link when nobody has read the page yet. |
+| A museum object | `data/museum.json` | Copied from the Met’s open data. The order of the values is explained at the top of `src/brands.js`. |
 | A label | `data/designers.json` | `areas` uses the codes at the top of `src/archive.js`. With an empty `sources` list the page says Unverified. |
 | A collection | `data/collections.json` | `half` is `SS`, `AW` or empty. `standing` is `Partially verified`, `Community terminology` or `Unverified`. |
 | A garment | `data/garments.json` | Say what a reader should check. |
@@ -72,7 +74,7 @@ After publishing, open the lexicon and press F12. The Console names any record w
 
 - `src/shell.html` holds the header, dialogs and the older page layouts.
 - `src/style.css` holds the design. Colors and typefaces are variables at the top.
-- `src/archive.js`, `acquire.js`, `desk.js`, `closet.js`, `journal.js` and `pages.js` each draw the pages they are named after. `src/hype.js` draws the graph.
+- `src/archive.js`, `brands.js`, `acquire.js`, `desk.js`, `closet.js`, `journal.js` and `pages.js` each draw the pages they are named after. `src/hype.js` draws the graph.
 - `src/main.js` chooses the page and holds the lexicon, styles, atlas, lab and search.
 - `analysis/` holds optional Python scripts.
 
