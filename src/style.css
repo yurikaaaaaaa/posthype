@@ -540,3 +540,20 @@ input[type=range] {padding:0;height:30px;border:0;accent-color:var(--ink);min-wi
 #chainFound li {margin:10px 0;line-height:1.5}
 .wide {overflow-x:auto}
 @media(max-width:850px){.network {grid-template-columns:1fr}#mapDetail {max-height:none}}
+
+/* One timeline */
+#lanesChart {width:100%;height:auto;margin-top:20px;touch-action:manipulation}
+#lanesChart text {font:11px var(--mono);fill:var(--ink)}
+#lanesChart .name {font:600 15px var(--sans)}
+#lanesChart line {stroke:var(--ink);stroke-opacity:.4}
+#lanesChart .mark {stroke-opacity:1;stroke-width:1.5;stroke-dasharray:5 4}
+#lanesChart .bar {fill:var(--ink)}
+#lanesChart .window {fill:var(--ink);fill-opacity:.12}
+#lanesChart .hit {fill:transparent;cursor:pointer}
+#lanesChart .hit:hover {fill:var(--ink);fill-opacity:.07}
+#foundLists {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 28px;margin:20px 0}
+#foundLists h4 {font:28px/1.1 var(--serif);margin:0 0 6px;border-top:1px solid var(--ink);padding-top:14px}
+#foundLists ul {list-style:none;padding:0;margin:14px 0}
+#foundLists li {margin:0 0 16px;line-height:1.45;overflow-wrap:anywhere}
+#foundLists a,#followed a {text-decoration:underline;text-underline-offset:3px}
+.textlink {font:inherit;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px}

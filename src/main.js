@@ -1,5 +1,5 @@
 const page = new URLSearchParams(location.search).get('page');
-const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','brands','map','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
+const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','brands','map','years','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
 const view = pageNames.includes(page) ? page : 'index';
 const template = document.getElementById(view+'-view');
 document.getElementById('mount').append(template?template.content.cloneNode(true):document.createElement('main'));
@@ -363,7 +363,7 @@ function lab(){
 applyDisplay();
 $('settings').onclick=openDisplay;
 $('directoryButton').onclick=()=>$('directory').showModal();
-const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage,brands:brandsPage,map:mapPage};
+const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage,brands:brandsPage,map:mapPage,years:yearsPage};
 if(Object.hasOwn(screens,view))screens[view]();
 
 const indexRecords=[
@@ -382,7 +382,7 @@ const indexRecords=[
  ...japanese.map(t=>[t.word+' · '+t.reading,'Japanese term','?page=acquire#glossary',t.english]),
  ...care.map(c=>[c.name,'Garment care','?page=care',c.note]),
  ...essays.map(e=>[e.title,'Essay','?page=journal#essay-'+slug(e.title),e.author]),
- ['Modern Archive','Section','?page=modern'],['Brands & Pieces','Section','?page=brands','streetwear supreme catalogue catalog archive'],['Collaboration Map','Tool','?page=map','network partners connections who worked with'],['Costume Institute objects','Section','?page=brands#museum','met museum'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
+ ['Modern Archive','Section','?page=modern'],['Brands & Pieces','Section','?page=brands','streetwear supreme catalogue catalog archive'],['One Timeline','Tool','?page=years','year chronology history dates'],['Collaboration Map','Tool','?page=map','network partners connections who worked with'],['Costume Institute objects','Section','?page=brands#museum','met museum'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
  ['Semantic Atlas','Tool','?page=archive'],['Subculture timeline','Tool','?page=archive#timeline'],['Mainstreaming Index','Tool','?page=archive#study'],['Genealogy','Tool','?page=field#genealogy'],['Concordance','Tool','?page=lab','language frequency semantic drift'],['Hype Index','Tool','./#index','pageviews trends']
 ];
 function openSearch(){
