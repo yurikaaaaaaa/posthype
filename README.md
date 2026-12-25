@@ -75,7 +75,7 @@ After publishing, open the lexicon and press F12. The Console names any record w
 
 - `src/shell.html` holds the header, dialogs and the older page layouts.
 - `src/style.css` holds the design. Colors and typefaces are variables at the top.
-- `src/archive.js`, `brands.js`, `map.js`, `acquire.js`, `desk.js`, `closet.js`, `journal.js` and `pages.js` each draw the pages they are named after. `src/hype.js` draws the graph.
+- `src/archive.js`, `brands.js`, `map.js`, `years.js`, `acquire.js`, `desk.js`, `closet.js`, `journal.js` and `pages.js` each draw the pages they are named after. `src/hype.js` draws the graph.
 - `src/main.js` chooses the page and holds the lexicon, styles, atlas, lab and search.
 - `analysis/` holds optional Python scripts.
 

@@ -10,9 +10,9 @@
    "?page=journal#essay-the-social-life-of-an-id-request"
   ],
   [
-   "Brands & Pieces",
-   "Supreme, year by year",
-   "?page=brands#brand-supreme"
+   "One timeline",
+   "Gorpcore’s year, 2017",
+   "?page=years&word=Gorpcore"
   ],
   [
    "Collaboration map",
@@ -49,6 +49,10 @@
  "collection": "Riot! Riot! Riot!",
  "book": 2,
  "changelog": [
+  [
+   "December 2026",
+   "One Timeline opened: words, companies, pieces, collections and museum objects on the same years."
+  ],
   [
    "December 2026",
    "Collaboration Map opened: who worked with whom, with a source for every line."
