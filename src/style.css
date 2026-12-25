@@ -509,3 +509,34 @@ input[type=range] {padding:0;height:30px;border:0;accent-color:var(--ink);min-wi
 #latest h3 a {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .workspace ul>li {line-height:1.5;margin:8px 0;max-width:75ch}
 @media(max-width:850px){.task {grid-template-columns:1fr;gap:10px}}
+
+/* Collaboration map */
+.network {display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:28px;align-items:start}
+#network {width:100%;height:auto;touch-action:manipulation}
+#network line {stroke:currentColor;stroke-opacity:.38;stroke-width:1.1}
+#network line.lead,.legend .dash {stroke-dasharray:4 4}
+#network line.lit {stroke-opacity:1;stroke-width:1.8}
+#network line.dim {stroke-opacity:.1}
+#network g {cursor:pointer}
+#network circle {stroke:var(--ink);stroke-width:1.6}
+#network .full circle {fill:var(--ink);stroke:var(--paper)}
+#network .open circle {fill:var(--paper)}
+#network circle.target {fill:transparent!important;stroke:none!important}
+#network g.dim {opacity:.2}
+#network text {font-family:var(--sans);font-weight:600;fill:var(--ink);stroke:var(--paper);stroke-width:4px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+#network text.focus {font-weight:800}
+.legend {display:flex;flex-wrap:wrap;gap:8px 24px;font:13px var(--mono);max-width:none}
+.legend span {display:inline-flex;align-items:center;gap:8px}
+.legend .mark {width:12px;height:12px;border:1.6px solid var(--ink);border-radius:50%}
+.legend .mark.full {background:var(--ink)}
+.legend .dash {width:26px;border-top:2px dashed var(--ink)}
+#mapDetail {max-height:760px;overflow:auto}
+#mapDetail h4 {font:34px/1.1 var(--serif);margin:0 0 10px}
+#mapDetail h5 {margin:18px 0 4px}
+#mapDetail h5 button {font:600 16px var(--sans);padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-align:left}
+#mapDetail ul {list-style:none;padding:0;margin:0}
+#mapDetail a,#chainFound a,#table a {text-decoration:underline;text-underline-offset:3px}
+#chainFound .steps {font:30px/1.25 var(--serif);max-width:none}
+#chainFound li {margin:10px 0;line-height:1.5}
+.wide {overflow-x:auto}
+@media(max-width:850px){.network {grid-template-columns:1fr}#mapDetail {max-height:none}}

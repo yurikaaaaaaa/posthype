@@ -10,7 +10,7 @@ function brandsPage() {
   const leads = releases.filter(r => r.kind === 'lead').length;
   let shown = 40;
   screen('Brands & Pieces', 'What a brand made, when, and where that date comes from.', `
-    <nav class="jump" aria-label="On this page"><a href="#files">Brand files</a><a href="#releases">Pieces by year</a><a href="#museum">In the museum</a><a href="?page=modern#labels">Designer labels</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#files">Brand files</a><a href="#releases">Pieces by year</a><a href="#museum">In the museum</a><a href="?page=map">Collaboration map</a><a href="?page=modern#labels">Designer labels</a></nav>
     <section id="files"><h3>Brand files</h3>
       <p>${brands.length} brands from skate, hip-hop, Ura-Harajuku, sneakers, denim, workwear and outdoor clothing. Dates come from the page linked in each file, and nearly all of those are Wikipedia, so treat them as a starting point.</p>
       <div class="filters"><label>Brand, person or word<input type="search" id="brandSearch"></label>
@@ -49,6 +49,7 @@ function brandsPage() {
         <p>${esc(b.note)}</p><p><small>${esc(b.people)}</small></p>
         ${b.entries.length ? `<ol class="ledger">${b.entries.map(line).join('')}</ol>` : ''}
         ${b.words.length ? '<p>Words: ' + b.words.map(w => termRef(vocabulary.findIndex(t => t.word === w) + 1)).join(' · ') + '</p>' : ''}
+        ${collaborations.some(c => c.a === b.name || c.b === b.name) ? `<p><a href="?page=map&name=${encodeURIComponent(b.name)}">Partners on the map</a></p>` : ''}
         ${owned ? `<p><a href="?page=brands&label=${encodeURIComponent(b.name)}#museum">${owned} in the museum list</a></p>` : ''}
         <p class="cite">${sourceLinks([b.source])}</p>
         <a href="?page=acquire&brand=${encodeURIComponent(b.name)}#search">Build a search for this brand</a></details>`;

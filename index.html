@@ -513,12 +513,43 @@ input[type=range] {padding:0;height:30px;border:0;accent-color:var(--ink);min-wi
 #latest h3 a {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .workspace ul>li {line-height:1.5;margin:8px 0;max-width:75ch}
 @media(max-width:850px){.task {grid-template-columns:1fr;gap:10px}}
+
+/* Collaboration map */
+.network {display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:28px;align-items:start}
+#network {width:100%;height:auto;touch-action:manipulation}
+#network line {stroke:currentColor;stroke-opacity:.38;stroke-width:1.1}
+#network line.lead,.legend .dash {stroke-dasharray:4 4}
+#network line.lit {stroke-opacity:1;stroke-width:1.8}
+#network line.dim {stroke-opacity:.1}
+#network g {cursor:pointer}
+#network circle {stroke:var(--ink);stroke-width:1.6}
+#network .full circle {fill:var(--ink);stroke:var(--paper)}
+#network .open circle {fill:var(--paper)}
+#network circle.target {fill:transparent!important;stroke:none!important}
+#network g.dim {opacity:.2}
+#network text {font-family:var(--sans);font-weight:600;fill:var(--ink);stroke:var(--paper);stroke-width:4px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+#network text.focus {font-weight:800}
+.legend {display:flex;flex-wrap:wrap;gap:8px 24px;font:13px var(--mono);max-width:none}
+.legend span {display:inline-flex;align-items:center;gap:8px}
+.legend .mark {width:12px;height:12px;border:1.6px solid var(--ink);border-radius:50%}
+.legend .mark.full {background:var(--ink)}
+.legend .dash {width:26px;border-top:2px dashed var(--ink)}
+#mapDetail {max-height:760px;overflow:auto}
+#mapDetail h4 {font:34px/1.1 var(--serif);margin:0 0 10px}
+#mapDetail h5 {margin:18px 0 4px}
+#mapDetail h5 button {font:600 16px var(--sans);padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-align:left}
+#mapDetail ul {list-style:none;padding:0;margin:0}
+#mapDetail a,#chainFound a,#table a {text-decoration:underline;text-underline-offset:3px}
+#chainFound .steps {font:30px/1.25 var(--serif);max-width:none}
+#chainFound li {margin:10px 0;line-height:1.5}
+.wide {overflow-x:auto}
+@media(max-width:850px){.network {grid-template-columns:1fr}#mapDetail {max-height:none}}
 /* === end === */
 </style></head><body><a class="skip" href="#mount">Skip to content</a>
 <header><a class="logo" href="./">POSTHYPE.</a>
 <nav aria-label="Main"><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles</a><a href="?page=modern">Modern Archive</a><a href="?page=brands">Brands</a><a href="?page=objects">Objects</a><a href="?page=lab">Lab</a><a href="?page=journal">Journal</a><a href="?page=closet">My Archive</a></nav>
 <div class="actions"><label class="palette">Theme<select id="theme"></select></label><button id="settings">Display</button><button id="directoryButton">Index</button><button id="find">Search</button></div></header>
-<dialog id="directory" aria-label="Site index"><form method="dialog"><button>Close ×</button></form><div class="directory"><div><h2>Read</h2><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles &amp; scenes</a><a href="?page=ballhog">Ballhog case study</a><a href="?page=journal">Journal</a><a href="?page=books">Reading room</a></div><div><h2>Garments</h2><a href="?page=brands">Brands &amp; Pieces</a><a href="?page=modern">Modern Archive</a><a href="?page=modern&area=JP#labels">Japanese designers</a><a href="?page=modern&area=US#labels">Contemporary labels</a><a href="?page=modern#collections">Collections by season</a><a href="?page=modern#garments">Garment files</a><a href="?page=objects">Museum objects</a></div><div><h2>Find and keep</h2><a href="?page=acquire">Acquisition Guide</a><a href="?page=identify">Identification Desk</a><a href="?page=fit">Fit Lab</a><a href="?page=care">Garment care</a><a href="?page=closet">Personal Archive</a></div><div><h2>Research</h2><a href="?page=archive">Cultural Atlas</a><a href="?page=lab">Language lab</a><a href="./#index">Hype Index</a><a href="?page=prices">Price research</a><a href="?page=study">Study 01</a><a href="?page=fieldwork">Fieldwork</a><a href="?page=about">Method</a></div></div></dialog>
+<dialog id="directory" aria-label="Site index"><form method="dialog"><button>Close ×</button></form><div class="directory"><div><h2>Read</h2><a href="?page=lexicon">Lexicon</a><a href="?page=field">Styles &amp; scenes</a><a href="?page=ballhog">Ballhog case study</a><a href="?page=journal">Journal</a><a href="?page=books">Reading room</a></div><div><h2>Garments</h2><a href="?page=brands">Brands &amp; Pieces</a><a href="?page=map">Collaboration Map</a><a href="?page=modern">Modern Archive</a><a href="?page=modern&area=JP#labels">Japanese designers</a><a href="?page=modern&area=US#labels">Contemporary labels</a><a href="?page=modern#collections">Collections by season</a><a href="?page=modern#garments">Garment files</a><a href="?page=objects">Museum objects</a></div><div><h2>Find and keep</h2><a href="?page=acquire">Acquisition Guide</a><a href="?page=identify">Identification Desk</a><a href="?page=fit">Fit Lab</a><a href="?page=care">Garment care</a><a href="?page=closet">Personal Archive</a></div><div><h2>Research</h2><a href="?page=archive">Cultural Atlas</a><a href="?page=lab">Language lab</a><a href="./#index">Hype Index</a><a href="?page=prices">Price research</a><a href="?page=study">Study 01</a><a href="?page=fieldwork">Fieldwork</a><a href="?page=about">Method</a></div></div></dialog>
 <dialog id="display" aria-label="Display settings"><form method="dialog"><button>Close ×</button></form><h2>Theme</h2><div id="swatches"></div><h2>Reading</h2><div id="displayOptions" class="filters"></div><small>Saved in this browser.</small></dialog>
 <dialog aria-label="Search everything" id="finder"><form method="dialog"><button>Close ×</button></form><label>Search the collection<input id="query" type="text" placeholder="A word, garment, collection or author"></label><div class="tools"><button id="lucky">Archive roulette</button></div><div id="results"></div></dialog>
 <template id="index-view"><main>
@@ -660,9 +691,9 @@ const homepage = {
    "?page=brands#brand-supreme"
   ],
   [
-   "Acquisition",
-   "Buying through translation",
-   "?page=acquire"
+   "Collaboration map",
+   "Who worked with whom",
+   "?page=map"
   ]
  ],
  "photographs": [
@@ -694,6 +725,10 @@ const homepage = {
  "collection": "Riot! Riot! Riot!",
  "book": 2,
  "changelog": [
+  [
+   "December 2026",
+   "Collaboration Map opened: who worked with whom, with a source for every line."
+  ],
   [
    "December 2026",
    "Brands & Pieces opened: 56 brand files, 150 dated pieces and 1,078 museum objects."
@@ -2941,6 +2976,149 @@ const museum = [
 ["Rick Owens","Look 6","Ensemble","spring/summer 2026",2026,"(a) 93% nylon, 7% elastane, (b) 100% cotton, (c) 93% nylon, 7% elastane, (d, e) leather","2026.606a–e",935668]
 ];
 /* === end === */
+/* === data/collaborations.json === */
+const collaborations = [
+{"a": "Supreme", "b": "Rammellzee", "kind": "artist", "years": [1994], "what": "Hand-painted trucker hats and backpacks.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Nike", "kind": "fashion", "years": [2003], "what": "Dunk. Nike’s own archive dates this pair to 2002.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Supreme", "b": "Nike", "kind": "fashion", "years": [2023], "what": "Nike SB shoes.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Supreme", "b": "The North Face", "kind": "fashion", "years": [2007, 2011], "what": "A first jacket in 2007 and a Nuptse in 2011.", "source": ["Highsnobiety, Supreme and The North Face", "https://www.highsnobiety.com/p/supreme-the-north-face-history"], "lead": true},
+{"a": "Supreme", "b": "Comme des Garçons", "kind": "fashion", "years": [2012, 2013, 2014, 2015, 2018], "what": "Five collections.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Stone Island", "kind": "fashion", "years": [2014, 2015, 2016, 2017, 2019, 2020, 2022, 2023], "what": "Eight years of collections.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Undercover", "kind": "fashion", "years": [2015, 2016, 2018, 2023], "what": "Four collections.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Louis Vuitton", "kind": "fashion", "years": [2017], "what": "Shown on the Paris runway in January, then sold in pop-up shops.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Hysteric Glamour", "kind": "fashion", "years": [2017, 2024], "what": "Recurring collections between these years.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Supreme", "b": "Jean Paul Gaultier", "kind": "fashion", "years": [2019], "what": "A collection.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Yohji Yamamoto", "kind": "fashion", "years": [2020, 2022, 2025], "what": "Three collections.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Takashi Murakami", "kind": "artist", "years": [2020], "what": "Box Logo T-shirt that raised $1 million for pandemic relief.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Nabisco", "kind": "company", "years": [2020], "what": "Red Oreo cookies.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Pat McGrath", "kind": "artist", "years": [2020, 2022], "what": "Lipstick and nail polish.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Tiffany & Co.", "kind": "fashion", "years": [2021], "what": "A collection.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Timberland", "kind": "fashion", "years": [2021], "what": "A New York Yankees boot.", "source": ["Wikipedia, “Timberland (company)”", "https://en.wikipedia.org/w/index.php?title=Timberland_(company)&oldid=1390454763"]},
+{"a": "Supreme", "b": "Burberry", "kind": "fashion", "years": [2022], "what": "A collection.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "Supreme", "b": "Corteiz", "kind": "fashion", "years": [2023], "what": "T-shirts and hoodies.", "source": ["Wikipedia, “Corteiz”", "https://en.wikipedia.org/w/index.php?title=Corteiz&oldid=1384833317"]},
+{"a": "Supreme", "b": "Martine Rose", "kind": "fashion", "years": [2024, 2026], "what": "Two collections.", "source": ["Wikipedia, “Supreme (brand)”", "https://en.wikipedia.org/w/index.php?title=Supreme_(brand)&oldid=1392588190"]},
+{"a": "A Bathing Ape", "b": "Ye (Kanye West)", "kind": "artist", "years": [2006], "what": "“College Dropout” Bape Sta.", "source": ["Farfetch, 2021", "https://www.farfetch.com/ca/style-guide/brands/do-you-even-bape-bro-the-complete-guide-to-a-bathing-ape/"]},
+{"a": "A Bathing Ape", "b": "Chrome Hearts", "kind": "fashion", "years": [2009], "what": "T-shirts, including a Baby Milo edition of 12 pieces.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "A Bathing Ape", "b": "Disney", "kind": "company", "years": [2018], "what": "Clothes tied to Ralph Breaks the Internet.", "source": ["Wikipedia, “A Bathing Ape”", "https://en.wikipedia.org/w/index.php?title=A_Bathing_Ape&oldid=1390667333"]},
+{"a": "A Bathing Ape", "b": "Alpha Industries", "kind": "fashion", "years": [2020], "what": "Patchwork and embroidered garments.", "source": ["Wikipedia, “Alpha Industries”", "https://en.wikipedia.org/w/index.php?title=Alpha_Industries&oldid=1390598514"]},
+{"a": "Stüssy", "b": "Nike", "kind": "fashion", "years": [2005], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Stüssy", "b": "Nike", "kind": "fashion", "years": [2025], "what": "ACG Baltoro boots and clothes.", "source": ["Wikipedia, “Stüssy”", "https://en.wikipedia.org/w/index.php?title=Stüssy&oldid=1392652016"]},
+{"a": "Stüssy", "b": "Comme des Garçons", "kind": "fashion", "years": [2020], "what": "A 40th anniversary collection.", "source": ["Wikipedia, “Stüssy”", "https://en.wikipedia.org/w/index.php?title=Stüssy&oldid=1392652016"]},
+{"a": "Stüssy", "b": "Marvel", "kind": "company", "years": [2011], "what": "Comic book T-shirts.", "source": ["Wikipedia, “Stüssy”", "https://en.wikipedia.org/w/index.php?title=Stüssy&oldid=1392652016"]},
+{"a": "Stüssy", "b": "Matthew Williams", "kind": "artist", "years": [2019, 2020], "what": "A T-shirt and leather hiking boots, then denim.", "source": ["Wikipedia, “Stüssy”", "https://en.wikipedia.org/w/index.php?title=Stüssy&oldid=1392652016"]},
+{"a": "Palace", "b": "Umbro", "kind": "fashion", "years": [2012], "what": "A collection.", "source": ["Wikipedia, “Palace Skateboards”", "https://en.wikipedia.org/w/index.php?title=Palace_Skateboards&oldid=1390967277"]},
+{"a": "Palace", "b": "Reebok", "kind": "fashion", "years": [2013], "what": "A collection.", "source": ["Wikipedia, “Palace Skateboards”", "https://en.wikipedia.org/w/index.php?title=Palace_Skateboards&oldid=1390967277"]},
+{"a": "Palace", "b": "Adidas", "kind": "fashion", "years": [2014, 2018], "what": "Collections that include tennis clothes worn at Wimbledon in 2018.", "source": ["Wikipedia, “Palace Skateboards”", "https://en.wikipedia.org/w/index.php?title=Palace_Skateboards&oldid=1390967277"]},
+{"a": "Palace", "b": "Stella Artois", "kind": "company", "years": [2021], "what": "A collection.", "source": ["Wikipedia, “Palace Skateboards”", "https://en.wikipedia.org/w/index.php?title=Palace_Skateboards&oldid=1390967277"]},
+{"a": "Palace", "b": "C.P. Company", "kind": "fashion", "years": [2023], "what": "New versions of C.P. Company garments.", "source": ["Wikipedia, “C.P. Company”", "https://en.wikipedia.org/w/index.php?title=C.P._Company&oldid=1388008253"]},
+{"a": "Palace", "b": "Nike", "kind": "fashion", "years": [2025], "what": "First project together, announced in October.", "source": ["Wikipedia, “Palace Skateboards”", "https://en.wikipedia.org/w/index.php?title=Palace_Skateboards&oldid=1390967277"]},
+{"a": "Billionaire Boys Club", "b": "Reebok", "kind": "fashion", "years": [2004], "what": "Ice Cream skate shoes.", "source": ["Wikipedia, “Billionaire Boys Club (clothing retailer)”", "https://en.wikipedia.org/w/index.php?title=Billionaire_Boys_Club_(clothing_retailer)&oldid=1390596972"]},
+{"a": "Billionaire Boys Club", "b": "Rocawear", "kind": "fashion", "years": [2011], "what": "A partnership confirmed by Jay-Z.", "source": ["Wikipedia, “Rocawear”", "https://en.wikipedia.org/w/index.php?title=Rocawear&oldid=1390440888"]},
+{"a": "Kith", "b": "Nike", "kind": "fashion", "years": [2016, 2017], "what": "A shared pop-up shop, then shoes with LeBron James.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Aimé Leon Dore", "kind": "fashion", "years": [2017], "what": "A collaboration.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Daniel Arsham", "kind": "artist", "years": [2017], "what": "An art and clothing project.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Coca-Cola", "kind": "company", "years": [2018], "what": "A collaboration.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Tommy Hilfiger", "kind": "fashion", "years": [2018], "what": "A collaboration.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Versace", "kind": "fashion", "years": [2019], "what": "A collection.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "TAG Heuer", "kind": "fashion", "years": [2024], "what": "Reissued Formula 1 watches.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Kith", "b": "Giorgio Armani", "kind": "fashion", "years": [2024], "what": "A suit collection in four parts.", "source": ["Wikipedia, “Kith (brand)”", "https://en.wikipedia.org/w/index.php?title=Kith_(brand)&oldid=1390993430"]},
+{"a": "Off-White", "b": "Levi’s", "kind": "fashion", "years": [2016], "what": "Twelve pieces, six of them unisex.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "Nike", "kind": "fashion", "years": [2017, 2019], "what": "The Ten, then an Air Force 1 for a Chicago museum.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "Champion", "kind": "fashion", "years": [2017], "what": "Sixteen pieces, including tracksuits and hoodies.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "ASAP Rocky", "kind": "artist", "years": [2017], "what": "A project with his AWGE label.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "Jimmy Choo", "kind": "fashion", "years": [2018], "what": "A collection that took Diana, Princess of Wales, as its subject.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "IKEA", "kind": "company", "years": [2018], "what": "Furniture.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "Rimowa", "kind": "fashion", "years": [2018], "what": "Transparent suitcases.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "SSENSE", "kind": "fashion", "years": [2019], "what": "Workout clothes.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Off-White", "b": "Mattel", "kind": "company", "years": [2023, 2024], "what": "Four Monster High dolls.", "source": ["Wikipedia, “Off-White (company)”", "https://en.wikipedia.org/w/index.php?title=Off-White_(company)&oldid=1390961716"]},
+{"a": "Hood By Air", "b": "Cash App", "kind": "company", "years": [2020], "what": "A T-shirt and a payment card.", "source": ["Wikipedia, “Hood By Air”", "https://en.wikipedia.org/w/index.php?title=Hood_By_Air&oldid=1389418042"]},
+{"a": "Corteiz", "b": "Nike", "kind": "fashion", "years": [2023, 2025], "what": "Air Max 95 in four colors.", "source": ["Wikipedia, “Corteiz”", "https://en.wikipedia.org/w/index.php?title=Corteiz&oldid=1384833317"]},
+{"a": "Golf Wang", "b": "Vans", "kind": "fashion", "years": [2013, 2016], "what": "A partnership that ran between these years.", "source": ["Wikipedia, “Golf Wang”", "https://en.wikipedia.org/w/index.php?title=Golf_Wang&oldid=1391811606"]},
+{"a": "Golf Wang", "b": "Converse", "kind": "fashion", "years": [2017, 2018, 2019], "what": "Golf le Fleur shoes.", "source": ["Wikipedia, “Golf Wang”", "https://en.wikipedia.org/w/index.php?title=Golf_Wang&oldid=1391811606"]},
+{"a": "Golf Wang", "b": "Suicoke", "kind": "fashion", "years": [2017, 2019], "what": "Sandals.", "source": ["Wikipedia, “Golf Wang”", "https://en.wikipedia.org/w/index.php?title=Golf_Wang&oldid=1391811606"]},
+{"a": "Golf Wang", "b": "Levi’s", "kind": "fashion", "years": [2020], "what": "A top and bottom set.", "source": ["Wikipedia, “Golf Wang”", "https://en.wikipedia.org/w/index.php?title=Golf_Wang&oldid=1391811606"]},
+{"a": "Obey", "b": "Helinox", "kind": "company", "years": [2023], "what": "Six pieces of portable furniture.", "source": ["Wikipedia, “Obey (clothing)”", "https://en.wikipedia.org/w/index.php?title=Obey_(clothing)&oldid=1390935819"]},
+{"a": "Hysteric Glamour", "b": "Andy Warhol Foundation", "kind": "artist", "years": [1993], "what": "Screen prints used in seasonal collections.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Hysteric Glamour", "b": "Asics", "kind": "fashion", "years": [2022], "what": "A project with Kiko Kostadinov.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Hysteric Glamour", "b": "Kiko Kostadinov", "kind": "fashion", "years": [2022], "what": "A project with Asics.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Hysteric Glamour", "b": "Madhappy", "kind": "fashion", "years": [2025], "what": "A lounge collection.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Hysteric Glamour", "b": "Guess", "kind": "fashion", "years": [2026], "what": "Denim.", "source": ["Wikipedia, “Hysteric Glamour”", "https://en.wikipedia.org/w/index.php?title=Hysteric_Glamour&oldid=1390857193"]},
+{"a": "Dapper Dan", "b": "Gucci", "kind": "fashion", "years": [2017, 2018], "what": "A menswear line, then a Harlem atelier.", "source": ["Wikipedia, “Dapper Dan (designer)”", "https://en.wikipedia.org/w/index.php?title=Dapper_Dan_(designer)&oldid=1389085359"]},
+{"a": "Dapper Dan", "b": "Gap", "kind": "fashion", "years": [2023], "what": "A collection.", "source": ["Wikipedia, “Dapper Dan (designer)”", "https://en.wikipedia.org/w/index.php?title=Dapper_Dan_(designer)&oldid=1389085359"]},
+{"a": "FUBU", "b": "Puma", "kind": "fashion", "years": [2018], "what": "Shoes.", "source": ["Wikipedia, “FUBU”", "https://en.wikipedia.org/w/index.php?title=FUBU&oldid=1390400630"]},
+{"a": "FUBU", "b": "Pyer Moss", "kind": "fashion", "years": [], "what": "A collaboration.", "source": ["Wikipedia, “FUBU”", "https://en.wikipedia.org/w/index.php?title=FUBU&oldid=1390400630"]},
+{"a": "Phat Farm", "b": "Forever 21", "kind": "fashion", "years": [2022], "what": "A holiday collection.", "source": ["Wikipedia, “Phat Farm”", "https://en.wikipedia.org/w/index.php?title=Phat_Farm&oldid=1390006422"]},
+{"a": "Baby Phat", "b": "Motorola", "kind": "company", "years": [2004], "what": "The i833 phone.", "source": ["Wikipedia, “Baby Phat”", "https://en.wikipedia.org/w/index.php?title=Baby_Phat&oldid=1390470282"]},
+{"a": "Sean John", "b": "Ye (Kanye West)", "kind": "artist", "years": [2025], "what": "Sold on Yeezy.com for six days in February.", "source": ["Wikipedia, “Sean John”", "https://en.wikipedia.org/w/index.php?title=Sean_John&oldid=1391115936"]},
+{"a": "Adidas", "b": "Ye (Kanye West)", "kind": "artist", "years": [2015, 2016, 2022], "what": "Yeezy shoes and clothes. Adidas ended the partnership in 2022 after his antisemitic remarks.", "source": ["Wikipedia, “Adidas Yeezy”", "https://en.wikipedia.org/w/index.php?title=Adidas_Yeezy&oldid=1392309379"]},
+{"a": "Chrome Hearts", "b": "The Rolling Stones", "kind": "artist", "years": [2002], "what": "Pieces with the lips and tongue.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Comme des Garçons", "kind": "fashion", "years": [2007], "what": "Pendants and garments.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Rick Owens", "kind": "fashion", "years": [2010], "what": "Jewelry and sneakers.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "2NE1", "kind": "artist", "years": [2013], "what": "A limited collection for the brand’s start in South Korea.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Bella Hadid", "kind": "artist", "years": [2017], "what": "Forty pieces.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Drake", "kind": "artist", "years": [2020, 2021, 2025], "what": "A customized car, an album collection, then clothes with Nocta.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Baccarat", "kind": "company", "years": [2021], "what": "A decanter and glasses.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Chrome Hearts", "b": "Nike", "kind": "fashion", "years": [2025], "what": "Camouflage clothes with Drake’s Nocta.", "source": ["Wikipedia, “Chrome Hearts”", "https://en.wikipedia.org/w/index.php?title=Chrome_Hearts&oldid=1390954392"]},
+{"a": "Stone Island", "b": "Dior", "kind": "fashion", "years": [2024], "what": "A collaboration.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "Stone Island", "b": "Adidas", "kind": "fashion", "years": [], "what": "Named as a past partner.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "Stone Island", "b": "New Balance", "kind": "fashion", "years": [], "what": "Named as a past partner.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "Stone Island", "b": "Nike", "kind": "fashion", "years": [], "what": "Named as a past partner.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "Stone Island", "b": "Porter", "kind": "fashion", "years": [], "what": "Named as a past partner.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "Stone Island", "b": "Persol", "kind": "fashion", "years": [], "what": "Named as a past partner.", "source": ["Wikipedia, “Stone Island”", "https://en.wikipedia.org/w/index.php?title=Stone_Island&oldid=1390489114"]},
+{"a": "C.P. Company", "b": "Aitor Throup", "kind": "artist", "years": [2009], "what": "Anniversary Mille Miglia jacket.", "source": ["Wikipedia, “C.P. Company”", "https://en.wikipedia.org/w/index.php?title=C.P._Company&oldid=1388008253"]},
+{"a": "Carhartt", "b": "Tommy Boy Records", "kind": "company", "years": [1990], "what": "Jackets embroidered with the label’s logo.", "source": ["Wikipedia, “Carhartt”", "https://en.wikipedia.org/w/index.php?title=Carhartt&oldid=1390497424"]},
+{"a": "Carhartt", "b": "Adam Kimmel", "kind": "fashion", "years": [2013], "what": "A line from around this year.", "source": ["Wikipedia, “Carhartt”", "https://en.wikipedia.org/w/index.php?title=Carhartt&oldid=1390497424"]},
+{"a": "Carhartt", "b": "A.P.C.", "kind": "fashion", "years": [2013], "what": "A line from around this year.", "source": ["Wikipedia, “Carhartt”", "https://en.wikipedia.org/w/index.php?title=Carhartt&oldid=1390497424"]},
+{"a": "Champion", "b": "Vetements", "kind": "fashion", "years": [2017], "what": "Pieces in the Spring/Summer collection.", "source": ["Wikipedia, “Champion (sportswear)”", "https://en.wikipedia.org/w/index.php?title=Champion_(sportswear)&oldid=1390499524"]},
+{"a": "Timberland", "b": "Louis Vuitton", "kind": "fashion", "years": [2024], "what": "Shoes.", "source": ["Wikipedia, “Timberland (company)”", "https://en.wikipedia.org/w/index.php?title=Timberland_(company)&oldid=1390454763"]},
+{"a": "Timberland", "b": "Pangaia", "kind": "fashion", "years": [2024], "what": "A collaboration.", "source": ["Wikipedia, “Timberland (company)”", "https://en.wikipedia.org/w/index.php?title=Timberland_(company)&oldid=1390454763"]},
+{"a": "Tommy Hilfiger", "b": "Indya Moore", "kind": "artist", "years": [2021], "what": "The company’s first genderless collection.", "source": ["Wikipedia, “Tommy Hilfiger (company)”", "https://en.wikipedia.org/w/index.php?title=Tommy_Hilfiger_(company)&oldid=1390828680"]},
+{"a": "Converse", "b": "Vince Staples", "kind": "artist", "years": [2018], "what": "Part of a collection about Los Angeles.", "source": ["Wikipedia, “Converse (shoe company)”", "https://en.wikipedia.org/w/index.php?title=Converse_(shoe_company)&oldid=1390393770"]},
+{"a": "Converse", "b": "Clot", "kind": "fashion", "years": [2018], "what": "Part of a collection about Los Angeles.", "source": ["Wikipedia, “Converse (shoe company)”", "https://en.wikipedia.org/w/index.php?title=Converse_(shoe_company)&oldid=1390393770"]},
+{"a": "Converse", "b": "Born X Raised", "kind": "fashion", "years": [2018], "what": "Part of a collection about Los Angeles.", "source": ["Wikipedia, “Converse (shoe company)”", "https://en.wikipedia.org/w/index.php?title=Converse_(shoe_company)&oldid=1390393770"]},
+{"a": "Converse", "b": "Charli XCX", "kind": "artist", "years": [2025], "what": "Limited-edition shoes.", "source": ["Wikipedia, “Converse (shoe company)”", "https://en.wikipedia.org/w/index.php?title=Converse_(shoe_company)&oldid=1390393770"]},
+{"a": "Converse", "b": "Maison Margiela", "kind": "fashion", "years": [2013], "what": "Shoes.", "source": ["Wikipedia, “Maison Margiela”", "https://en.wikipedia.org/w/index.php?title=Maison_Margiela&oldid=1390932573"]},
+{"a": "Maison Margiela", "b": "H&M", "kind": "fashion", "years": [2012], "what": "Reissued pieces from the archive.", "source": ["Wikipedia, “Maison Margiela”", "https://en.wikipedia.org/w/index.php?title=Maison_Margiela&oldid=1390932573"]},
+{"a": "Maison Margiela", "b": "Mackintosh", "kind": "fashion", "years": [2017], "what": "Two trench coats.", "source": ["Wikipedia, “Maison Margiela”", "https://en.wikipedia.org/w/index.php?title=Maison_Margiela&oldid=1390932573"]},
+{"a": "Vans", "b": "SZA", "kind": "artist", "years": [2025], "what": "A partnership that made her Artistic Director.", "source": ["Wikipedia, “Vans”", "https://en.wikipedia.org/w/index.php?title=Vans&oldid=1392820777"]},
+{"a": "Levi’s", "b": "Filson", "kind": "fashion", "years": [2010], "what": "Jackets and workwear.", "source": ["Wikipedia, “Levi Strauss & Co.”", "https://en.wikipedia.org/w/index.php?title=Levi_Strauss_%26_Co.&oldid=1391057896"]},
+{"a": "Levi’s", "b": "Google", "kind": "company", "years": [2017], "what": "A jacket with electronics in it.", "source": ["Wikipedia, “Levi Strauss & Co.”", "https://en.wikipedia.org/w/index.php?title=Levi_Strauss_%26_Co.&oldid=1391057896"]},
+{"a": "Levi’s", "b": "Nike", "kind": "fashion", "years": [2012], "what": "A Nike SB project.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Nike", "b": "Zoo York", "kind": "fashion", "years": [2002], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Chocolate Skateboards", "kind": "fashion", "years": [2002], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Futura", "kind": "artist", "years": [2003], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Eric Haze", "kind": "artist", "years": [2003], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Unkle", "kind": "artist", "years": [2004], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Stash", "kind": "artist", "years": [2005], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Staple Design", "kind": "fashion", "years": [2005], "what": "“NYC Pigeon” Dunk.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Nike", "b": "Diamond Supply Co.", "kind": "fashion", "years": [2005], "what": "“Tiffany” Dunk.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Nike", "b": "Michael Lau", "kind": "artist", "years": [2006], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "MF Doom", "kind": "artist", "years": [2007], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Comme des Garçons", "kind": "fashion", "years": [2017], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Travis Scott", "kind": "artist", "years": [2017], "what": "Air Force 1.", "source": ["Wikipedia, “Nike Air Force 1”", "https://en.wikipedia.org/w/index.php?title=Nike_Air_Force_1&oldid=1384821464"]},
+{"a": "Nike", "b": "Travis Scott", "kind": "artist", "years": [2020], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Errolson Hugh", "kind": "artist", "years": [2017], "what": "Air Force 1.", "source": ["Wikipedia, “Nike Air Force 1”", "https://en.wikipedia.org/w/index.php?title=Nike_Air_Force_1&oldid=1384821464"]},
+{"a": "Nike", "b": "Don C", "kind": "artist", "years": [2017], "what": "Air Force 1.", "source": ["Wikipedia, “Nike Air Force 1”", "https://en.wikipedia.org/w/index.php?title=Nike_Air_Force_1&oldid=1384821464"]},
+{"a": "Nike", "b": "Ben & Jerry’s", "kind": "company", "years": [2020], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Carpet Company", "kind": "fashion", "years": [2021], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Born X Raised", "kind": "fashion", "years": [2023], "what": "Dunk.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Nike", "b": "Jarritos", "kind": "company", "years": [2023], "what": "Dunk.", "source": ["Wikipedia, “Nike Skateboarding”", "https://en.wikipedia.org/w/index.php?title=Nike_Skateboarding&oldid=1384826350"]},
+{"a": "Nike", "b": "Stranger Things", "kind": "company", "years": [2025], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Nike", "b": "Kirkland Signature", "kind": "company", "years": [2025], "what": "Dunk.", "source": ["Wikipedia, “Nike Dunk”", "https://en.wikipedia.org/w/index.php?title=Nike_Dunk&oldid=1388899096"]},
+{"a": "Reebok", "b": "Alife", "kind": "fashion", "years": [2007, 2009], "what": "Shoes made between these years.", "source": ["Wikipedia, “Reebok Pump”", "https://en.wikipedia.org/w/index.php?title=Reebok_Pump&oldid=1384823828"]},
+{"a": "Reebok", "b": "Keith Haring", "kind": "artist", "years": [2014], "what": "“Crack is Wack” shoes, released after the artist’s death.", "source": ["Wikipedia, “Reebok Pump”", "https://en.wikipedia.org/w/index.php?title=Reebok_Pump&oldid=1384823828"]},
+{"a": "Adidas", "b": "Yohji Yamamoto", "kind": "fashion", "years": [2002], "what": "Boots for Fall/Winter 2002–3.", "source": ["The Met, object 96307", "https://www.metmuseum.org/art/collection/search/96307"]},
+{"a": "Adidas", "b": "Ji Won Choi", "kind": "fashion", "years": [2019], "what": "A jumpsuit.", "source": ["The Met, object 854753", "https://www.metmuseum.org/art/collection/search/854753"]},
+{"a": "Vivienne Westwood", "b": "Keith Haring", "kind": "artist", "years": [1983], "what": "Printed clothes.", "source": ["The Met, object 129624", "https://www.metmuseum.org/art/collection/search/129624"]},
+{"a": "Burberry", "b": "Comme des Garçons", "kind": "fashion", "years": [2016], "what": "A trench coat.", "source": ["The Met, object 733751", "https://www.metmuseum.org/art/collection/search/733751"]},
+{"a": "Burberry", "b": "Adidas", "kind": "fashion", "years": [2018], "what": "An ensemble dated “ca. 2018”.", "source": ["The Met, object 929439", "https://www.metmuseum.org/art/collection/search/929439"]},
+{"a": "Vetements", "b": "Comme des Garçons", "kind": "fashion", "years": [2017], "what": "An ensemble for Spring/Summer 2017.", "source": ["The Met, object 752069", "https://www.metmuseum.org/art/collection/search/752069"]},
+{"a": "Vetements", "b": "Brioni", "kind": "fashion", "years": [2017], "what": "An ensemble for Spring/Summer 2017.", "source": ["The Met, object 752069", "https://www.metmuseum.org/art/collection/search/752069"]},
+{"a": "Vetements", "b": "Manolo Blahnik", "kind": "fashion", "years": [2017], "what": "An ensemble for Spring/Summer 2017.", "source": ["The Met, object 752069", "https://www.metmuseum.org/art/collection/search/752069"]},
+{"a": "Denim Tears", "b": "UGG", "kind": "fashion", "years": [2022], "what": "Tasman Onia shoes.", "source": ["The Met, object 892213", "https://www.metmuseum.org/art/collection/search/892213"]},
+{"a": "Denim Tears", "b": "Levi’s", "kind": "fashion", "years": [2020], "what": "An ensemble.", "source": ["The Met, object 854546", "https://www.metmuseum.org/art/collection/search/854546"]}
+];
+/* === end === */
 /* === data/collections.json === */
 const collectionsBySeason = [
 {"label": "Maison Martin Margiela", "year": 1989, "half": "SS", "title": "Debut womenswear", "standing": "Partially verified", "note": "Shown in Paris in 1988.", "sources": [["Wikipedia, “Maison Margiela”", "https://en.wikipedia.org/w/index.php?title=Maison_Margiela&oldid=1390932573"]]},
@@ -3227,7 +3405,7 @@ function brandsPage() {
   const leads = releases.filter(r => r.kind === 'lead').length;
   let shown = 40;
   screen('Brands & Pieces', 'What a brand made, when, and where that date comes from.', `
-    <nav class="jump" aria-label="On this page"><a href="#files">Brand files</a><a href="#releases">Pieces by year</a><a href="#museum">In the museum</a><a href="?page=modern#labels">Designer labels</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#files">Brand files</a><a href="#releases">Pieces by year</a><a href="#museum">In the museum</a><a href="?page=map">Collaboration map</a><a href="?page=modern#labels">Designer labels</a></nav>
     <section id="files"><h3>Brand files</h3>
       <p>${brands.length} brands from skate, hip-hop, Ura-Harajuku, sneakers, denim, workwear and outdoor clothing. Dates come from the page linked in each file, and nearly all of those are Wikipedia, so treat them as a starting point.</p>
       <div class="filters"><label>Brand, person or word<input type="search" id="brandSearch"></label>
@@ -3266,6 +3444,7 @@ function brandsPage() {
         <p>${esc(b.note)}</p><p><small>${esc(b.people)}</small></p>
         ${b.entries.length ? `<ol class="ledger">${b.entries.map(line).join('')}</ol>` : ''}
         ${b.words.length ? '<p>Words: ' + b.words.map(w => termRef(vocabulary.findIndex(t => t.word === w) + 1)).join(' · ') + '</p>' : ''}
+        ${collaborations.some(c => c.a === b.name || c.b === b.name) ? `<p><a href="?page=map&name=${encodeURIComponent(b.name)}">Partners on the map</a></p>` : ''}
         ${owned ? `<p><a href="?page=brands&label=${encodeURIComponent(b.name)}#museum">${owned} in the museum list</a></p>` : ''}
         <p class="cite">${sourceLinks([b.source])}</p>
         <a href="?page=acquire&brand=${encodeURIComponent(b.name)}#search">Build a search for this brand</a></details>`;
@@ -3305,6 +3484,193 @@ function brandsPage() {
     if (file) { file.open = true; file.scrollIntoView(); }
   };
   openLinked(); addEventListener('hashchange', openLinked);
+}
+/* === end === */
+/* === src/map.js === */
+// Collaboration map. Every line comes from data/collaborations.json.
+// a and b are the partners. kind says what b is: fashion, artist or company.
+function mapPage() {
+  // Four Nike files and two Adidas files share one dot each.
+  const filesOf = name => ({Nike: ['Nike SB', 'Nike Dunk', 'Air Force 1', 'Air Jordan'], Adidas: ['Adidas Superstar', 'Yeezy']}[name] || [name]).filter(n => brands.some(b => b.name === n));
+  const kindOf = {};
+  for (const c of collaborations) { kindOf[c.a] = 'fashion'; kindOf[c.b] ??= c.kind; }
+  const names = Object.keys(kindOf).sort((a, b) => a.localeCompare(b));
+  const pairs = {};
+  for (const c of collaborations) (pairs[[c.a, c.b].sort().join('|')] ??= []).push(c);
+  const lines = Object.values(pairs).map(records => ({a: records[0].a, b: records[0].b, records, lead: records.every(r => r.lead)}));
+  const allYears = collaborations.flatMap(c => c.years), first = Math.min(...allYears), last = Math.max(...allYears);
+  const partnersIn = (list, name) => list.filter(l => l.a === name || l.b === name).map(l => l.a === name ? l.b : l.a);
+  const count = Object.fromEntries(names.map(n => [n, partnersIn(lines, n).length]));
+  const ranked = [...names].sort((a, b) => count[b] - count[a] || a.localeCompare(b));
+
+  // Size of the largest group that hangs together, with one name left out.
+  function largestGroup(without) {
+    let best = 0;
+    const seen = new Set([without]);
+    for (const start of names) {
+      if (seen.has(start)) continue;
+      const group = [start];
+      seen.add(start);
+      for (const name of group) for (const next of partnersIn(lines, name)) if (!seen.has(next)) { seen.add(next); group.push(next); }
+      best = Math.max(best, group.length);
+    }
+    return best;
+  }
+  // Breadth-first search gives one of the shortest chains between two names.
+  function chain(from, to, avoid) {
+    const cameFrom = {[from]: null}, queue = [from];
+    for (const name of queue) {
+      if (name === to) break;
+      for (const next of partnersIn(lines, name)) if (!(next in cameFrom) && next !== avoid) { cameFrom[next] = name; queue.push(next); }
+    }
+    if (!(to in cameFrom)) return null;
+    const steps = [];
+    for (let name = to; name; name = cameFrom[name]) steps.unshift(name);
+    return steps;
+  }
+
+  const options = names.map(n => `<option>${esc(n)}</option>`).join('');
+  const top = ranked[0];
+  screen('Collaboration Map', 'Who worked with whom, and where that is written down.', `
+    <nav class="jump" aria-label="On this page"><a href="#who-with-whom">Map</a><a href="#chain">Find a chain</a><a href="#notice">What it shows</a><a href="#table">Table</a><a href="?page=brands">Brand files</a></nav>
+    <section id="who-with-whom"><h3>${names.length} names, ${lines.length} connections</h3>
+      <p>Choose a dot or a name. A bigger dot has more partners here.</p>
+      <div class="filters"><label>Name<select id="who"><option value="">Nobody selected</option>${options}</select></label>
+      <label>Partners<select id="kind"><option value="">Everyone</option><option value="fashion">Fashion and shoe brands only</option></select></label>
+      <label>Up to <span id="yearShown">${last}</span><input type="range" id="upTo" aria-label="Show collaborations up to this year" min="${first}" max="${last}" value="${last}"></label></div>
+      <p class="legend"><span><i class="mark full"></i>Fashion or shoe brand</span><span><i class="mark"></i>Artist, person or other company</span><span><i class="dash"></i>Lead, source not read</span></p>
+      <p class="count" id="mapCount" role="status"></p>
+      <div class="network"><svg id="network" role="img" aria-label="Network of ${names.length} brands, artists and companies. The table below holds the same information."></svg>
+      <div id="mapDetail" aria-live="polite"></div></div>
+    </section>
+    <section id="chain"><h3>Find a chain</h3>
+      <p>Pick two names to see how few collaborations separate them. Leave ${esc(top)} out for a harder route.</p>
+      <div class="filters"><label>From<select id="from">${options}</select></label><label>To<select id="to">${options}</select></label>
+      <label>Leave out<select id="avoid"><option value="">Nobody</option>${options}</select></label></div>
+      <div id="chainFound" role="status"></div>
+    </section>
+    <section id="notice"><h3>What it shows</h3>
+      <p>${ranked.slice(0, 5).map(n => `${esc(n)} has ${count[n]} partners`).join(', ')}. The largest connected group holds ${largestGroup()} of the ${names.length} names. Without ${esc(top)} it holds ${largestGroup(top)}.</p>
+      <p>Part of that comes from how the list was made. It was built mostly from Wikipedia pages about streetwear brands, and ${esc(top)} has several long pages while a small label may have three sentences. Two dots without a line may still have worked together.</p>
+      <p>A line means one source says the two made something together or announced a partnership. It leaves out celebrities who only wore the clothes, team sponsorships and one company buying another. Line length and position mean nothing. The computer moves connected dots closer so they are easier to read.</p>
+    </section>
+    <section id="table"><h3>Table</h3>
+      <div class="actions"><button id="mapSave">Download (CSV)</button></div>
+      <details><summary>All ${collaborations.length} records</summary><div class="wide"><table><thead><tr><th>Brand</th><th>Partner</th><th>Years</th><th>What</th><th>Source</th></tr></thead><tbody>
+      ${[...collaborations].sort((x, y) => x.a.localeCompare(y.a) || (x.years[0] || 9999) - (y.years[0] || 9999)).map(c => `<tr><td>${esc(c.a)}</td><td>${esc(c.b)}</td><td>${c.years.join(', ') || 'Not given'}</td><td>${esc(c.what)}</td><td>${sourceLinks([c.source])}${c.lead ? ' (lead)' : ''}</td></tr>`).join('')}</tbody></table></div></details>
+    </section>`);
+
+  // Place the dots. They push each other apart, lines pull partners together, and the loop repeats until it settles.
+  const narrow = innerWidth < 700, W = narrow ? 560 : 1000, H = narrow ? 860 : 780;
+  const radius = name => 5 + Math.sqrt(count[name]) * 2.6;
+  const spots = names.map((name, i) => ({name, x: W / 2 + Math.cos(i * 2.4) * W * .4 * Math.sqrt(i / names.length), y: H / 2 + Math.sin(i * 2.4) * H * .4 * Math.sqrt(i / names.length), dx: 0, dy: 0}));
+  const spot = Object.fromEntries(spots.map(s => [s.name, s]));
+  const room = Math.sqrt(W * H / names.length);
+  for (let step = 0; step < 420; step++) {
+    const heat = room * .5 * (1 - step / 420) + .3;
+    for (const s of spots) { s.dx = (W / 2 - s.x) * .9 * H / W; s.dy = (H / 2 - s.y) * .9 * W / H; }
+    for (let i = 0; i < spots.length; i++) for (let j = 0; j < i; j++) {
+      const p = spots[i], q = spots[j], x = p.x - q.x || .1, y = p.y - q.y || .1, near = Math.max(x * x + y * y, 20), push = room * room * .4 / near;
+      p.dx += x * push; p.dy += y * push; q.dx -= x * push; q.dy -= y * push;
+    }
+    for (const l of lines) {
+      const p = spot[l.a], q = spot[l.b], x = p.x - q.x, y = p.y - q.y, pull = Math.hypot(x, y) / room * .5;
+      p.dx -= x * pull; p.dy -= y * pull; q.dx += x * pull; q.dy += y * pull;
+    }
+    for (const s of spots) {
+      const move = Math.hypot(s.dx, s.dy) || 1, limit = Math.min(move, heat);
+      s.x += s.dx / move * limit;
+      s.y += s.dy / move * limit;
+    }
+  }
+  // Stretch the result to fit the frame, then separate dots that still overlap.
+  const fit = (axis, size) => {
+    const values = spots.map(s => s[axis]), low = Math.min(...values), high = Math.max(...values);
+    for (const s of spots) s[axis] = 26 + (s[axis] - low) / (high - low) * (size - 52);
+  };
+  fit('x', W); fit('y', H);
+  for (let step = 0; step < 60; step++) for (const p of spots) for (const q of spots) {
+    if (p === q) continue;
+    const x = p.x - q.x || .1, y = p.y - q.y, apart = Math.hypot(x, y), gap = radius(p.name) + radius(q.name) + 9;
+    if (apart < gap) { const nudge = (gap - apart) / apart / 2; p.x += x * nudge; p.y += y * nudge; q.x -= x * nudge; q.y -= y * nudge; }
+  }
+  fit('x', W); fit('y', H);
+  const svg = $('network');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let selected = '';
+
+  function visibleLines() {
+    const limit = +$('upTo').value;
+    return lines.filter(l => (!$('kind').value || (kindOf[l.a] === 'fashion' && kindOf[l.b] === 'fashion')) &&
+      (limit === last || l.records.some(r => r.years.some(y => y <= limit))));
+  }
+  // Try four places around a dot and give up if every one is taken. The biggest names may cover small dots.
+  function placeLabels(shown, focus, near) {
+    const size = narrow ? 17 : 14, dots = shown.map(n => [spot[n].x - radius(n), spot[n].y - radius(n), spot[n].x + radius(n), spot[n].y + radius(n)]), taken = [];
+    const hits = (box, list) => list.some(t => t[0] < box[2] && t[2] > box[0] && t[1] < box[3] && t[3] > box[1]);
+    const wanted = focus ? [focus, ...near] : ranked.filter(n => shown.includes(n) && count[n] >= 3);
+    return wanted.map(n => {
+      const {x, y} = spot[n], r = radius(n) + 5, w = n.length * size * .56;
+      const places = [[x + r, y + size * .35, 'start', x + r], [x - r, y + size * .35, 'end', x - r - w], [x, y - r, 'middle', x - w / 2], [x, y + r + size * .8, 'middle', x - w / 2]];
+      for (const strict of n === focus || ranked.indexOf(n) < 5 ? [true, false] : [true]) for (const [tx, ty, anchor, left] of places) {
+        const box = [left, ty - size * .85, left + w, ty + size * .2];
+        if (box[0] < 0 || box[2] > W || box[1] < 0 || box[3] > H) continue;
+        if (hits(box, taken) || (strict && hits(box, dots))) continue;
+        taken.push(box);
+        return `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="${size}"${n === focus ? ' class="focus"' : ''}>${esc(n)}</text>`;
+      }
+      return '';
+    }).join('');
+  }
+  function draw(focus = selected) {
+    const list = visibleLines(), shown = [...new Set(list.flatMap(l => [l.a, l.b]))];
+    if (!shown.includes(focus)) focus = '';
+    const near = focus ? partnersIn(list, focus) : [];
+    const lit = n => !focus || n === focus || near.includes(n);
+    svg.innerHTML = list.map(l => `<line x1="${spot[l.a].x.toFixed(1)}" y1="${spot[l.a].y.toFixed(1)}" x2="${spot[l.b].x.toFixed(1)}" y2="${spot[l.b].y.toFixed(1)}" class="${l.lead ? 'lead ' : ''}${focus && (l.a === focus || l.b === focus) ? 'lit' : focus ? 'dim' : ''}"/>`).join('') +
+      shown.map(n => `<g data-name="${esc(n)}" class="${kindOf[n] === 'fashion' ? 'full' : 'open'}${lit(n) ? '' : ' dim'}"><title>${esc(n)}, ${partnersIn(list, n).length} partner${partnersIn(list, n).length === 1 ? '' : 's'}</title><circle cx="${spot[n].x.toFixed(1)}" cy="${spot[n].y.toFixed(1)}" r="${narrow ? 20 : 15}" class="target"/><circle cx="${spot[n].x.toFixed(1)}" cy="${spot[n].y.toFixed(1)}" r="${radius(n).toFixed(1)}"/></g>`).join('') + placeLabels(shown, focus, near);
+    $('yearShown').textContent = $('upTo').value;
+    $('mapCount').textContent = `${shown.length} names and ${list.length} connections shown`;
+  }
+  const record = r => `<li><b>${r.years.join(', ') || 'Year not given'}</b> ${esc(r.what)} <span class="cite">${sourceLinks([r.source])}${r.lead ? ', lead, source not read' : ''}</span></li>`;
+  function detail() {
+    const list = visibleLines().filter(l => l.a === selected || l.b === selected);
+    $('mapDetail').innerHTML = !selected ? '' : `<h4>${esc(selected)}</h4><p>${list.length ? `${list.length} partner${list.length === 1 ? '' : 's'} with these settings.` : 'No partners with these settings. Move the year forward or show everyone.'}</p>` +
+      (filesOf(selected).length ? `<p>${filesOf(selected).map(n => `<a href="?page=brands#brand-${slug(n)}">${esc(n)} file</a>`).join(' · ')}</p>` : '') +
+      list.sort((x, y) => (x.records[0].years[0] || 9999) - (y.records[0].years[0] || 9999)).map(l => `<h5><button data-go="${esc(l.a === selected ? l.b : l.a)}">${esc(l.a === selected ? l.b : l.a)}</button></h5><ul>${l.records.map(record).join('')}</ul>`).join('');
+  }
+  function choose(name) {
+    selected = names.includes(name) ? name : '';
+    $('who').value = selected;
+    const url = new URL(location.href);
+    selected ? url.searchParams.set('name', selected) : url.searchParams.delete('name');
+    history.replaceState(null, '', url);
+    draw(); detail();
+  }
+  function findChain() {
+    const from = $('from').value, to = $('to').value, avoid = $('avoid').value;
+    if (from === to) { $('chainFound').innerHTML = '<p>Choose two different names.</p>'; return; }
+    if (avoid === from || avoid === to) { $('chainFound').innerHTML = '<p>The name you leave out has to be a third one.</p>'; return; }
+    const steps = chain(from, to, avoid);
+    $('chainFound').innerHTML = !steps ? '<p>No chain in this list. That says what has been collected here. The two may still be linked somewhere else.</p>' :
+      `<p class="steps">${steps.map(esc).join(' → ')}</p><ol>${steps.slice(1).map((name, i) => {
+        const r = pairs[[steps[i], name].sort().join('|')][0];
+        return `<li>${esc(steps[i])} and ${esc(name)}, ${r.years[0] || 'year not given'}. ${esc(r.what)} <span class="cite">${sourceLinks([r.source])}${r.lead ? ', lead, source not read' : ''}</span></li>`;
+      }).join('')}</ol>`;
+  }
+
+  svg.onclick = e => { const name = e.target.closest('g')?.dataset.name || ''; choose(name === selected ? '' : name); };
+  svg.onpointerover = e => { if (e.pointerType === 'mouse' && !selected) { const name = e.target.closest('g')?.dataset.name || ''; if (name !== svg.dataset.over) { svg.dataset.over = name; draw(name); } } };
+  svg.onpointerleave = () => { svg.dataset.over = ''; draw(); };
+  $('mapDetail').onclick = e => { if (e.target.dataset.go) choose(e.target.dataset.go); };
+  $('who').oninput = () => choose($('who').value);
+  for (const id of ['kind', 'upTo']) $(id).oninput = () => { draw(); detail(); };
+  for (const id of ['from', 'to', 'avoid']) $(id).oninput = findChain;
+  $('mapSave').onclick = () => saveFile('posthype-collaborations.csv', toCSV(['brand', 'partner', 'partner kind', 'years', 'what', 'standing', 'source', 'link'],
+    collaborations.map(c => ({brand: c.a, partner: c.b, 'partner kind': c.kind, years: c.years.join(' '), what: c.what, standing: c.lead ? 'Lead' : 'Source read', source: c.source[0], link: c.source[1]}))));
+  $('from').value = 'Palace'; $('to').value = 'Chrome Hearts';
+  choose(new URLSearchParams(location.search).get('name') || '');
+  findChain();
 }
 /* === end === */
 /* === src/acquire.js === */
@@ -4080,7 +4446,7 @@ function studyPage() {
 /* === end === */
 /* === src/main.js === */
 const page = new URLSearchParams(location.search).get('page');
-const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','brands','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
+const pageNames = ['lexicon','archive','field','books','journal','lab','objects','modern','brands','map','acquire','identify','fit','care','closet','prices','ballhog','about','review','fieldwork','study'];
 const view = pageNames.includes(page) ? page : 'index';
 const template = document.getElementById(view+'-view');
 document.getElementById('mount').append(template?template.content.cloneNode(true):document.createElement('main'));
@@ -4444,7 +4810,7 @@ function lab(){
 applyDisplay();
 $('settings').onclick=openDisplay;
 $('directoryButton').onclick=()=>$('directory').showModal();
-const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage,brands:brandsPage};
+const screens={index:home,books:readingRoom,field,journal,objects,lab,modern,acquire,identify,fit,care:carePage,closet,prices,ballhog,about,review,fieldwork,study:studyPage,brands:brandsPage,map:mapPage};
 if(Object.hasOwn(screens,view))screens[view]();
 
 const indexRecords=[
@@ -4463,7 +4829,7 @@ const indexRecords=[
  ...japanese.map(t=>[t.word+' · '+t.reading,'Japanese term','?page=acquire#glossary',t.english]),
  ...care.map(c=>[c.name,'Garment care','?page=care',c.note]),
  ...essays.map(e=>[e.title,'Essay','?page=journal#essay-'+slug(e.title),e.author]),
- ['Modern Archive','Section','?page=modern'],['Brands & Pieces','Section','?page=brands','streetwear supreme catalogue catalog archive'],['Costume Institute objects','Section','?page=brands#museum','met museum'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
+ ['Modern Archive','Section','?page=modern'],['Brands & Pieces','Section','?page=brands','streetwear supreme catalogue catalog archive'],['Collaboration Map','Tool','?page=map','network partners connections who worked with'],['Costume Institute objects','Section','?page=brands#museum','met museum'],['Acquisition Guide','Section','?page=acquire','proxy japan buying'],['Search builder','Tool','?page=acquire#search','japanese query'],['Landed cost calculator','Tool','?page=acquire#cost','customs shipping currency'],['Identification Desk','Tool','?page=identify','authentic fake checklist'],['Fit Lab','Tool','?page=fit','measurements size centimeters inches'],['Personal Archive','Tool','?page=closet','closet grail tracker wardrobe'],['Price research','Tool','?page=prices','resale median'],['Ballhog case study','Section','?page=ballhog'],['Fieldwork','Tool','?page=fieldwork','interview test photographs'],['Sign-off desk','Tool','?page=review','verify sources'],['Study 01: people or shopping','Study','?page=study','wikipedia commerce community'],['Method','Section','?page=about','sources verification labels'],
  ['Semantic Atlas','Tool','?page=archive'],['Subculture timeline','Tool','?page=archive#timeline'],['Mainstreaming Index','Tool','?page=archive#study'],['Genealogy','Tool','?page=field#genealogy'],['Concordance','Tool','?page=lab','language frequency semantic drift'],['Hype Index','Tool','./#index','pageviews trends']
 ];
 function openSearch(){
@@ -5014,4 +5380,4 @@ if (view === 'index' && window.Chart && window.Papa) {
 } else if (view === 'index') { $('problem').textContent = 'The graph could not load. Check your connection to jsDelivr.'; }
 /* === end === */
 </script></body></html>
-<!-- build 46d29eb7ab06 -->
+<!-- build 9571c83b30ca -->
