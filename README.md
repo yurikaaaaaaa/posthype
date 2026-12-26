@@ -59,7 +59,7 @@ There are two kinds of source:
 
 To add one, copy a `{ … }` line and change every field. Copy quotations exactly. If you read older words in a later source, use `kind:'quoted'` and name that source in `via`.
 
-An entry moves from Draft to Partially verified by itself. To mark it Verified, open each of its links, check each quotation and tick it off on the Sign-off desk (`?page=review`) and paste the line it gives you into `data/reviews.json`. The entry needs two different publications behind it.
+An entry moves from Draft to Partially verified by itself. To mark it Verified, open each of its links, check each quotation and tick it off on the Sign-off desk (`?page=review`) and paste the line it gives you into `data/reviews.json`. The entry needs two different publications behind it. The desk opens on a short reading list, which lives in `data/reading.json`. Each line names a word, something to read and a question.
 
 After publishing, open the lexicon and press F12. The Console names any record with a missing or invalid field. "Download evidence" saves every quotation as a CSV for Excel, R or pandas.
 

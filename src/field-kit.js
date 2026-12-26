@@ -5,15 +5,17 @@ function review() {
   screen('Sign-off desk', 'Open the source, find the quotation, tick it. Nothing becomes Verified until a person has done this.', `
     <p>${ready.length} entries have two or more publications behind them and can be signed off. ${vocabulary.filter(t => t.status === 'Verified').length} are done. Ticks stay in this browser.</p>
     <ol class="steps"><li>Open each link and search the page for a few words of the quotation.</li><li>Ask whether the definition says what the source says. If it does not, leave the box empty and write down why.</li><li>When every box under a word is ticked, its line appears at the bottom of this page.</li><li>Paste the lines between the brackets in <b>data/reviews.json</b>, with a comma between two lines, and publish.</li></ol>
-    <div class="filters"><label>Your name, as it should appear<input id="reviewer" autocomplete="off"></label><label>Show<select id="reviewShow"><option value="open">Not finished</option><option value="">All</option></select></label></div>
+    <div class="filters"><label>Your name, as it should appear<input id="reviewer" autocomplete="off"></label><label>Show<select id="reviewShow"><option value="first">First ${reading.length} words</option><option value="open">Every unfinished word</option><option value="">Every word</option></select></label></div>
     <p>The name will be public. A first name or initials is enough.</p>
+    <p id="readingNote">These ${reading.length} words are a good place to start. The easiest come first, and four a day takes a school week. Each has something to read and a question to answer in your own words. If the answer changes the definition, edit it in <b>data/lexicon.json</b>.</p>
     <p id="reviewCount" class="count" role="status"></p><div id="reviewList"></div>
-    <section><h3>Lines to paste</h3><label>Finished entries<textarea id="reviewLines" readonly></textarea></label><div class="tools"><button id="reviewSave">Download lines</button></div></section>`);
+    <section><h3>Lines to paste</h3><label>Finished entries<textarea id="reviewLines" readonly></textarea></label><div class="tools"><button id="reviewSave">Download lines</button><button id="notesSave">Download my notes</button></div></section>`);
   const saved = storage('reviews') || {ticks: {}, notes: {}, dates: {}};
   $('reviewer').value = saved.name || '';
   const sources = t => [...referencesFor(t.id).map(r => ({quote: r.quote, label: r.work + ', “' + r.title + '”', url: r.url})), ...evidenceFor(t.id).map(e => ({quote: e.quote, label: e.publication + ', ' + e.date + (e.via ? ', read via ' + e.via : ''), url: e.url}))];
   // The key contains the quotation, so changing a quotation removes its tick.
   const keyOf = (t, s) => t.id + '|' + s.url + '|' + s.quote.slice(0, 40);
+  const guide = Object.fromEntries(reading.map(r => [r.term, r]));
   const done = t => sources(t).every(s => saved.ticks[keyOf(t, s)]);
   const today = () => new Date().toLocaleDateString('sv'); // Swedish dates are written YYYY-MM-DD
   function lines() {
@@ -24,8 +26,13 @@ function review() {
     $('reviewSave').disabled = !finished.length || !by;
   }
   function show() {
-    const list = ready.filter(t => !$('reviewShow').value || !done(t));
-    $('reviewList').innerHTML = list.map(t => `<details class="label-file"><summary><span>${esc(t.word)}</span><small>${t.category}</small><small>${sources(t).filter(s => saved.ticks[keyOf(t, s)]).length} of ${sources(t).length} checked</small></summary><p>${esc(t.definition)}</p>${sources(t).map(s => `<div class="evidence"><blockquote>${esc(s.quote)}</blockquote><p class="cite"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></p><label class="tick"><input type="checkbox" data-id="${t.id}" data-key="${esc(keyOf(t, s))}"${saved.ticks[keyOf(t, s)] ? ' checked' : ''}> I opened this page and found the quotation</label></div>`).join('')}<label>Problems found<textarea data-note="${t.id}">${esc(saved.notes[t.id] || '')}</textarea></label></details>`).join('') || '<p>Everything that can be signed off is finished.</p>';
+    const first = $('reviewShow').value === 'first';
+    const list = first ? reading.map(r => vocabulary[Number(r.term) - 1]) : ready.filter(t => !$('reviewShow').value || !done(t));
+    $('readingNote').hidden = !first;
+    // What to read, and what to ask while reading it.
+    const task = t => !guide[t.id] ? '' : `<p><b>Read</b> ${sourceLinks([guide[t.id].read])}</p><p><b>Ask</b> ${esc(guide[t.id].ask)}</p>`;
+    const state = t => t.status === 'Verified' ? '<p>Signed off.</p>' : ready.includes(t) ? '' : '<p><b>Not ready to sign off.</b> It needs a second publication first.</p>';
+    $('reviewList').innerHTML = list.map(t => `<details class="label-file"><summary><span>${esc(t.word)}</span><small>${t.category}</small><small>${sources(t).filter(s => saved.ticks[keyOf(t, s)]).length} of ${sources(t).length} checked</small></summary><p><b>Our definition</b> ${esc(t.definition)}</p>${task(t)}${state(t)}${sources(t).map(s => `<div class="evidence"><blockquote>${esc(s.quote)}</blockquote><p class="cite"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></p><label class="tick"><input type="checkbox" data-id="${t.id}" data-key="${esc(keyOf(t, s))}"${saved.ticks[keyOf(t, s)] ? ' checked' : ''}> I opened this page and found the quotation</label></div>`).join('')}<label>Your notes and answer<textarea data-note="${t.id}">${esc(saved.notes[t.id] || '')}</textarea></label></details>`).join('') || '<p>Everything that can be signed off is finished.</p>';
     for (const box of $('reviewList').querySelectorAll('[data-key]')) box.onchange = () => {
       saved.ticks[box.dataset.key] = box.checked; const t = vocabulary[Number(box.dataset.id) - 1];
       if (done(t)) saved.dates[t.id] = today();
@@ -37,6 +44,11 @@ function review() {
   $('reviewer').oninput = () => { saved.name = $('reviewer').value; lines(); };
   $('reviewShow').onchange = show;
   $('reviewSave').onclick = () => saveFile('posthype-reviews.txt', $('reviewLines').value);
+  $('notesSave').onclick = () => {
+    const written = vocabulary.filter(t => saved.notes[t.id]?.trim());
+    if (written.length) saveFile('posthype-reading-notes.md', written.map(t => `## ${t.word}\n\nDefinition: ${t.definition}\n\n${guide[t.id] ? `Question: ${guide[t.id].ask}\n\nRead: ${guide[t.id].read[1]}\n\n` : ''}${saved.notes[t.id].trim()}`).join('\n\n'));
+    else $('reviewCount').textContent = 'No notes yet. Write one under a word first.';
+  };
   show();
 }
 
